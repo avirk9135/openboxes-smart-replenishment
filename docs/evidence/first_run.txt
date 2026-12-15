@@ -104,7 +104,7 @@ E        +      where get = <starlette.testclient.TestClient object at 0x0000023
 tests\test_h_user_interface.py:73: AssertionError
 ============================== warnings summary ===============================
 .venv\Lib\site-packages\fastapi\testclient.py:1
-  C:\Users\avirk\Desktop\SCD Assignment 3\openboxes-smart-replenishment\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  .venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
     from starlette.testclient import TestClient as TestClient  # noqa
 
 tests/test_a_input_validation.py::test_tc01_valid_input_is_accepted

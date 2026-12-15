@@ -1,7 +1,7 @@
 Traceback (most recent call last):
   File "<string>", line 1, in <module>
-  File "C:\Users\avirk\Desktop\SCD Assignment 3\openboxes-smart-replenishment\replenishment\container.py", line 15, in <module>
+  File "replenishment\container.py", line 15, in <module>
     from replenishment.services.forecast_refresh_job import ForecastRefreshJob
-  File "C:\Users\avirk\Desktop\SCD Assignment 3\openboxes-smart-replenishment\replenishment\services\forecast_refresh_job.py", line 6, in <module>
+  File "replenishment\services\forecast_refresh_job.py", line 6, in <module>
     from itertools import batched
 ImportError: cannot import name 'batched' from 'itertools' (unknown location)

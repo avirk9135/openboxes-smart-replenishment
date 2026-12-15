@@ -1,0 +1,10 @@
+> python scripts\setup_demo.py
+Created %TEMP%\tmp_jwx9557\demo.db with 24 synthetic products.
+
+> python scripts\nightly.py
+Gate passed: ets-v1 WAPE 5.2%, average 10.2%, 38 tests
+depot-central: RunSummary(status='SUCCESS', processed=24, failed=0, error='')
+Purged 0 forecasts past the retention period
+
+Forecast Service memory: 167 MB idle, 168 MB after the run
+Forecast Service stopped

@@ -1,0 +1,31 @@
+module                                         lines  fan-in  fan-out
+forecast_service.app                              81       0        3
+forecast_service.classifier                       35       1        0
+forecast_service.models                          125       1        0
+forecast_service.schema                           51       1        0
+replenishment.ai.forecaster                       34       3        2
+replenishment.ai.ml_forecaster                    54       1        3
+replenishment.ai.service_client                  125       4        1
+replenishment.config.settings                     52       1        0
+replenishment.container                           51       2       13
+replenishment.data.database                       30       4        0
+replenishment.data.demand_repository              70       6        1
+replenishment.data.event_log                      28       4        0
+replenishment.data.forecast_repository           181       5        2
+replenishment.data.stock_repository               61       3        2
+replenishment.domain.models                      139      16        0
+replenishment.rules.guardrail                     62       2        1
+replenishment.rules.input_validation              81       4        1
+replenishment.rules.reorder                       26       1        1
+replenishment.services.forecast_refresh_job      236       2        8
+replenishment.services.model_gate                 92       2        5
+replenishment.services.reorder_service            64       2        5
+replenishment.services.review_service             83       4        6
+replenishment.web.access                          46       2        3
+replenishment.web.app                             52       0        6
+replenishment.web.chart                           39       1        1
+replenishment.web.rendering                       53       2        3
+replenishment.web.routes                         163       1        8
+
+Imports against the layer order: none
+Imports between OpenBoxes side and Forecast Service: none

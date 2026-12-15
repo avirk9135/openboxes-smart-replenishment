@@ -36,7 +36,12 @@ Sign in as `demo.reviewer` (review), `demo.admin` (model monitor), `demo.manager
 .venv\Scripts\ruff check .
 .venv\Scripts\ruff format --check .
 .venv\Scripts\python -m evaluation.evaluate   # downloads 2 public datasets, writes evaluation/results
+.venv\Scripts\python -m evaluation.analyse    # error groups, review limits, charts
+.venv\Scripts\python scripts\coupling.py      # fan-in, fan-out, layer order
+.venv\Scripts\python scripts\capture_evidence.py   # replays the demo, needs Microsoft Edge
 ```
+
+The full evaluation takes about 10 minutes on an 8-core laptop.
 
 ## Layout
 
@@ -50,6 +55,7 @@ Sign in as `demo.reviewer` (review), `demo.admin` (model monitor), `demo.manager
 | `replenishment/services/` | Reorder report, nightly job, review, model gate |
 | `replenishment/web/` | Screens |
 | `evaluation/`, `tests/`, `scripts/` | Evaluation, tests, run scripts |
+| `docs/` | AI coding log, test runs, screens and logs used as evidence |
 
 ## Change the model
 

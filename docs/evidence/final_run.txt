@@ -1,0 +1,133 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.0.2, pluggy-1.7.0 -- .venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: .
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 72 items
+
+tests/test_a_input_validation.py::test_tc01_valid_input_is_accepted PASSED [  1%]
+tests/test_a_input_validation.py::test_tc02_missing_required_field_is_rejected[forecast_id] PASSED [  2%]
+tests/test_a_input_validation.py::test_tc02_missing_required_field_is_rejected[action] PASSED [  4%]
+tests/test_a_input_validation.py::test_tc02_missing_required_field_is_rejected[quantity] PASSED [  5%]
+tests/test_a_input_validation.py::test_tc02_missing_required_field_is_rejected[reason_code] PASSED [  6%]
+tests/test_a_input_validation.py::test_tc03_wrong_data_type_is_rejected[many] PASSED [  8%]
+tests/test_a_input_validation.py::test_tc03_wrong_data_type_is_rejected[12,5] PASSED [  9%]
+tests/test_a_input_validation.py::test_tc03_wrong_data_type_is_rejected[1e] PASSED [ 11%]
+tests/test_a_input_validation.py::test_tc03_wrong_data_type_is_rejected[nan] PASSED [ 12%]
+tests/test_a_input_validation.py::test_tc03_wrong_data_type_is_rejected[inf] PASSED [ 13%]
+tests/test_a_input_validation.py::test_tc04_out_of_range_value_is_rejected PASSED [ 15%]
+tests/test_a_input_validation.py::test_tc05_unsafe_or_oversized_input_is_refused PASSED [ 16%]
+tests/test_b_business_rules.py::test_tc06_rules_give_the_same_output PASSED [ 18%]
+tests/test_b_business_rules.py::test_tc07_output_that_breaks_a_rule_is_blocked PASSED [ 19%]
+tests/test_b_business_rules.py::test_tc08_workflow_runs_without_the_ai PASSED [ 20%]
+tests/test_b_business_rules.py::test_tc45_order_quantity_formula PASSED  [ 22%]
+tests/test_c_adapter.py::test_tc09_adapter_returns_the_standard_result PASSED [ 23%]
+tests/test_c_adapter.py::test_tc10_provider_is_swapped_by_configuration PASSED [ 25%]
+tests/test_c_adapter.py::test_tc11_malformed_response_is_handled[empty body-] PASSED [ 26%]
+tests/test_c_adapter.py::test_tc11_malformed_response_is_handled[invalid JSON-{oops] PASSED [ 27%]
+tests/test_c_adapter.py::test_tc11_malformed_response_is_handled[missing fields-body2] PASSED [ 29%]
+tests/test_c_adapter.py::test_tc11_malformed_response_is_handled[list instead of object-body3] PASSED [ 30%]
+tests/test_c_adapter.py::test_tc11_malformed_response_is_handled[text as number-None] PASSED [ 31%]
+tests/test_c_adapter.py::test_tc12_high_confidence_is_accepted PASSED    [ 33%]
+tests/test_c_adapter.py::test_tc13_low_confidence_waits_for_review PASSED [ 34%]
+tests/test_c_adapter.py::test_tc14_timeout_triggers_the_fallback PASSED  [ 36%]
+tests/test_c_adapter.py::test_tc40_classifier_on_twenty_known_series PASSED [ 37%]
+tests/test_c_adapter.py::test_tc41_every_regular_item_gets_a_forecast PASSED [ 38%]
+tests/test_c_adapter.py::test_tc42_gate_blocks_a_weak_model PASSED       [ 40%]
+tests/test_d_integration.py::test_tc15_complete_operation PASSED         [ 41%]
+tests/test_d_integration.py::test_tc16_result_is_stored_with_metadata PASSED [ 43%]
+tests/test_d_integration.py::test_tc17_log_is_complete_and_safe PASSED   [ 44%]
+tests/test_d_integration.py::test_tc18_review_is_saved_as_feedback PASSED [ 45%]
+tests/test_d_integration.py::test_tc19_existing_records_are_unchanged PASSED [ 47%]
+tests/test_d_integration.py::test_tc43_payload_holds_only_ids_and_numbers PASSED [ 48%]
+tests/test_d_integration.py::test_tc44_old_forecasts_are_purged PASSED   [ 50%]
+tests/test_d_integration.py::test_tc47_review_decision_survives_the_next_run PASSED [ 51%]
+tests/test_e_failure_injection.py::test_tc20_service_is_down PASSED      [ 52%]
+tests/test_e_failure_injection.py::test_tc21_answer_that_trickles_in_is_cut_off PASSED [ 54%]
+tests/test_e_failure_injection.py::test_tc22_bad_data_reaches_the_ai_layer PASSED [ 55%]
+tests/test_e_failure_injection.py::test_tc23_impossible_output_is_blocked_and_flagged[fault0-UNKNOWN_CLASS] PASSED [ 56%]
+tests/test_e_failure_injection.py::test_tc23_impossible_output_is_blocked_and_flagged[fault1-INTERVAL_OUT_OF_ORDER] PASSED [ 58%]
+tests/test_e_failure_injection.py::test_tc23_impossible_output_is_blocked_and_flagged[fault2-WRONG_MODEL_VERSION] PASSED [ 59%]
+tests/test_e_failure_injection.py::test_tc23_impossible_output_is_blocked_and_flagged[fault3-NOT_A_NUMBER] PASSED [ 61%]
+tests/test_e_failure_injection.py::test_tc24_data_for_an_unknown_host_is_not_sent PASSED [ 62%]
+tests/test_e_failure_injection.py::test_tc25_wrong_credentials PASSED    [ 63%]
+tests/test_e_failure_injection.py::test_tc46_outage_after_a_good_run PASSED [ 65%]
+tests/test_f_ai_behaviour.py::test_tc26_repeated_runs_agree PASSED       [ 66%]
+tests/test_f_ai_behaviour.py::test_tc27_small_input_changes_have_small_effects PASSED [ 68%]
+tests/test_f_ai_behaviour.py::test_tc28_boundary_and_rare_inputs[3 months only] PASSED [ 69%]
+tests/test_f_ai_behaviour.py::test_tc28_boundary_and_rare_inputs[240 months] PASSED [ 70%]
+tests/test_f_ai_behaviour.py::test_tc28_boundary_and_rare_inputs[lumpy item] PASSED [ 72%]
+tests/test_f_ai_behaviour.py::test_tc28_boundary_and_rare_inputs[constant demand] PASSED [ 73%]
+tests/test_f_ai_behaviour.py::test_tc28_boundary_and_rare_inputs[all zeros] PASSED [ 75%]
+tests/test_f_ai_behaviour.py::test_tc28_boundary_and_rare_inputs[one huge spike] PASSED [ 76%]
+tests/test_f_ai_behaviour.py::test_tc29_confidence_exactly_at_the_threshold PASSED [ 77%]
+tests/test_f_ai_behaviour.py::test_tc30_not_enough_data PASSED           [ 79%]
+tests/test_g_non_functional.py::test_tc31_ai_response_time PASSED        [ 80%]
+tests/test_g_non_functional.py::test_tc48_reorder_report_for_5000_products PASSED [ 81%]
+tests/test_g_non_functional.py::test_tc32_simultaneous_requests PASSED   [ 83%]
+tests/test_g_non_functional.py::test_tc33_no_secrets_in_the_repository PASSED [ 84%]
+tests/test_g_non_functional.py::test_settings_come_from_the_environment PASSED [ 86%]
+tests/test_g_non_functional.py::test_tc34_access_control PASSED          [ 87%]
+tests/test_h_user_interface.py::test_tc35_results_are_labelled PASSED    [ 88%]
+tests/test_h_user_interface.py::test_tc36_fallback_is_shown PASSED       [ 90%]
+tests/test_h_user_interface.py::test_tc37_accept_edit_reject_regenerate PASSED [ 91%]
+tests/test_h_user_interface.py::test_tc49_pending_range_and_other_screens PASSED [ 93%]
+tests/test_h_user_interface.py::test_monitor_and_blocked_forecast PASSED [ 94%]
+tests/test_i_evaluation.py::test_tc38_both_methods_run_on_the_same_cases PASSED [ 95%]
+tests/test_i_evaluation.py::test_tc39_evaluation_is_reproducible PASSED  [ 97%]
+tests/test_i_evaluation.py::test_simple_methods_match_hand_calculation PASSED [ 98%]
+tests/test_i_evaluation.py::test_future_months_never_reach_the_model PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  .venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: docs\evidence\final_run.xml -
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.11.9-final-0 _______________
+
+Name                                             Stmts   Miss Branch BrPart  Cover
+----------------------------------------------------------------------------------
+forecast_service\__init__.py                         0      0      0      0   100%
+forecast_service\app.py                             43      7     10      3    81%
+forecast_service\classifier.py                      24      0      6      0   100%
+forecast_service\models.py                          74      6     12      3    90%
+forecast_service\schema.py                          32      0      0      0   100%
+replenishment\__init__.py                            0      0      0      0   100%
+replenishment\ai\__init__.py                         0      0      0      0   100%
+replenishment\ai\forecaster.py                      12      0      0      0   100%
+replenishment\ai\ml_forecaster.py                   33      0     14      1    98%
+replenishment\ai\service_client.py                  64      0     12      0   100%
+replenishment\config\__init__.py                     0      0      0      0   100%
+replenishment\config\settings.py                    28      0      8      0   100%
+replenishment\container.py                          34      0      2      0   100%
+replenishment\data\__init__.py                       0      0      0      0   100%
+replenishment\data\database.py                      20      0      0      0   100%
+replenishment\data\demand_repository.py             31      0      4      0   100%
+replenishment\data\event_log.py                     22      1      4      1    92%
+replenishment\data\forecast_repository.py           64      0      2      0   100%
+replenishment\data\stock_repository.py              21      0      2      0   100%
+replenishment\domain\__init__.py                     0      0      0      0   100%
+replenishment\domain\models.py                      98      0      2      0   100%
+replenishment\rules\__init__.py                      0      0      0      0   100%
+replenishment\rules\guardrail.py                    43      1     18      1    97%
+replenishment\rules\input_validation.py             49      1     20      1    97%
+replenishment\rules\reorder.py                      12      0      2      0   100%
+replenishment\services\__init__.py                   0      0      0      0   100%
+replenishment\services\forecast_refresh_job.py     109      3     22      3    95%
+replenishment\services\model_gate.py                56      1     10      1    97%
+replenishment\services\reorder_service.py           40      2      6      1    93%
+replenishment\services\review_service.py            49      0      8      0   100%
+replenishment\web\__init__.py                        0      0      0      0   100%
+replenishment\web\access.py                         26      0      2      0   100%
+replenishment\web\app.py                            32      0      0      0   100%
+replenishment\web\chart.py                          21      0      2      0   100%
+replenishment\web\rendering.py                      30      0      4      0   100%
+replenishment\web\routes.py                         77      3      8      1    95%
+----------------------------------------------------------------------------------
+TOTAL                                             1144     25    180     16    97%
+================== 72 passed, 1 warning in 99.46s (0:01:39) ===================
