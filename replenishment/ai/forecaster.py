@@ -25,8 +25,10 @@ class AverageDemandForecaster:
     def forecast(
         self, location_id: str, rules: Sequence[StockRule], now: datetime
     ) -> dict[str, DemandEstimate]:
-        estimates = {}
-        for rule in rules:
-            monthly = self._demand.monthly_average(location_id, rule.product_id, now.date())
-            estimates[rule.product_id] = DemandEstimate(monthly * HORIZON_MONTHS, Source.RULE)
-        return estimates
+        monthly = self._demand.monthly_averages(location_id, now.date())
+        return {
+            rule.product_id: DemandEstimate(
+                monthly.get(rule.product_id, 0.0) * HORIZON_MONTHS, Source.RULE
+            )
+            for rule in rules
+        }

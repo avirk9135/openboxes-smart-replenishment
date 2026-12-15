@@ -23,18 +23,21 @@ class DemandRepository:
                    FROM product_demand"""
             )
 
-    def monthly_average(self, location_id: str, product_id: str, today: date) -> float:
-        """Port of ForecastingService.getDemand(): 365-day total / floor(365 / 30)."""
+    def monthly_averages(self, location_id: str, today: date) -> dict[str, float]:
+        """ForecastingService.getDemand() for a whole depot: 365-day total / floor(365 / 30).
+
+        Products without any demand in the period are left out.
+        """
         since = today - timedelta(days=DEMAND_PERIOD_DAYS)
         with self._database.connect() as connection:
-            row = connection.execute(
-                """SELECT IFNULL(SUM(quantity_demand), 0) AS total
+            rows = connection.execute(
+                """SELECT product_id, SUM(quantity_demand) AS total
                    FROM product_demand_details
-                   WHERE origin_id = ? AND product_id = ? AND date_issued > ?
-                         AND date_issued <= ?""",
-                (location_id, product_id, since.isoformat(), today.isoformat()),
-            ).fetchone()
-        return row["total"] / (DEMAND_PERIOD_DAYS // 30)
+                   WHERE origin_id = ? AND date_issued > ? AND date_issued <= ?
+                   GROUP BY product_id""",
+                (location_id, since.isoformat(), today.isoformat()),
+            ).fetchall()
+        return {row["product_id"]: row["total"] / (DEMAND_PERIOD_DAYS // 30) for row in rows}
 
     def monthly_history(self, location_id: str, today: date) -> dict[str, list[float]]:
         """Complete months per product, oldest first, with zeros where nothing was requested."""

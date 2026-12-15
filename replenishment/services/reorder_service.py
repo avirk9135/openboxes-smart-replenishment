@@ -44,12 +44,13 @@ class ReorderService:
             and not (chosen.below_reorder_only and not _below_reorder(rule))
         ]
         estimates = self._forecaster.forecast(location_id, rules, now)
+        averages = self._demand.monthly_averages(location_id, now.date())
         lines = []
         for rule in rules:
             estimate = estimates[rule.product_id]
             if chosen.source not in ("", estimate.source):
                 continue
-            monthly = self._demand.monthly_average(location_id, rule.product_id, now.date())
+            monthly = averages.get(rule.product_id, 0.0)
             by_forecast = None
             if estimate.is_model_based:
                 target = target_stock(estimate, rule.lead_time_days, rule.review_period_days)
