@@ -77,6 +77,18 @@
     "baseline": 0.22969982080826057
    }
   ],
+  "other_designs": {
+   "validation": {
+    "as built, nobody reviews": 0.09054755339047295,
+    "pending items use seasonal naive": 0.040797327029806915,
+    "no AI: seasonal naive for regular items": 0.0691019128470691
+   },
+   "test": {
+    "as built, nobody reviews": 0.10255490048581624,
+    "pending items use seasonal naive": 0.0583695826746251,
+    "no AI: seasonal naive for regular items": 0.08157978228078029
+   }
+  },
   "vs_seasonal_naive": {
    "series": 282,
    "cases": 2240,
@@ -384,6 +396,18 @@
     "baseline": 0.379470341838915
    }
   ],
+  "other_designs": {
+   "validation": {
+    "as built, nobody reviews": 0.4551209624569397,
+    "pending items use seasonal naive": 0.24397169945651426,
+    "no AI: seasonal naive for regular items": 0.24478215966951677
+   },
+   "test": {
+    "as built, nobody reviews": 0.3595196343416055,
+    "pending items use seasonal naive": 0.26469795091292825,
+    "no AI: seasonal naive for regular items": 0.25574046381583754
+   }
+  },
   "vs_seasonal_naive": {
    "series": 275,
    "cases": 1095,
@@ -691,6 +715,18 @@
     "baseline": 1.0974025974025974
    }
   ],
+  "other_designs": {
+   "validation": {
+    "as built, nobody reviews": 0.8608682073703935,
+    "pending items use seasonal naive": 0.8665937955444514,
+    "no AI: seasonal naive for regular items": 0.8665937955444514
+   },
+   "test": {
+    "as built, nobody reviews": 0.8432459677419355,
+    "pending items use seasonal naive": 0.8453181003584229,
+    "no AI: seasonal naive for regular items": 0.8453181003584229
+   }
+  },
   "vs_seasonal_naive": {
    "series": 22,
    "cases": 42,

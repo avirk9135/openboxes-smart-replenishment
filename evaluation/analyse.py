@@ -44,6 +44,20 @@ def limit_table(frame: pd.DataFrame) -> list[dict]:
     return rows
 
 
+def other_designs(frame: pd.DataFrame) -> dict:
+    """WAPE of two designs that were not built: an idea for later, not a tested feature."""
+    naive, average, total = frame["Seasonal naive"], frame[BASE], frame["actual"].sum()
+    pending = frame["status"] == "PENDING_REVIEW"
+    values = {
+        "as built, nobody reviews": frame[DEPLOYED],
+        "pending items use seasonal naive": naive.where(pending, frame[DEPLOYED]),
+        "no AI: seasonal naive for regular items": average.where(
+            frame["status"] == "AVERAGE", naive
+        ),
+    }
+    return {name: float((v - frame["actual"]).abs().sum() / total) for name, v in values.items()}
+
+
 def error_groups(frame: pd.DataFrame) -> dict:
     """Cases where the model was clearly worse than the average, sorted into causes."""
     modelled = frame[frame["status"] != "AVERAGE"].copy()
@@ -186,6 +200,10 @@ def main() -> None:
         result[dataset] = {
             "limits_validation": limit_table(frame[frame["split"] == "validation"]),
             "limits_test": limit_table(frame[frame["split"] == "test"]),
+            "other_designs": {
+                split: other_designs(frame[frame["split"] == split])
+                for split in ("validation", "test")
+            },
             "vs_seasonal_naive": against_seasonal_naive(frame[frame["split"] == "test"]),
             "errors": error_groups(frame[frame["split"] == "test"]),
         }
