@@ -5,8 +5,7 @@ import uuid
 from datetime import datetime
 
 from replenishment.data.database import Database
-from replenishment.domain.models import ForecastStatus, ReviewAction, RunSummary
-from replenishment.rules.input_validation import ReviewCommand
+from replenishment.domain.models import ForecastStatus, ReviewAction, ReviewCommand, RunSummary
 
 _LATEST = """
     SELECT f.*, m.name AS model_version,

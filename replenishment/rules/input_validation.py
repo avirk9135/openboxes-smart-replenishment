@@ -3,9 +3,8 @@
 import math
 import re
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
 
-from replenishment.domain.models import ReviewAction
+from replenishment.domain.models import ReviewAction, ReviewCommand
 
 MAX_COMMENT_LENGTH = 500
 REASON_CODES = {
@@ -20,16 +19,6 @@ _ID = re.compile(r"[A-Za-z0-9_-]{1,36}")
 
 class InputError(ValueError):
     """A request was refused. The message is safe to show to the user."""
-
-
-@dataclass(frozen=True)
-class ReviewCommand:
-    forecast_id: str
-    action: ReviewAction
-    quantity: float | None = None
-    reason_code: str | None = None
-    comment: str | None = None
-    useful: bool | None = None
 
 
 def parse_review(form: Mapping[str, str], upper_limit: float) -> ReviewCommand:

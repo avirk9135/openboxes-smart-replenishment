@@ -127,3 +127,13 @@ class ReorderLine:
         if self.estimate.is_model_based:
             return self.quantity_by_forecast
         return self.quantity_by_max
+
+
+@dataclass(frozen=True)
+class ReviewCommand:
+    forecast_id: str
+    action: ReviewAction
+    quantity: float | None = None
+    reason_code: str | None = None
+    comment: str | None = None
+    useful: bool | None = None
