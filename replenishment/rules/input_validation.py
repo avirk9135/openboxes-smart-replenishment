@@ -4,9 +4,17 @@ import math
 import re
 from collections.abc import Mapping, Sequence
 
-from replenishment.domain.models import ReviewAction, ReviewCommand
+from replenishment.domain.models import (
+    ForecastMode,
+    InventoryLevelCommand,
+    ReviewAction,
+    ReviewCommand,
+)
 
 MAX_COMMENT_LENGTH = 500
+MAX_STOCK_LEVEL = 1_000_000
+MAX_DAYS = 365
+STOCK_LEVELS = ("min_quantity", "reorder_quantity", "max_quantity")
 REASON_CODES = {
     "KNOWN_PROGRAMME_CHANGE": "Known programme change",
     "ONE_OFF_REQUEST": "One-off request in history",
@@ -41,6 +49,28 @@ def parse_review(form: Mapping[str, str], upper_limit: float) -> ReviewCommand:
         reason,
         _parse_comment(form.get("comment")),
         {"yes": True, "no": False}.get(form.get("useful", "")),
+    )
+
+
+def parse_inventory_level(form: Mapping[str, str]) -> InventoryLevelCommand:
+    """Turn the S09 form into a command. Levels may be blank but must keep min <= reorder <= max."""
+    product_id = check_id(form.get("product_id"), "product_id")
+    levels = [_optional_whole(form.get(name), name, MAX_STOCK_LEVEL) for name in STOCK_LEVELS]
+    given = [value for value in levels if value is not None]
+    if given != sorted(given):
+        raise InputError("levels must keep the order min <= reorder <= max")
+    try:
+        mode = ForecastMode(form.get("forecast_mode", ""))
+    except ValueError as error:
+        raise InputError("forecast_mode is missing or unknown") from error
+    return InventoryLevelCommand(
+        product_id,
+        *levels,
+        lead_time_days=_whole(form.get("lead_time_days"), "lead_time_days", MAX_DAYS, 1),
+        review_period_days=_whole(
+            form.get("replenishment_period_days"), "replenishment_period_days", MAX_DAYS, 1
+        ),
+        forecast_mode=mode,
     )
 
 
@@ -79,3 +109,21 @@ def _parse_comment(raw: str | None) -> str | None:
     if "<" in text or ">" in text:
         raise InputError("comment must not contain < or >")
     return text or None
+
+
+def _whole(raw: str | None, name: str, maximum: int, minimum: int = 0) -> int:
+    text = (raw or "").strip()
+    if not text:
+        raise InputError(f"{name} is required")
+    try:
+        value = int(text)
+    except ValueError as error:
+        raise InputError(f"{name} must be a whole number") from error
+    if not minimum <= value <= maximum:
+        raise InputError(f"{name} must be between {minimum} and {maximum:,}")
+    return value
+
+
+def _optional_whole(raw: str | None, name: str, maximum: int) -> int | None:
+    """A blank stock level means 'not set', as in OpenBoxes."""
+    return _whole(raw, name, maximum) if (raw or "").strip() else None

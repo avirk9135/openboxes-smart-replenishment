@@ -11,8 +11,10 @@ from replenishment.data.database import Database
 from replenishment.data.demand_repository import DemandRepository
 from replenishment.data.event_log import EventLog
 from replenishment.data.forecast_repository import ForecastRepository
+from replenishment.data.inventory_level_repository import InventoryLevelRepository
 from replenishment.data.stock_repository import StockRepository
 from replenishment.services.forecast_refresh_job import ForecastRefreshJob
+from replenishment.services.inventory_level_service import InventoryLevelService
 from replenishment.services.model_gate import ModelGate
 from replenishment.services.reorder_service import ReorderService
 from replenishment.services.review_service import ReviewService
@@ -42,6 +44,7 @@ class Container:
         )
         self.reorder = ReorderService(self.stock, self.demand, self._forecaster(), clock)
         self.reviews = ReviewService(self.demand, self.forecasts, self.refresh_job, self.log, clock)
+        self.levels = InventoryLevelService(InventoryLevelRepository(self.database), self.log)
         self.gate = ModelGate(self.demand, self.forecasts, self.client, self.log, clock)
 
     def _forecaster(self) -> DemandForecaster:

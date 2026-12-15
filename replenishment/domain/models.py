@@ -33,6 +33,13 @@ class ReviewAction(StrEnum):
     REGENERATE = "REGENERATE"
 
 
+class ForecastMode(StrEnum):
+    """inventory_level.forecast_mode: which figure the report may use for this item."""
+
+    AVERAGE = "AVERAGE"
+    AI_ASSISTED = "AI_ASSISTED"
+
+
 class Role(StrEnum):
     ASSISTANT = "ROLE_ASSISTANT"
     MANAGER = "ROLE_MANAGER"
@@ -137,3 +144,16 @@ class ReviewCommand:
     reason_code: str | None = None
     comment: str | None = None
     useful: bool | None = None
+
+
+@dataclass(frozen=True)
+class InventoryLevelCommand:
+    """New values for one inventory_level row, entered on S09."""
+
+    product_id: str
+    min_quantity: int | None
+    reorder_quantity: int | None
+    max_quantity: int | None
+    lead_time_days: int
+    review_period_days: int
+    forecast_mode: ForecastMode
