@@ -1,0 +1,855 @@
+{
+ "current_limit": 0.4,
+ "pbs": {
+  "limits_validation": [
+   {
+    "limit": 0.4,
+    "review_share": 0.40566873339238263,
+    "wape": 0.09054629891512288,
+    "baseline": 0.24997531920225297
+   },
+   {
+    "limit": 0.5,
+    "review_share": 0.3649247121346324,
+    "wape": 0.0885096020146801,
+    "baseline": 0.24997531920225297
+   },
+   {
+    "limit": 0.6,
+    "review_share": 0.33303808680248004,
+    "wape": 0.08335429417128497,
+    "baseline": 0.24997531920225297
+   },
+   {
+    "limit": 0.8,
+    "review_share": 0.2852081488042516,
+    "wape": 0.06814722992361834,
+    "baseline": 0.24997531920225297
+   },
+   {
+    "limit": 1.0,
+    "review_share": 0.2577502214348981,
+    "wape": 0.0636640135180038,
+    "baseline": 0.24997531920225297
+   },
+   {
+    "limit": "none",
+    "review_share": 0.0,
+    "wape": 0.04231551514409995,
+    "baseline": 0.24997531920225297
+   }
+  ],
+  "limits_test": [
+   {
+    "limit": 0.4,
+    "review_share": 0.4459821428571429,
+    "wape": 0.1025224665917193,
+    "baseline": 0.22969982080826057
+   },
+   {
+    "limit": 0.5,
+    "review_share": 0.4044642857142857,
+    "wape": 0.10093388971268862,
+    "baseline": 0.22969982080826057
+   },
+   {
+    "limit": 0.6,
+    "review_share": 0.36294642857142856,
+    "wape": 0.09651612775949771,
+    "baseline": 0.22969982080826057
+   },
+   {
+    "limit": 0.8,
+    "review_share": 0.3142857142857143,
+    "wape": 0.08727390144351618,
+    "baseline": 0.22969982080826057
+   },
+   {
+    "limit": 1.0,
+    "review_share": 0.2816964285714286,
+    "wape": 0.07750758587129758,
+    "baseline": 0.22969982080826057
+   },
+   {
+    "limit": "none",
+    "review_share": 0.0,
+    "wape": 0.05422690864479837,
+    "baseline": 0.22969982080826057
+   }
+  ],
+  "vs_seasonal_naive": {
+   "series": 282,
+   "cases": 2240,
+   "seasonal_naive_wape": 0.08154683701184504,
+   "model_wape": 0.05422690864479837,
+   "gain_95": [
+    0.016131022736093552,
+    0.041847325987547854
+   ],
+   "model_better_share": 0.5232142857142857,
+   "median_error_ratio": 1.0196088483330363
+  },
+  "errors": {
+   "modelled_cases": 2240,
+   "model_better_share": 0.73125,
+   "clearly_worse_cases": 172,
+   "causes": {
+    "model too low": 91,
+    "model too high": 77,
+    "demand collapsed": 4
+   },
+   "caught_by_review": 81,
+   "worst": [
+    {
+     "series": "General|Co-payments|C07",
+     "origin": 198,
+     "demand_class": "ERRATIC",
+     "actual": 33112.0,
+     "Average (baseline)": 30862.0,
+     "Hybrid, reviewer accepts all": 50698.318,
+     "lower": 47660.044,
+     "upper": 53863.608,
+     "width": 0.122,
+     "status": "AUTO_ACCEPTED",
+     "form": "damped trend + multiplicative season",
+     "model_error": 17586.318,
+     "base_error": 2250.0,
+     "cause": "model too high",
+     "ratio": 18.465
+    },
+    {
+     "series": "General|Co-payments|J04",
+     "origin": 180,
+     "demand_class": "ERRATIC",
+     "actual": 385.0,
+     "Average (baseline)": 326.75,
+     "Hybrid, reviewer accepts all": 604.137,
+     "lower": 557.317,
+     "upper": 654.586,
+     "width": 0.161,
+     "status": "AUTO_ACCEPTED",
+     "form": "damped trend + multiplicative season",
+     "model_error": 219.137,
+     "base_error": 58.25,
+     "cause": "model too high",
+     "ratio": 18.435
+    },
+    {
+     "series": "Concessional|Safety net|D11",
+     "origin": 198,
+     "demand_class": "ERRATIC",
+     "actual": 495.0,
+     "Average (baseline)": 469.5,
+     "Hybrid, reviewer accepts all": 1214.61,
+     "lower": 1112.556,
+     "upper": 1328.071,
+     "width": 0.177,
+     "status": "AUTO_ACCEPTED",
+     "form": "damped trend + additive season",
+     "model_error": 719.61,
+     "base_error": 25.5,
+     "cause": "model too high",
+     "ratio": 15.169
+    },
+    {
+     "series": "General|Co-payments|B03",
+     "origin": 195,
+     "demand_class": "ERRATIC",
+     "actual": 4978.0,
+     "Average (baseline)": 4312.75,
+     "Hybrid, reviewer accepts all": 6008.952,
+     "lower": 5555.006,
+     "upper": 6507.445,
+     "width": 0.158,
+     "status": "AUTO_ACCEPTED",
+     "form": "damped trend + additive season",
+     "model_error": 1030.952,
+     "base_error": 665.25,
+     "cause": "model too high",
+     "ratio": 11.33
+    },
+    {
+     "series": "General|Co-payments|J04",
+     "origin": 186,
+     "demand_class": "ERRATIC",
+     "actual": 424.0,
+     "Average (baseline)": 374.25,
+     "Hybrid, reviewer accepts all": 307.75,
+     "lower": 260.668,
+     "upper": 361.295,
+     "width": 0.327,
+     "status": "AUTO_ACCEPTED",
+     "form": "damped trend + multiplicative season",
+     "model_error": 116.25,
+     "base_error": 49.75,
+     "cause": "model too low",
+     "ratio": 9.6
+    },
+    {
+     "series": "Concessional|Co-payments|D11",
+     "origin": 195,
+     "demand_class": "SMOOTH",
+     "actual": 3051.0,
+     "Average (baseline)": 2885.25,
+     "Hybrid, reviewer accepts all": 3665.165,
+     "lower": 3428.932,
+     "upper": 3926.176,
+     "width": 0.136,
+     "status": "AUTO_ACCEPTED",
+     "form": "damped trend + multiplicative season",
+     "model_error": 614.165,
+     "base_error": 165.75,
+     "cause": "model too high",
+     "ratio": 8.919
+    },
+    {
+     "series": "General|Co-payments|M05",
+     "origin": 198,
+     "demand_class": "ERRATIC",
+     "actual": 98770.0,
+     "Average (baseline)": 107045.5,
+     "Hybrid, reviewer accepts all": 115179.154,
+     "lower": 112008.003,
+     "upper": 118736.586,
+     "width": 0.058,
+     "status": "AUTO_ACCEPTED",
+     "form": "damped trend + multiplicative season",
+     "model_error": 16409.154,
+     "base_error": 8275.5,
+     "cause": "model too high",
+     "ratio": 8.833
+    },
+    {
+     "series": "General|Co-payments|N07",
+     "origin": 195,
+     "demand_class": "ERRATIC",
+     "actual": 16601.0,
+     "Average (baseline)": 17783.5,
+     "Hybrid, reviewer accepts all": 27795.868,
+     "lower": 17053.953,
+     "upper": 39407.956,
+     "width": 0.804,
+     "status": "PENDING_REVIEW",
+     "form": "damped trend + multiplicative season",
+     "model_error": 11194.868,
+     "base_error": 1182.5,
+     "cause": "model too high",
+     "ratio": 7.683
+    },
+    {
+     "series": "General|Safety net|V03",
+     "origin": 186,
+     "demand_class": "ERRATIC",
+     "actual": 456.0,
+     "Average (baseline)": 664.5,
+     "Hybrid, reviewer accepts all": 950.928,
+     "lower": 810.862,
+     "upper": 1107.331,
+     "width": 0.312,
+     "status": "AUTO_ACCEPTED",
+     "form": "damped trend + additive season",
+     "model_error": 494.928,
+     "base_error": 208.5,
+     "cause": "model too high",
+     "ratio": 6.615
+    },
+    {
+     "series": "General|Co-payments|N06",
+     "origin": 180,
+     "demand_class": "SMOOTH",
+     "actual": 819467.0,
+     "Average (baseline)": 817476.25,
+     "Hybrid, reviewer accepts all": 730183.98,
+     "lower": 692785.86,
+     "upper": 772165.015,
+     "width": 0.109,
+     "status": "AUTO_ACCEPTED",
+     "form": "damped trend + additive season",
+     "model_error": 89283.02,
+     "base_error": 1990.75,
+     "cause": "model too low",
+     "ratio": 6.497
+    },
+    {
+     "series": "General|Co-payments|A02",
+     "origin": 186,
+     "demand_class": "SMOOTH",
+     "actual": 855220.0,
+     "Average (baseline)": 777602.5,
+     "Hybrid, reviewer accepts all": 725199.831,
+     "lower": 681631.598,
+     "upper": 772490.112,
+     "width": 0.125,
+     "status": "AUTO_ACCEPTED",
+     "form": "damped trend + multiplicative season",
+     "model_error": 130020.169,
+     "base_error": 77617.5,
+     "cause": "model too low",
+     "ratio": 6.326
+    },
+    {
+     "series": "General|Co-payments|G02",
+     "origin": 186,
+     "demand_class": "SMOOTH",
+     "actual": 13043.0,
+     "Average (baseline)": 12535.25,
+     "Hybrid, reviewer accepts all": 12062.04,
+     "lower": 11503.513,
+     "upper": 12673.507,
+     "width": 0.097,
+     "status": "AUTO_ACCEPTED",
+     "form": "damped trend + multiplicative season",
+     "model_error": 980.96,
+     "base_error": 507.75,
+     "cause": "model too low",
+     "ratio": 6.203
+    }
+   ]
+  }
+ },
+ "depot": {
+  "limits_validation": [
+   {
+    "limit": 0.4,
+    "review_share": 0.7244525547445255,
+    "wape": 0.4353507393507798,
+    "baseline": 0.4507129421867393
+   },
+   {
+    "limit": 0.5,
+    "review_share": 0.5711678832116789,
+    "wape": 0.4338568467421318,
+    "baseline": 0.4507129421867393
+   },
+   {
+    "limit": 0.6,
+    "review_share": 0.48722627737226276,
+    "wape": 0.4295476691272769,
+    "baseline": 0.4507129421867393
+   },
+   {
+    "limit": 0.8,
+    "review_share": 0.3905109489051095,
+    "wape": 0.4275896927441043,
+    "baseline": 0.4507129421867393
+   },
+   {
+    "limit": 1.0,
+    "review_share": 0.3558394160583942,
+    "wape": 0.42569773227435476,
+    "baseline": 0.4507129421867393
+   },
+   {
+    "limit": "none",
+    "review_share": 0.0,
+    "wape": 0.20740256019632186,
+    "baseline": 0.4507129421867393
+   }
+  ],
+  "limits_test": [
+   {
+    "limit": 0.4,
+    "review_share": 0.6429223744292237,
+    "wape": 0.33971075090414227,
+    "baseline": 0.379470341838915
+   },
+   {
+    "limit": 0.5,
+    "review_share": 0.4611872146118722,
+    "wape": 0.3302302684033464,
+    "baseline": 0.379470341838915
+   },
+   {
+    "limit": 0.6,
+    "review_share": 0.3689497716894977,
+    "wape": 0.33004595423218885,
+    "baseline": 0.379470341838915
+   },
+   {
+    "limit": 0.8,
+    "review_share": 0.273972602739726,
+    "wape": 0.3281817267181571,
+    "baseline": 0.379470341838915
+   },
+   {
+    "limit": 1.0,
+    "review_share": 0.24748858447488586,
+    "wape": 0.3279118049719938,
+    "baseline": 0.379470341838915
+   },
+   {
+    "limit": "none",
+    "review_share": 0.0,
+    "wape": 0.23091446190269965,
+    "baseline": 0.379470341838915
+   }
+  ],
+  "vs_seasonal_naive": {
+   "series": 275,
+   "cases": 1095,
+   "seasonal_naive_wape": 0.2327775594898372,
+   "model_wape": 0.23091446190269957,
+   "gain_95": [
+    -0.03852480361199589,
+    0.03571391431621318
+   ],
+   "model_better_share": 0.5059360730593607,
+   "median_error_ratio": 0.9855203722465667
+  },
+  "errors": {
+   "modelled_cases": 1095,
+   "model_better_share": 0.6091324200913242,
+   "clearly_worse_cases": 143,
+   "causes": {
+    "model too high": 80,
+    "model too low": 62,
+    "demand collapsed": 1
+   },
+   "caught_by_review": 71,
+   "worst": [
+    {
+     "series": "Concessional|Safety net|D11",
+     "origin": 54,
+     "demand_class": "ERRATIC",
+     "actual": 6566.0,
+     "Average (baseline)": 7231.0,
+     "Hybrid, reviewer accepts all": 34392.985,
+     "lower": 29409.744,
+     "upper": 39581.366,
+     "width": 0.296,
+     "status": "AUTO_ACCEPTED",
+     "form": "damped trend + additive season",
+     "model_error": 27826.985,
+     "base_error": 665.0,
+     "cause": "model too high",
+     "ratio": 30.176
+    },
+    {
+     "series": "General|Safety net|D11",
+     "origin": 54,
+     "demand_class": "ERRATIC",
+     "actual": 374.0,
+     "Average (baseline)": 3262.25,
+     "Hybrid, reviewer accepts all": 7920.529,
+     "lower": 5897.789,
+     "upper": 10139.943,
+     "width": 0.536,
+     "status": "PENDING_REVIEW",
+     "form": "simple",
+     "model_error": 7546.529,
+     "base_error": 2888.25,
+     "cause": "demand collapsed",
+     "ratio": 16.019
+    },
+    {
+     "series": "General|Co-payments|J04",
+     "origin": 51,
+     "demand_class": "ERRATIC",
+     "actual": 1676.0,
+     "Average (baseline)": 2598.25,
+     "Hybrid, reviewer accepts all": 3107.391,
+     "lower": 2599.922,
+     "upper": 3694.039,
+     "width": 0.352,
+     "status": "AUTO_ACCEPTED",
+     "form": "simple",
+     "model_error": 1431.391,
+     "base_error": 922.25,
+     "cause": "model too high",
+     "ratio": 10.577
+    },
+    {
+     "series": "General|Co-payments|M05",
+     "origin": 57,
+     "demand_class": "SMOOTH",
+     "actual": 576.0,
+     "Average (baseline)": 696.5,
+     "Hybrid, reviewer accepts all": 906.213,
+     "lower": 818.686,
+     "upper": 1010.189,
+     "width": 0.211,
+     "status": "AUTO_ACCEPTED",
+     "form": "damped trend + multiplicative season",
+     "model_error": 330.213,
+     "base_error": 120.5,
+     "cause": "model too high",
+     "ratio": 5.968
+    },
+    {
+     "series": "Concessional|Co-payments|A10",
+     "origin": 57,
+     "demand_class": "SMOOTH",
+     "actual": 1757.0,
+     "Average (baseline)": 2099.75,
+     "Hybrid, reviewer accepts all": 3046.922,
+     "lower": 2765.787,
+     "upper": 3370.296,
+     "width": 0.198,
+     "status": "AUTO_ACCEPTED",
+     "form": "damped trend + multiplicative season",
+     "model_error": 1289.922,
+     "base_error": 342.75,
+     "cause": "model too high",
+     "ratio": 4.672
+    },
+    {
+     "series": "General|Co-payments|Z",
+     "origin": 48,
+     "demand_class": "SMOOTH",
+     "actual": 2028.0,
+     "Average (baseline)": 2060.25,
+     "Hybrid, reviewer accepts all": 2971.938,
+     "lower": 2319.42,
+     "upper": 3695.436,
+     "width": 0.463,
+     "status": "PENDING_REVIEW",
+     "form": "damped trend + multiplicative season",
+     "model_error": 943.938,
+     "base_error": 32.25,
+     "cause": "model too high",
+     "ratio": 4.566
+    },
+    {
+     "series": "General|Co-payments|B03",
+     "origin": 54,
+     "demand_class": "SMOOTH",
+     "actual": 1562.0,
+     "Average (baseline)": 1743.75,
+     "Hybrid, reviewer accepts all": 2130.193,
+     "lower": 1791.942,
+     "upper": 2532.66,
+     "width": 0.348,
+     "status": "AUTO_ACCEPTED",
+     "form": "simple",
+     "model_error": 568.193,
+     "base_error": 181.75,
+     "cause": "model too high",
+     "ratio": 4.443
+    },
+    {
+     "series": "General|Co-payments|A07",
+     "origin": 57,
+     "demand_class": "SMOOTH",
+     "actual": 760.0,
+     "Average (baseline)": 636.25,
+     "Hybrid, reviewer accepts all": 552.947,
+     "lower": 462.839,
+     "upper": 656.594,
+     "width": 0.35,
+     "status": "AUTO_ACCEPTED",
+     "form": "simple",
+     "model_error": 207.053,
+     "base_error": 123.75,
+     "cause": "model too low",
+     "ratio": 4.282
+    },
+    {
+     "series": "General|Co-payments|D07",
+     "origin": 54,
+     "demand_class": "SMOOTH",
+     "actual": 213.0,
+     "Average (baseline)": 171.5,
+     "Hybrid, reviewer accepts all": 147.123,
+     "lower": 109.048,
+     "upper": 191.721,
+     "width": 0.562,
+     "status": "PENDING_REVIEW",
+     "form": "simple",
+     "model_error": 65.877,
+     "base_error": 41.5,
+     "cause": "model too low",
+     "ratio": 4.242
+    },
+    {
+     "series": "Concessional|Co-payments|P03",
+     "origin": 51,
+     "demand_class": "SMOOTH",
+     "actual": 351.0,
+     "Average (baseline)": 493.5,
+     "Hybrid, reviewer accepts all": 589.529,
+     "lower": 473.662,
+     "upper": 722.806,
+     "width": 0.423,
+     "status": "PENDING_REVIEW",
+     "form": "simple",
+     "model_error": 238.529,
+     "base_error": 142.5,
+     "cause": "model too high",
+     "ratio": 4.228
+    },
+    {
+     "series": "General|Co-payments|J04",
+     "origin": 57,
+     "demand_class": "ERRATIC",
+     "actual": 2477.0,
+     "Average (baseline)": 2393.5,
+     "Hybrid, reviewer accepts all": 1817.708,
+     "lower": 1271.643,
+     "upper": 2453.78,
+     "width": 0.65,
+     "status": "PENDING_REVIEW",
+     "form": "simple",
+     "model_error": 659.292,
+     "base_error": 83.5,
+     "cause": "model too low",
+     "ratio": 4.074
+    },
+    {
+     "series": "Concessional|Co-payments|D11",
+     "origin": 51,
+     "demand_class": "ERRATIC",
+     "actual": 1201.0,
+     "Average (baseline)": 1147.25,
+     "Hybrid, reviewer accepts all": 1398.253,
+     "lower": 1189.267,
+     "upper": 1625.604,
+     "width": 0.312,
+     "status": "AUTO_ACCEPTED",
+     "form": "simple",
+     "model_error": 197.253,
+     "base_error": 53.75,
+     "cause": "model too high",
+     "ratio": 3.529
+    }
+   ]
+  }
+ },
+ "carparts": {
+  "limits_validation": [
+   {
+    "limit": 0.4,
+    "review_share": 1.0,
+    "wape": 0.9552845528455285,
+    "baseline": 0.9552845528455285
+   },
+   {
+    "limit": 0.5,
+    "review_share": 1.0,
+    "wape": 0.9552845528455285,
+    "baseline": 0.9552845528455285
+   },
+   {
+    "limit": 0.6,
+    "review_share": 1.0,
+    "wape": 0.9552845528455285,
+    "baseline": 0.9552845528455285
+   },
+   {
+    "limit": 0.8,
+    "review_share": 1.0,
+    "wape": 0.9552845528455285,
+    "baseline": 0.9552845528455285
+   },
+   {
+    "limit": 1.0,
+    "review_share": 1.0,
+    "wape": 0.9552845528455285,
+    "baseline": 0.9552845528455285
+   },
+   {
+    "limit": "none",
+    "review_share": 0.0,
+    "wape": 1.073687804878049,
+    "baseline": 0.9552845528455285
+   }
+  ],
+  "limits_test": [
+   {
+    "limit": 0.4,
+    "review_share": 1.0,
+    "wape": 1.0974025974025974,
+    "baseline": 1.0974025974025974
+   },
+   {
+    "limit": 0.5,
+    "review_share": 1.0,
+    "wape": 1.0974025974025974,
+    "baseline": 1.0974025974025974
+   },
+   {
+    "limit": 0.6,
+    "review_share": 1.0,
+    "wape": 1.0974025974025974,
+    "baseline": 1.0974025974025974
+   },
+   {
+    "limit": 0.8,
+    "review_share": 1.0,
+    "wape": 1.0974025974025974,
+    "baseline": 1.0974025974025974
+   },
+   {
+    "limit": 1.0,
+    "review_share": 1.0,
+    "wape": 1.0974025974025974,
+    "baseline": 1.0974025974025974
+   },
+   {
+    "limit": "none",
+    "review_share": 0.0,
+    "wape": 1.263149350649351,
+    "baseline": 1.0974025974025974
+   }
+  ],
+  "vs_seasonal_naive": {
+   "series": 22,
+   "cases": 42,
+   "seasonal_naive_wape": 1.3376623376623376,
+   "model_wape": 1.2631493506493505,
+   "gain_95": [
+    -0.23263629313973053,
+    0.4675506807538546
+   ],
+   "model_better_share": 0.47619047619047616,
+   "median_error_ratio": 1.1424545356031601
+  },
+  "errors": {
+   "modelled_cases": 42,
+   "model_better_share": 0.35714285714285715,
+   "clearly_worse_cases": 8,
+   "causes": {
+    "model too high": 7,
+    "demand collapsed": 1
+   },
+   "caught_by_review": 8,
+   "worst": [
+    {
+     "series": "part-2565",
+     "origin": 39,
+     "demand_class": "SMOOTH",
+     "actual": 1.0,
+     "Average (baseline)": 3.5,
+     "Hybrid, reviewer accepts all": 4.923,
+     "lower": 2.124,
+     "upper": 8.142,
+     "width": 1.222,
+     "status": "PENDING_REVIEW",
+     "form": "simple",
+     "model_error": 3.923,
+     "base_error": 2.5,
+     "cause": "demand collapsed",
+     "ratio": 3.005
+    },
+    {
+     "series": "part-2658",
+     "origin": 39,
+     "demand_class": "SMOOTH",
+     "actual": 3.0,
+     "Average (baseline)": 4.0,
+     "Hybrid, reviewer accepts all": 5.615,
+     "lower": 2.377,
+     "upper": 9.34,
+     "width": 1.24,
+     "status": "PENDING_REVIEW",
+     "form": "simple",
+     "model_error": 2.615,
+     "base_error": 1.0,
+     "cause": "model too high",
+     "ratio": 2.14
+    },
+    {
+     "series": "part-2670",
+     "origin": 39,
+     "demand_class": "SMOOTH",
+     "actual": 2.0,
+     "Average (baseline)": 4.0,
+     "Hybrid, reviewer accepts all": 5.072,
+     "lower": 2.096,
+     "upper": 8.494,
+     "width": 1.261,
+     "status": "PENDING_REVIEW",
+     "form": "damped trend",
+     "model_error": 3.072,
+     "base_error": 2.0,
+     "cause": "model too high",
+     "ratio": 1.94
+    },
+    {
+     "series": "part-2646",
+     "origin": 39,
+     "demand_class": "ERRATIC",
+     "actual": 2.0,
+     "Average (baseline)": 3.25,
+     "Hybrid, reviewer accepts all": 5.769,
+     "lower": 1.989,
+     "upper": 10.117,
+     "width": 1.409,
+     "status": "PENDING_REVIEW",
+     "form": "simple",
+     "model_error": 3.769,
+     "base_error": 1.25,
+     "cause": "model too high",
+     "ratio": 1.885
+    },
+    {
+     "series": "part-2608",
+     "origin": 42,
+     "demand_class": "SMOOTH",
+     "actual": 2.0,
+     "Average (baseline)": 3.5,
+     "Hybrid, reviewer accepts all": 4.753,
+     "lower": 1.891,
+     "upper": 8.107,
+     "width": 1.308,
+     "status": "PENDING_REVIEW",
+     "form": "simple",
+     "model_error": 2.753,
+     "base_error": 1.5,
+     "cause": "model too high",
+     "ratio": 1.82
+    },
+    {
+     "series": "part-2636",
+     "origin": 42,
+     "demand_class": "SMOOTH",
+     "actual": 3.0,
+     "Average (baseline)": 3.0,
+     "Hybrid, reviewer accepts all": 5.357,
+     "lower": 2.456,
+     "upper": 8.694,
+     "width": 1.164,
+     "status": "PENDING_REVIEW",
+     "form": "simple",
+     "model_error": 2.357,
+     "base_error": 0.0,
+     "cause": "model too high",
+     "ratio": 1.585
+    },
+    {
+     "series": "part-2584",
+     "origin": 42,
+     "demand_class": "SMOOTH",
+     "actual": 2.0,
+     "Average (baseline)": 3.25,
+     "Hybrid, reviewer accepts all": 3.882,
+     "lower": 1.264,
+     "upper": 6.893,
+     "width": 1.45,
+     "status": "PENDING_REVIEW",
+     "form": "damped trend",
+     "model_error": 1.882,
+     "base_error": 1.25,
+     "cause": "model too high",
+     "ratio": 1.468
+    },
+    {
+     "series": "part-2537",
+     "origin": 39,
+     "demand_class": "SMOOTH",
+     "actual": 3.0,
+     "Average (baseline)": 3.75,
+     "Hybrid, reviewer accepts all": 4.769,
+     "lower": 2.076,
+     "upper": 7.867,
+     "width": 1.214,
+     "status": "PENDING_REVIEW",
+     "form": "simple",
+     "model_error": 1.769,
+     "base_error": 0.75,
+     "cause": "model too high",
+     "ratio": 1.179
+    }
+   ]
+  }
+ }
+}

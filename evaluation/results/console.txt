@@ -1,0 +1,7 @@
+pbs 320 series, Average (baseline): 23.0%, Seasonal naive: 8.2%, SBA: 28.4%, ets-v1 everywhere: 5.5%, theta-v1 everywhere: 13.0%, Hybrid, reviewer accepts all: 5.4%, Hybrid, nobody reviews: 10.3%
+carparts 1214 series, Average (baseline): 84.3%, Seasonal naive: 107.7%, SBA: 105.5%, ets-v1 everywhere: 89.8%, theta-v1 everywhere: 86.6%, Hybrid, reviewer accepts all: 84.5%, Hybrid, nobody reviews: 84.3%
+depot 290 series, Average (baseline): 39.8%, Seasonal naive: 25.7%, SBA: 45.2%, ets-v1 everywhere: 25.4%, theta-v1 everywhere: 25.3%, Hybrid, reviewer accepts all: 25.4%, Hybrid, nobody reviews: 36.0%
+depot-seed-43 290 series, Average (baseline): 38.0%, Seasonal naive: 23.0%, SBA: 44.8%, ets-v1 everywhere: 21.2%, theta-v1 everywhere: 21.9%, Hybrid, reviewer accepts all: 21.8%, Hybrid, nobody reviews: 31.6%
+depot-seed-44 290 series, Average (baseline): 37.6%, Seasonal naive: 24.7%, SBA: 42.4%, ets-v1 everywhere: 24.3%, theta-v1 everywhere: 25.9%, Hybrid, reviewer accepts all: 25.3%, Hybrid, nobody reviews: 33.6%
+depot-seed-45 290 series, Average (baseline): 37.7%, Seasonal naive: 26.3%, SBA: 43.9%, ets-v1 everywhere: 23.7%, theta-v1 everywhere: 24.3%, Hybrid, reviewer accepts all: 23.7%, Hybrid, nobody reviews: 32.3%
+depot-seed-46 290 series, Average (baseline): 40.2%, Seasonal naive: 21.6%, SBA: 47.0%, ets-v1 everywhere: 21.4%, theta-v1 everywhere: 22.4%, Hybrid, reviewer accepts all: 22.1%, Hybrid, nobody reviews: 33.4%
