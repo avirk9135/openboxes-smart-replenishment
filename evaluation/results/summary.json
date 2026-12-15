@@ -1,0 +1,1337 @@
+{
+ "python": "3.11.9",
+ "seed": 42,
+ "limit": 16,
+ "pbs": {
+  "test": {
+   "overall": {
+    "Average (baseline)": {
+     "wape": 0.16961499301982946,
+     "median_scaled_error": 1.2264350176780336,
+     "bias": -0.028094140596999974,
+     "under": 0.09885456680841471,
+     "over": 0.07076042621141475,
+     "cases": 128
+    },
+    "Seasonal naive": {
+     "wape": 0.07660885589974463,
+     "median_scaled_error": 0.6239679884960382,
+     "bias": -0.04532082983928983,
+     "under": 0.06096484286951723,
+     "over": 0.0156440130302274,
+     "cases": 128
+    },
+    "SBA": {
+     "wape": 0.2179478461161138,
+     "median_scaled_error": 2.1157319375550805,
+     "bias": -0.08481145706777814,
+     "under": 0.15137965159194597,
+     "over": 0.06656819452416783,
+     "cases": 128
+    },
+    "ets-v1 everywhere": {
+     "wape": 0.05051913717992176,
+     "median_scaled_error": 0.5625079597857079,
+     "bias": 0.0011089848750652526,
+     "under": 0.024705076152428253,
+     "over": 0.02581406102749351,
+     "cases": 128
+    },
+    "theta-v1 everywhere": {
+     "wape": 0.13192504784070708,
+     "median_scaled_error": 0.9306967808533632,
+     "bias": -0.024238137677629865,
+     "under": 0.07808159275916846,
+     "over": 0.053843455081538594,
+     "cases": 128
+    },
+    "Hybrid, reviewer accepts all": {
+     "wape": 0.05051913717992176,
+     "median_scaled_error": 0.5625079597857079,
+     "bias": 0.0011089848750652526,
+     "under": 0.024705076152428253,
+     "over": 0.02581406102749351,
+     "cases": 128
+    },
+    "Hybrid, nobody reviews": {
+     "wape": 0.053772718101656576,
+     "median_scaled_error": 0.6000149751195304,
+     "bias": 0.007230589740016531,
+     "under": 0.02327106418082002,
+     "over": 0.03050165392083655,
+     "cases": 128
+    }
+   },
+   "by_class": {
+    "ERRATIC": {
+     "Average (baseline)": {
+      "wape": 0.18342224133526908,
+      "median_scaled_error": 1.2136223166868505,
+      "bias": -0.0447509142467286,
+      "under": 0.11408657779099883,
+      "over": 0.06933566354427023,
+      "cases": 24
+     },
+     "Seasonal naive": {
+      "wape": 0.07844188430211692,
+      "median_scaled_error": 1.7107033438280785,
+      "bias": -0.07353977579533807,
+      "under": 0.07599083004872749,
+      "over": 0.002451054253389422,
+      "cases": 24
+     },
+     "SBA": {
+      "wape": 0.23421876244538198,
+      "median_scaled_error": 3.2391099338305502,
+      "bias": -0.11167553940796603,
+      "under": 0.172947150926674,
+      "over": 0.06127161151870798,
+      "cases": 24
+     },
+     "ets-v1 everywhere": {
+      "wape": 0.04798702196157055,
+      "median_scaled_error": 0.7025628074566854,
+      "bias": 0.005697743616825829,
+      "under": 0.02114463917237236,
+      "over": 0.02684238278919819,
+      "cases": 24
+     },
+     "theta-v1 everywhere": {
+      "wape": 0.17145815891607344,
+      "median_scaled_error": 2.5620728823504626,
+      "bias": -0.03238671173191714,
+      "under": 0.10192243532399531,
+      "over": 0.06953572359207816,
+      "cases": 24
+     },
+     "Hybrid, reviewer accepts all": {
+      "wape": 0.04798702196157055,
+      "median_scaled_error": 0.7025628074566854,
+      "bias": 0.005697743616825829,
+      "under": 0.02114463917237236,
+      "over": 0.02684238278919819,
+      "cases": 24
+     },
+     "Hybrid, nobody reviews": {
+      "wape": 0.04800510083797585,
+      "median_scaled_error": 0.7753700916817283,
+      "bias": 0.00573543067242136,
+      "under": 0.021134835082777248,
+      "over": 0.026870265755198606,
+      "cases": 24
+     }
+    },
+    "SMOOTH": {
+     "Average (baseline)": {
+      "wape": 0.1659741974569672,
+      "median_scaled_error": 1.2264350176780336,
+      "bias": -0.02370196148860227,
+      "under": 0.09483807947278473,
+      "over": 0.07113611798418247,
+      "cases": 104
+     },
+     "Seasonal naive": {
+      "wape": 0.07612550965134735,
+      "median_scaled_error": 0.5813611212492795,
+      "bias": -0.037879853123419155,
+      "under": 0.05700268138738325,
+      "over": 0.01912282826396409,
+      "cases": 104
+     },
+     "SBA": {
+      "wape": 0.21365741266971447,
+      "median_scaled_error": 2.001990722582962,
+      "bias": -0.07772774063492793,
+      "under": 0.14569257665232122,
+      "over": 0.06796483601739327,
+      "cases": 104
+     },
+     "ets-v1 everywhere": {
+      "wape": 0.051186823719702484,
+      "median_scaled_error": 0.5412303637124862,
+      "bias": -0.00010101237307328761,
+      "under": 0.02564391804638788,
+      "over": 0.025542905673314603,
+      "cases": 104
+     },
+     "theta-v1 everywhere": {
+      "wape": 0.12150066985451648,
+      "median_scaled_error": 0.8142771541527438,
+      "bias": -0.022089462461343017,
+      "under": 0.07179506615792974,
+      "over": 0.04970560369658675,
+      "cases": 104
+     },
+     "Hybrid, reviewer accepts all": {
+      "wape": 0.051186823719702484,
+      "median_scaled_error": 0.5412303637124862,
+      "bias": -0.00010101237307328761,
+      "under": 0.02564391804638788,
+      "over": 0.025542905673314603,
+      "cases": 104
+     },
+     "Hybrid, nobody reviews": {
+      "wape": 0.055293565330746766,
+      "median_scaled_error": 0.5722232370202823,
+      "bias": 0.007624844147173579,
+      "under": 0.02383436059178659,
+      "over": 0.031459204738960175,
+      "cases": 104
+     }
+    }
+   },
+   "gain_95": {
+    "Seasonal naive": [
+     0.05504502134852369,
+     0.10593677526338627
+    ],
+    "SBA": [
+     -0.05760606405641421,
+     -0.04352760427395287
+    ],
+    "ets-v1 everywhere": [
+     0.10269221608564742,
+     0.13325269613205862
+    ],
+    "theta-v1 everywhere": [
+     0.02619682374537412,
+     0.08357279165725007
+    ],
+    "Hybrid, reviewer accepts all": [
+     0.10269221608564742,
+     0.13325269613205862
+    ],
+    "Hybrid, nobody reviews": [
+     0.08497246701816834,
+     0.12690612335457122
+    ]
+   },
+   "by_origin": {
+    "180": {
+     "Average (baseline)": 0.07664933173279379,
+     "Seasonal naive": 0.11129180349676844,
+     "SBA": 0.08282656970524609,
+     "ets-v1 everywhere": 0.04789806218281943,
+     "theta-v1 everywhere": 0.09347771840546344,
+     "Hybrid, reviewer accepts all": 0.04789806218281943,
+     "Hybrid, nobody reviews": 0.06307794651984833
+    },
+    "183": {
+     "Average (baseline)": 0.3405111919957679,
+     "Seasonal naive": 0.17893394325518916,
+     "SBA": 0.31825063234294154,
+     "ets-v1 everywhere": 0.08620373159868408,
+     "theta-v1 everywhere": 0.05149532426490708,
+     "Hybrid, reviewer accepts all": 0.08620373159868408,
+     "Hybrid, nobody reviews": 0.11056021294567955
+    },
+    "186": {
+     "Average (baseline)": 0.11689095822273624,
+     "Seasonal naive": 0.1246303055147776,
+     "SBA": 0.22500079511420928,
+     "ets-v1 everywhere": 0.05088855936435392,
+     "theta-v1 everywhere": 0.26780809835958924,
+     "Hybrid, reviewer accepts all": 0.05088855936435392,
+     "Hybrid, nobody reviews": 0.04646556808046551
+    },
+    "189": {
+     "Average (baseline)": 0.19407892695731135,
+     "Seasonal naive": 0.033973491982194196,
+     "SBA": 0.2682319139371334,
+     "ets-v1 everywhere": 0.09018887316267482,
+     "theta-v1 everywhere": 0.09654669115747472,
+     "Hybrid, reviewer accepts all": 0.09018887316267482,
+     "Hybrid, nobody reviews": 0.08975903959285325
+    },
+    "192": {
+     "Average (baseline)": 0.0410239184771997,
+     "Seasonal naive": 0.0647342787366901,
+     "SBA": 0.06581955474699581,
+     "ets-v1 everywhere": 0.008670265014453138,
+     "theta-v1 everywhere": 0.10353741148535721,
+     "Hybrid, reviewer accepts all": 0.008670265014453138,
+     "Hybrid, nobody reviews": 0.007508154560929012
+    },
+    "195": {
+     "Average (baseline)": 0.43581127669692477,
+     "Seasonal naive": 0.017652729877860623,
+     "SBA": 0.3863143752541793,
+     "ets-v1 everywhere": 0.03682998842482506,
+     "theta-v1 everywhere": 0.1343630616924879,
+     "Hybrid, reviewer accepts all": 0.03682998842482506,
+     "Hybrid, nobody reviews": 0.04287872993337962
+    },
+    "198": {
+     "Average (baseline)": 0.029284505178857986,
+     "Seasonal naive": 0.04101186853061957,
+     "SBA": 0.14662187450566583,
+     "ets-v1 everywhere": 0.06663009737849471,
+     "theta-v1 everywhere": 0.19585099348336105,
+     "Hybrid, reviewer accepts all": 0.06663009737849471,
+     "Hybrid, nobody reviews": 0.061054518480971834
+    },
+    "201": {
+     "Average (baseline)": 0.2368316835463674,
+     "Seasonal naive": 0.06573089275759404,
+     "SBA": 0.29704008299847373,
+     "ets-v1 everywhere": 0.023436702376112534,
+     "theta-v1 everywhere": 0.09488931042859833,
+     "Hybrid, reviewer accepts all": 0.023436702376112534,
+     "Hybrid, nobody reviews": 0.025328883745685347
+    }
+   },
+   "status": {
+    "AUTO_ACCEPTED": 94,
+    "PENDING_REVIEW": 34
+   },
+   "interval_coverage": 0.7421875,
+   "median_width": 0.14414846505189688,
+   "failed_fits": 0,
+   "latency_ms": {
+    "ets-v1": [
+     343.50305001134984,
+     455.313240000396
+    ],
+    "theta-v1": [
+     57.55835000309162,
+     125.82848500169348
+    ]
+   }
+  },
+  "validation": {
+   "overall": {
+    "Average (baseline)": {
+     "wape": 0.20026964456063953,
+     "median_scaled_error": 1.2901887877390974,
+     "bias": -0.0037211826974636298,
+     "under": 0.10199541362905158,
+     "over": 0.09827423093158795,
+     "cases": 64
+    },
+    "Seasonal naive": {
+     "wape": 0.06415132976381564,
+     "median_scaled_error": 0.6539767179061851,
+     "bias": -0.0056899902263902674,
+     "under": 0.03492065999510296,
+     "over": 0.029230669768712688,
+     "cases": 64
+    },
+    "SBA": {
+     "wape": 0.24017745745612334,
+     "median_scaled_error": 2.3329258871044223,
+     "bias": -0.06317980284097262,
+     "under": 0.15167863014854796,
+     "over": 0.08849882730757536,
+     "cases": 64
+    },
+    "ets-v1 everywhere": {
+     "wape": 0.03364095724829825,
+     "median_scaled_error": 0.5437148621256092,
+     "bias": 0.009607371347058044,
+     "under": 0.012016792950620104,
+     "over": 0.021624164297678147,
+     "cases": 64
+    },
+    "theta-v1 everywhere": {
+     "wape": 0.15680625864049644,
+     "median_scaled_error": 1.177684775027453,
+     "bias": 0.02349456665608658,
+     "under": 0.06665584599220493,
+     "over": 0.0901504126482915,
+     "cases": 64
+    },
+    "Hybrid, reviewer accepts all": {
+     "wape": 0.03364095724829825,
+     "median_scaled_error": 0.5437148621256092,
+     "bias": 0.009607371347058044,
+     "under": 0.012016792950620104,
+     "over": 0.021624164297678147,
+     "cases": 64
+    },
+    "Hybrid, nobody reviews": {
+     "wape": 0.036066521390131584,
+     "median_scaled_error": 0.5828696138507682,
+     "bias": 0.014943978817048335,
+     "under": 0.010561271286541623,
+     "over": 0.02550525010358996,
+     "cases": 64
+    }
+   },
+   "by_class": {
+    "ERRATIC": {
+     "Average (baseline)": {
+      "wape": 0.20141793773344205,
+      "median_scaled_error": 1.441171864839331,
+      "bias": -0.03650696478785749,
+      "under": 0.11896245126064976,
+      "over": 0.08245548647279229,
+      "cases": 12
+     },
+     "Seasonal naive": {
+      "wape": 0.04992638746134567,
+      "median_scaled_error": 1.122801437515502,
+      "bias": -0.04974637684367022,
+      "under": 0.04983638215250795,
+      "over": 9.000530883772456e-05,
+      "cases": 12
+     },
+     "SBA": {
+      "wape": 0.25446051839759676,
+      "median_scaled_error": 2.64605175826677,
+      "bias": -0.10780391650845578,
+      "under": 0.18113221745302627,
+      "over": 0.07332830094457048,
+      "cases": 12
+     },
+     "ets-v1 everywhere": {
+      "wape": 0.03272088863201993,
+      "median_scaled_error": 0.7943119985853889,
+      "bias": 0.014112942472722394,
+      "under": 0.009303973079648769,
+      "over": 0.02341691555237116,
+      "cases": 12
+     },
+     "theta-v1 everywhere": {
+      "wape": 0.19793937494415753,
+      "median_scaled_error": 1.8797307435363781,
+      "bias": 0.0198979219666628,
+      "under": 0.08902072648874737,
+      "over": 0.10891864845541016,
+      "cases": 12
+     },
+     "Hybrid, reviewer accepts all": {
+      "wape": 0.03272088863201993,
+      "median_scaled_error": 0.7943119985853889,
+      "bias": 0.014112942472722394,
+      "under": 0.009303973079648769,
+      "over": 0.02341691555237116,
+      "cases": 12
+     },
+     "Hybrid, nobody reviews": {
+      "wape": 0.032757367097726184,
+      "median_scaled_error": 0.9843460390108082,
+      "bias": 0.014179438251920452,
+      "under": 0.009288964422902866,
+      "over": 0.023468402674823318,
+      "cases": 12
+     }
+    },
+    "SMOOTH": {
+     "Average (baseline)": {
+      "wape": 0.19998568223493746,
+      "median_scaled_error": 1.2901887877390974,
+      "bias": 0.004386439252101837,
+      "under": 0.09779962149141781,
+      "over": 0.10218606074351964,
+      "cases": 52
+     },
+     "Seasonal naive": {
+      "wape": 0.06766902698161663,
+      "median_scaled_error": 0.6194153832318059,
+      "bias": 0.005204748418915913,
+      "under": 0.03123213928135036,
+      "over": 0.03643688770026627,
+      "cases": 52
+     },
+     "SBA": {
+      "wape": 0.23664538803417712,
+      "median_scaled_error": 2.3329258871044223,
+      "bias": -0.052144670524992394,
+      "under": 0.14439502927958478,
+      "over": 0.09225035875459238,
+      "cases": 52
+     },
+     "ets-v1 everywhere": {
+      "wape": 0.03386848174315024,
+      "median_scaled_error": 0.5437148621256092,
+      "bias": 0.008493185104587173,
+      "under": 0.012687648319281538,
+      "over": 0.021180833423868707,
+      "cases": 52
+     },
+     "theta-v1 everywhere": {
+      "wape": 0.14663441782004205,
+      "median_scaled_error": 1.163757214979296,
+      "bias": 0.024383983762207833,
+      "under": 0.06112521702891709,
+      "over": 0.08550920079112494,
+      "cases": 52
+     },
+     "Hybrid, reviewer accepts all": {
+      "wape": 0.03386848174315024,
+      "median_scaled_error": 0.5437148621256092,
+      "bias": 0.008493185104587173,
+      "under": 0.012687648319281538,
+      "over": 0.021180833423868707,
+      "cases": 52
+     },
+     "Hybrid, nobody reviews": {
+      "wape": 0.03688484476889477,
+      "median_scaled_error": 0.5437148621256092,
+      "bias": 0.015133042657284745,
+      "under": 0.010875901055805014,
+      "over": 0.026008943713089757,
+      "cases": 52
+     }
+    }
+   },
+   "gain_95": {
+    "Seasonal naive": [
+     0.08325765512664637,
+     0.15095342507414525
+    ],
+    "SBA": [
+     -0.04720643955139022,
+     -0.006809802793232704
+    ],
+    "ets-v1 everywhere": [
+     0.15067205517088272,
+     0.17660594350479564
+    ],
+    "theta-v1 everywhere": [
+     0.02632552504095485,
+     0.12055591736539836
+    ],
+    "Hybrid, reviewer accepts all": [
+     0.15067205517088272,
+     0.17660594350479564
+    ],
+    "Hybrid, nobody reviews": [
+     0.14152606594223813,
+     0.1726121220134785
+    ]
+   },
+   "by_origin": {
+    "168": {
+     "Average (baseline)": 0.037908183012810334,
+     "Seasonal naive": 0.05197825455255601,
+     "SBA": 0.04798505299718957,
+     "ets-v1 everywhere": 0.0206998584284017,
+     "theta-v1 everywhere": 0.16946947716324995,
+     "Hybrid, reviewer accepts all": 0.0206998584284017,
+     "Hybrid, nobody reviews": 0.02079289261924156
+    },
+    "171": {
+     "Average (baseline)": 0.48795749564763446,
+     "Seasonal naive": 0.02938043042443983,
+     "SBA": 0.4479282982208521,
+     "ets-v1 everywhere": 0.0576753711456566,
+     "theta-v1 everywhere": 0.19051130849659373,
+     "Hybrid, reviewer accepts all": 0.0576753711456566,
+     "Hybrid, nobody reviews": 0.07580267122776708
+    },
+    "174": {
+     "Average (baseline)": 0.09297011824453148,
+     "Seasonal naive": 0.08669061972444958,
+     "SBA": 0.19073601472408988,
+     "ets-v1 everywhere": 0.049257306206547925,
+     "theta-v1 everywhere": 0.27083875882806835,
+     "Hybrid, reviewer accepts all": 0.049257306206547925,
+     "Hybrid, nobody reviews": 0.04671609295641236
+    },
+    "177": {
+     "Average (baseline)": 0.2618080237366245,
+     "Seasonal naive": 0.07343761695833916,
+     "SBA": 0.3196501609261464,
+     "ets-v1 everywhere": 0.018654790477169274,
+     "theta-v1 everywhere": 0.038519946902795824,
+     "Hybrid, reviewer accepts all": 0.018654790477169274,
+     "Hybrid, nobody reviews": 0.018722929057397437
+    }
+   },
+   "status": {
+    "AUTO_ACCEPTED": 52,
+    "PENDING_REVIEW": 12
+   },
+   "interval_coverage": 0.796875,
+   "median_width": 0.12529617300360685,
+   "failed_fits": 0,
+   "latency_ms": {
+    "ets-v1": [
+     339.35254999960307,
+     411.042430010275
+    ],
+    "theta-v1": [
+     52.867350008455105,
+     126.86118500714656
+    ]
+   }
+  },
+  "series": 16,
+  "seconds": 12.6
+ },
+ "carparts": {
+  "test": {
+   "overall": {
+    "Average (baseline)": {
+     "wape": 1.055084745762712,
+     "median_scaled_error": 1.8455357142857145,
+     "bias": -0.038135593220338986,
+     "under": 0.5466101694915254,
+     "over": 0.5084745762711864,
+     "cases": 64
+    },
+    "Seasonal naive": {
+     "wape": 1.2542372881355932,
+     "median_scaled_error": 2.0,
+     "bias": -0.03389830508474576,
+     "under": 0.6440677966101694,
+     "over": 0.6101694915254238,
+     "cases": 64
+    },
+    "SBA": {
+     "wape": 1.3132422000241428,
+     "median_scaled_error": 2.099284184535913,
+     "bias": 0.3672795531953476,
+     "under": 0.4729813234143975,
+     "over": 0.8402608766097452,
+     "cases": 64
+    },
+    "ets-v1 everywhere": {
+     "wape": 1.080385254434803,
+     "median_scaled_error": 1.6166666448955924,
+     "bias": 0.009987987761113537,
+     "under": 0.5351986333368447,
+     "over": 0.5451866210979583,
+     "cases": 64
+    },
+    "theta-v1 everywhere": {
+     "wape": 1.2349841127762784,
+     "median_scaled_error": 1.8696967738962273,
+     "bias": -0.025246443461991404,
+     "under": 0.6301152781191349,
+     "over": 0.6048688346571436,
+     "cases": 64
+    },
+    "Hybrid, reviewer accepts all": {
+     "wape": 1.055084745762712,
+     "median_scaled_error": 1.8455357142857145,
+     "bias": -0.038135593220338986,
+     "under": 0.5466101694915254,
+     "over": 0.5084745762711864,
+     "cases": 64
+    },
+    "Hybrid, nobody reviews": {
+     "wape": 1.055084745762712,
+     "median_scaled_error": 1.8455357142857145,
+     "bias": -0.038135593220338986,
+     "under": 0.5466101694915254,
+     "over": 0.5084745762711864,
+     "cases": 64
+    }
+   },
+   "by_class": {
+    "INTERMITTENT": {
+     "Average (baseline)": {
+      "wape": 1.055084745762712,
+      "median_scaled_error": 1.8455357142857145,
+      "bias": -0.038135593220338986,
+      "under": 0.5466101694915254,
+      "over": 0.5084745762711864,
+      "cases": 64
+     },
+     "Seasonal naive": {
+      "wape": 1.2542372881355932,
+      "median_scaled_error": 2.0,
+      "bias": -0.03389830508474576,
+      "under": 0.6440677966101694,
+      "over": 0.6101694915254238,
+      "cases": 64
+     },
+     "SBA": {
+      "wape": 1.3132422000241428,
+      "median_scaled_error": 2.099284184535913,
+      "bias": 0.3672795531953476,
+      "under": 0.4729813234143975,
+      "over": 0.8402608766097452,
+      "cases": 64
+     },
+     "ets-v1 everywhere": {
+      "wape": 1.080385254434803,
+      "median_scaled_error": 1.6166666448955924,
+      "bias": 0.009987987761113537,
+      "under": 0.5351986333368447,
+      "over": 0.5451866210979583,
+      "cases": 64
+     },
+     "theta-v1 everywhere": {
+      "wape": 1.2349841127762784,
+      "median_scaled_error": 1.8696967738962273,
+      "bias": -0.025246443461991404,
+      "under": 0.6301152781191349,
+      "over": 0.6048688346571436,
+      "cases": 64
+     },
+     "Hybrid, reviewer accepts all": {
+      "wape": 1.055084745762712,
+      "median_scaled_error": 1.8455357142857145,
+      "bias": -0.038135593220338986,
+      "under": 0.5466101694915254,
+      "over": 0.5084745762711864,
+      "cases": 64
+     },
+     "Hybrid, nobody reviews": {
+      "wape": 1.055084745762712,
+      "median_scaled_error": 1.8455357142857145,
+      "bias": -0.038135593220338986,
+      "under": 0.5466101694915254,
+      "over": 0.5084745762711864,
+      "cases": 64
+     }
+    }
+   },
+   "gain_95": {
+    "Seasonal naive": [
+     -0.40427393617021273,
+     -0.06506215119228821
+    ],
+    "SBA": [
+     -0.8648407584535297,
+     0.07764544534116045
+    ],
+    "ets-v1 everywhere": [
+     -0.20264808427859307,
+     0.13546921427651826
+    ],
+    "theta-v1 everywhere": [
+     -0.3948739335306486,
+     -0.00414412657715385
+    ],
+    "Hybrid, reviewer accepts all": [
+     0.0,
+     0.0
+    ],
+    "Hybrid, nobody reviews": [
+     0.0,
+     0.0
+    ]
+   },
+   "by_origin": {
+    "39": {
+     "Average (baseline)": 0.881578947368421,
+     "Seasonal naive": 0.9473684210526315,
+     "SBA": 1.0246975498150142,
+     "ets-v1 everywhere": 0.911122705755072,
+     "theta-v1 everywhere": 0.9294231197818749,
+     "Hybrid, reviewer accepts all": 0.881578947368421,
+     "Hybrid, nobody reviews": 0.881578947368421
+    },
+    "42": {
+     "Average (baseline)": 1.3269230769230769,
+     "Seasonal naive": 1.6923076923076923,
+     "SBA": 1.7646279503131803,
+     "ets-v1 everywhere": 1.280163022938424,
+     "theta-v1 everywhere": 1.5125962087739024,
+     "Hybrid, reviewer accepts all": 1.3269230769230769,
+     "Hybrid, nobody reviews": 1.3269230769230769
+    },
+    "45": {
+     "Average (baseline)": 1.6944444444444444,
+     "Seasonal naive": 1.4444444444444444,
+     "SBA": 1.7262038041578167,
+     "ets-v1 everywhere": 1.9068941083022293,
+     "theta-v1 everywhere": 1.9942344703268593,
+     "Hybrid, reviewer accepts all": 1.6944444444444444,
+     "Hybrid, nobody reviews": 1.6944444444444444
+    },
+    "48": {
+     "Average (baseline)": 0.7222222222222222,
+     "Seasonal naive": 1.1666666666666667,
+     "SBA": 1.085335486858192,
+     "ets-v1 everywhere": 0.7015129071881909,
+     "theta-v1 everywhere": 0.97739791283013,
+     "Hybrid, reviewer accepts all": 0.7222222222222222,
+     "Hybrid, nobody reviews": 0.7222222222222222
+    }
+   },
+   "status": {
+    "AVERAGE": 64
+   },
+   "interval_coverage": null,
+   "median_width": null,
+   "failed_fits": 0,
+   "latency_ms": {
+    "ets-v1": [
+     119.11104999308009,
+     265.99272999446833
+    ],
+    "theta-v1": [
+     96.82489999977406,
+     188.21247499727164
+    ]
+   }
+  },
+  "validation": {
+   "overall": {
+    "Average (baseline)": {
+     "wape": 1.065217391304348,
+     "median_scaled_error": 1.3492647058823528,
+     "bias": 0.2826086956521739,
+     "under": 0.391304347826087,
+     "over": 0.6739130434782609,
+     "cases": 32
+    },
+    "Seasonal naive": {
+     "wape": 1.5217391304347827,
+     "median_scaled_error": 1.8684210526315788,
+     "bias": 0.13043478260869565,
+     "under": 0.6956521739130435,
+     "over": 0.8260869565217391,
+     "cases": 32
+    },
+    "SBA": {
+     "wape": 1.804704033295193,
+     "median_scaled_error": 2.4415512626616707,
+     "bias": 0.8785149547529876,
+     "under": 0.4630945392711027,
+     "over": 1.3416094940240904,
+     "cases": 32
+    },
+    "ets-v1 everywhere": {
+     "wape": 1.1762269825899214,
+     "median_scaled_error": 1.3043260749581171,
+     "bias": 0.565635364956358,
+     "under": 0.3052958088167817,
+     "over": 0.8709311737731397,
+     "cases": 32
+    },
+    "theta-v1 everywhere": {
+     "wape": 1.0257896257832635,
+     "median_scaled_error": 1.134653030404822,
+     "bias": 0.14606542952226106,
+     "under": 0.43986209813050126,
+     "over": 0.5859275276527622,
+     "cases": 32
+    },
+    "Hybrid, reviewer accepts all": {
+     "wape": 1.065217391304348,
+     "median_scaled_error": 1.3492647058823528,
+     "bias": 0.2826086956521739,
+     "under": 0.391304347826087,
+     "over": 0.6739130434782609,
+     "cases": 32
+    },
+    "Hybrid, nobody reviews": {
+     "wape": 1.065217391304348,
+     "median_scaled_error": 1.3492647058823528,
+     "bias": 0.2826086956521739,
+     "under": 0.391304347826087,
+     "over": 0.6739130434782609,
+     "cases": 32
+    }
+   },
+   "by_class": {
+    "INTERMITTENT": {
+     "Average (baseline)": {
+      "wape": 1.065217391304348,
+      "median_scaled_error": 1.3492647058823528,
+      "bias": 0.2826086956521739,
+      "under": 0.391304347826087,
+      "over": 0.6739130434782609,
+      "cases": 32
+     },
+     "Seasonal naive": {
+      "wape": 1.5217391304347827,
+      "median_scaled_error": 1.8684210526315788,
+      "bias": 0.13043478260869565,
+      "under": 0.6956521739130435,
+      "over": 0.8260869565217391,
+      "cases": 32
+     },
+     "SBA": {
+      "wape": 1.804704033295193,
+      "median_scaled_error": 2.4415512626616707,
+      "bias": 0.8785149547529876,
+      "under": 0.4630945392711027,
+      "over": 1.3416094940240904,
+      "cases": 32
+     },
+     "ets-v1 everywhere": {
+      "wape": 1.1762269825899214,
+      "median_scaled_error": 1.3043260749581171,
+      "bias": 0.565635364956358,
+      "under": 0.3052958088167817,
+      "over": 0.8709311737731397,
+      "cases": 32
+     },
+     "theta-v1 everywhere": {
+      "wape": 1.0257896257832635,
+      "median_scaled_error": 1.134653030404822,
+      "bias": 0.14606542952226106,
+      "under": 0.43986209813050126,
+      "over": 0.5859275276527622,
+      "cases": 32
+     },
+     "Hybrid, reviewer accepts all": {
+      "wape": 1.065217391304348,
+      "median_scaled_error": 1.3492647058823528,
+      "bias": 0.2826086956521739,
+      "under": 0.391304347826087,
+      "over": 0.6739130434782609,
+      "cases": 32
+     },
+     "Hybrid, nobody reviews": {
+      "wape": 1.065217391304348,
+      "median_scaled_error": 1.3492647058823528,
+      "bias": 0.2826086956521739,
+      "under": 0.391304347826087,
+      "over": 0.6739130434782609,
+      "cases": 32
+     }
+    }
+   },
+   "gain_95": {
+    "Seasonal naive": [
+     -0.9583333333333334,
+     -0.17495192307692334
+    ],
+    "SBA": [
+     -1.9274248744763935,
+     -0.26986955269234425
+    ],
+    "ets-v1 everywhere": [
+     -0.4889517456481053,
+     0.12418130343788067
+    ],
+    "theta-v1 everywhere": [
+     -0.15791115916145462,
+     0.37826754475282676
+    ],
+    "Hybrid, reviewer accepts all": [
+     0.0,
+     0.0
+    ],
+    "Hybrid, nobody reviews": [
+     0.0,
+     0.0
+    ]
+   },
+   "by_origin": {
+    "33": {
+     "Average (baseline)": 0.9583333333333334,
+     "Seasonal naive": 1.5,
+     "SBA": 1.5307511635345412,
+     "ets-v1 everywhere": 0.9837464842619891,
+     "theta-v1 everywhere": 0.9966681097015032,
+     "Hybrid, reviewer accepts all": 0.9583333333333334,
+     "Hybrid, nobody reviews": 0.9583333333333334
+    },
+    "36": {
+     "Average (baseline)": 1.1818181818181819,
+     "Seasonal naive": 1.5454545454545454,
+     "SBA": 2.1035617093977224,
+     "ets-v1 everywhere": 1.3862057080385748,
+     "theta-v1 everywhere": 1.0575585524179112,
+     "Hybrid, reviewer accepts all": 1.1818181818181819,
+     "Hybrid, nobody reviews": 1.1818181818181819
+    }
+   },
+   "status": {
+    "AVERAGE": 32
+   },
+   "interval_coverage": null,
+   "median_width": null,
+   "failed_fits": 0,
+   "latency_ms": {
+    "ets-v1": [
+     65.07754999620374,
+     177.35670000256505
+    ],
+    "theta-v1": [
+     94.6057999972254,
+     145.28608500841068
+    ]
+   }
+  },
+  "series": 16,
+  "seconds": 7.1
+ },
+ "depot": {
+  "test": {
+   "overall": {
+    "Average (baseline)": {
+     "wape": 0.18294919073960253,
+     "median_scaled_error": 1.0798299900627824,
+     "bias": 0.035868674451956566,
+     "under": 0.07354025814382299,
+     "over": 0.10940893259577955,
+     "cases": 64
+    },
+    "Seasonal naive": {
+     "wape": 0.15048145871747592,
+     "median_scaled_error": 0.8590433704373674,
+     "bias": 0.04054497029297275,
+     "under": 0.05496824421225159,
+     "over": 0.09551321450522433,
+     "cases": 64
+    },
+    "SBA": {
+     "wape": 0.20710924070266784,
+     "median_scaled_error": 1.5109195889003122,
+     "bias": -0.018997517126102387,
+     "under": 0.11305337891438509,
+     "over": 0.09405586178828272,
+     "cases": 64
+    },
+    "ets-v1 everywhere": {
+     "wape": 0.13477186284084058,
+     "median_scaled_error": 0.8832131132110067,
+     "bias": 0.0237624159104254,
+     "under": 0.05550472346520759,
+     "over": 0.07926713937563298,
+     "cases": 64
+    },
+    "theta-v1 everywhere": {
+     "wape": 0.13108571869450913,
+     "median_scaled_error": 1.0958820123236759,
+     "bias": 0.04156769839412155,
+     "under": 0.04475901015019379,
+     "over": 0.08632670854431534,
+     "cases": 64
+    },
+    "Hybrid, reviewer accepts all": {
+     "wape": 0.13477186284084058,
+     "median_scaled_error": 0.8832131132110067,
+     "bias": 0.0237624159104254,
+     "under": 0.05550472346520759,
+     "over": 0.07926713937563298,
+     "cases": 64
+    },
+    "Hybrid, nobody reviews": {
+     "wape": 0.18291692238622986,
+     "median_scaled_error": 1.085748146017251,
+     "bias": 0.09781189905817034,
+     "under": 0.04255251166402977,
+     "over": 0.1403644107222001,
+     "cases": 64
+    }
+   },
+   "by_class": {
+    "SMOOTH": {
+     "Average (baseline)": {
+      "wape": 0.18294919073960253,
+      "median_scaled_error": 1.0798299900627824,
+      "bias": 0.035868674451956566,
+      "under": 0.07354025814382299,
+      "over": 0.10940893259577955,
+      "cases": 64
+     },
+     "Seasonal naive": {
+      "wape": 0.15048145871747592,
+      "median_scaled_error": 0.8590433704373674,
+      "bias": 0.04054497029297275,
+      "under": 0.05496824421225159,
+      "over": 0.09551321450522433,
+      "cases": 64
+     },
+     "SBA": {
+      "wape": 0.20710924070266784,
+      "median_scaled_error": 1.5109195889003122,
+      "bias": -0.018997517126102387,
+      "under": 0.11305337891438509,
+      "over": 0.09405586178828272,
+      "cases": 64
+     },
+     "ets-v1 everywhere": {
+      "wape": 0.13477186284084058,
+      "median_scaled_error": 0.8832131132110067,
+      "bias": 0.0237624159104254,
+      "under": 0.05550472346520759,
+      "over": 0.07926713937563298,
+      "cases": 64
+     },
+     "theta-v1 everywhere": {
+      "wape": 0.13108571869450913,
+      "median_scaled_error": 1.0958820123236759,
+      "bias": 0.04156769839412155,
+      "under": 0.04475901015019379,
+      "over": 0.08632670854431534,
+      "cases": 64
+     },
+     "Hybrid, reviewer accepts all": {
+      "wape": 0.13477186284084058,
+      "median_scaled_error": 0.8832131132110067,
+      "bias": 0.0237624159104254,
+      "under": 0.05550472346520759,
+      "over": 0.07926713937563298,
+      "cases": 64
+     },
+     "Hybrid, nobody reviews": {
+      "wape": 0.18291692238622986,
+      "median_scaled_error": 1.085748146017251,
+      "bias": 0.09781189905817034,
+      "under": 0.04255251166402977,
+      "over": 0.1403644107222001,
+      "cases": 64
+     }
+    }
+   },
+   "gain_95": {
+    "Seasonal naive": [
+     0.0009617613819092081,
+     0.05402926917750011
+    ],
+    "SBA": [
+     -0.048802443611314666,
+     0.0011150494179347223
+    ],
+    "ets-v1 everywhere": [
+     0.011488926750904646,
+     0.08287230166596471
+    ],
+    "theta-v1 everywhere": [
+     0.0065827203775462,
+     0.0829795120615378
+    ],
+    "Hybrid, reviewer accepts all": [
+     0.011488926750904646,
+     0.08287230166596471
+    ],
+    "Hybrid, nobody reviews": [
+     -0.04041215634921141,
+     0.02765555053964324
+    ]
+   },
+   "by_origin": {
+    "48": {
+     "Average (baseline)": 0.0939969890854347,
+     "Seasonal naive": 0.15822356040647348,
+     "SBA": 0.12230493161553845,
+     "ets-v1 everywhere": 0.10455811194438117,
+     "theta-v1 everywhere": 0.07672880615959862,
+     "Hybrid, reviewer accepts all": 0.10455811194438117,
+     "Hybrid, nobody reviews": 0.08482549071327918
+    },
+    "51": {
+     "Average (baseline)": 0.4587353549276361,
+     "Seasonal naive": 0.10590397427061797,
+     "SBA": 0.43658104595652203,
+     "ets-v1 everywhere": 0.10119879864950317,
+     "theta-v1 everywhere": 0.11531432014039532,
+     "Hybrid, reviewer accepts all": 0.10119879864950317,
+     "Hybrid, nobody reviews": 0.420336410976144
+    },
+    "54": {
+     "Average (baseline)": 0.08921170094053882,
+     "Seasonal naive": 0.14881237047664594,
+     "SBA": 0.1296921007374627,
+     "ets-v1 everywhere": 0.1458799801174113,
+     "theta-v1 everywhere": 0.14995403637262322,
+     "Hybrid, reviewer accepts all": 0.1458799801174113,
+     "Hybrid, nobody reviews": 0.13886024194268662
+    },
+    "57": {
+     "Average (baseline)": 0.1799201289147341,
+     "Seasonal naive": 0.17193302038814545,
+     "SBA": 0.2141238240198347,
+     "ets-v1 everywhere": 0.17360843105757076,
+     "theta-v1 everywhere": 0.17471463099387027,
+     "Hybrid, reviewer accepts all": 0.17360843105757076,
+     "Hybrid, nobody reviews": 0.1681271595442241
+    }
+   },
+   "status": {
+    "PENDING_REVIEW": 37,
+    "AUTO_ACCEPTED": 27
+   },
+   "interval_coverage": 0.78125,
+   "median_width": 0.4365774288869001,
+   "failed_fits": 0,
+   "latency_ms": {
+    "ets-v1": [
+     197.5098499970045,
+     251.47571500710907
+    ],
+    "theta-v1": [
+     46.124599990434945,
+     64.27887499594362
+    ]
+   }
+  },
+  "validation": {
+   "overall": {
+    "Average (baseline)": {
+     "wape": 0.16694677385820222,
+     "median_scaled_error": 1.1197688368736274,
+     "bias": -0.13435615773788898,
+     "under": 0.15065146579804561,
+     "over": 0.016295308060156628,
+     "cases": 32
+    },
+    "Seasonal naive": {
+     "wape": 0.12925358652713287,
+     "median_scaled_error": 1.4829032929200032,
+     "bias": -0.030009009633377225,
+     "under": 0.07963129808025504,
+     "over": 0.04962228844687781,
+     "cases": 32
+    },
+    "SBA": {
+     "wape": 0.22055849568490035,
+     "median_scaled_error": 1.2669273550381503,
+     "bias": -0.20477607717110005,
+     "under": 0.21266728642800017,
+     "over": 0.007891209256900168,
+     "cases": 32
+    },
+    "ets-v1 everywhere": {
+     "wape": 0.13230379071077755,
+     "median_scaled_error": 1.1556973899283518,
+     "bias": -0.020233410080186875,
+     "under": 0.07626860039548221,
+     "over": 0.056035190315295344,
+     "cases": 32
+    },
+    "theta-v1 everywhere": {
+     "wape": 0.1572670720148437,
+     "median_scaled_error": 1.4676767567838875,
+     "bias": -0.061797350192004975,
+     "under": 0.10953221110342433,
+     "over": 0.04773486091141936,
+     "cases": 32
+    },
+    "Hybrid, reviewer accepts all": {
+     "wape": 0.13230379071077755,
+     "median_scaled_error": 1.1556973899283518,
+     "bias": -0.020233410080186875,
+     "under": 0.07626860039548221,
+     "over": 0.056035190315295344,
+     "cases": 32
+    },
+    "Hybrid, nobody reviews": {
+     "wape": 0.12202076336104446,
+     "median_scaled_error": 1.100388101146247,
+     "bias": -0.009054954595470491,
+     "under": 0.06553785897825748,
+     "over": 0.05648290438278698,
+     "cases": 32
+    }
+   },
+   "by_class": {
+    "SMOOTH": {
+     "Average (baseline)": {
+      "wape": 0.16694677385820222,
+      "median_scaled_error": 1.1197688368736274,
+      "bias": -0.13435615773788898,
+      "under": 0.15065146579804561,
+      "over": 0.016295308060156628,
+      "cases": 32
+     },
+     "Seasonal naive": {
+      "wape": 0.12925358652713287,
+      "median_scaled_error": 1.4829032929200032,
+      "bias": -0.030009009633377225,
+      "under": 0.07963129808025504,
+      "over": 0.04962228844687781,
+      "cases": 32
+     },
+     "SBA": {
+      "wape": 0.22055849568490035,
+      "median_scaled_error": 1.2669273550381503,
+      "bias": -0.20477607717110005,
+      "under": 0.21266728642800017,
+      "over": 0.007891209256900168,
+      "cases": 32
+     },
+     "ets-v1 everywhere": {
+      "wape": 0.13230379071077755,
+      "median_scaled_error": 1.1556973899283518,
+      "bias": -0.020233410080186875,
+      "under": 0.07626860039548221,
+      "over": 0.056035190315295344,
+      "cases": 32
+     },
+     "theta-v1 everywhere": {
+      "wape": 0.1572670720148437,
+      "median_scaled_error": 1.4676767567838875,
+      "bias": -0.061797350192004975,
+      "under": 0.10953221110342433,
+      "over": 0.04773486091141936,
+      "cases": 32
+     },
+     "Hybrid, reviewer accepts all": {
+      "wape": 0.13230379071077755,
+      "median_scaled_error": 1.1556973899283518,
+      "bias": -0.020233410080186875,
+      "under": 0.07626860039548221,
+      "over": 0.056035190315295344,
+      "cases": 32
+     },
+     "Hybrid, nobody reviews": {
+      "wape": 0.12202076336104446,
+      "median_scaled_error": 1.100388101146247,
+      "bias": -0.009054954595470491,
+      "under": 0.06553785897825748,
+      "over": 0.05648290438278698,
+      "cases": 32
+     }
+    }
+   },
+   "gain_95": {
+    "Seasonal naive": [
+     -0.028250057736211552,
+     0.07633636516786851
+    ],
+    "SBA": [
+     -0.071678236462089,
+     -0.027489871491527935
+    ],
+    "ets-v1 everywhere": [
+     -0.044484870512433806,
+     0.09798211990653069
+    ],
+    "theta-v1 everywhere": [
+     -0.056540562386228774,
+     0.049697271268202496
+    ],
+    "Hybrid, reviewer accepts all": [
+     -0.044484870512433806,
+     0.09798211990653069
+    ],
+    "Hybrid, nobody reviews": [
+     -0.026885569193032883,
+     0.1059538420592919
+    ]
+   },
+   "by_origin": {
+    "42": {
+     "Average (baseline)": 0.13501729339907279,
+     "Seasonal naive": 0.13915667083670616,
+     "SBA": 0.19828975881031125,
+     "ets-v1 everywhere": 0.14574310521682554,
+     "theta-v1 everywhere": 0.2140226741019438,
+     "Hybrid, reviewer accepts all": 0.14574310521682554,
+     "Hybrid, nobody reviews": 0.12871149730737394
+    },
+    "45": {
+     "Average (baseline)": 0.1953631541030847,
+     "Seasonal naive": 0.12044010740716485,
+     "SBA": 0.2403770735478116,
+     "ets-v1 everywhere": 0.12034316167006202,
+     "theta-v1 everywhere": 0.10675611014690185,
+     "Hybrid, reviewer accepts all": 0.12034316167006202,
+     "Hybrid, nobody reviews": 0.1160661898070022
+    }
+   },
+   "status": {
+    "AUTO_ACCEPTED": 19,
+    "PENDING_REVIEW": 13
+   },
+   "interval_coverage": 0.65625,
+   "median_width": 0.33878849272070244,
+   "failed_fits": 0,
+   "latency_ms": {
+    "ets-v1": [
+     191.94585000514053,
+     233.6647000076482
+    ],
+    "theta-v1": [
+     42.95279999496415,
+     70.72769499354763
+    ]
+   }
+  },
+  "series": 16,
+  "seconds": 7.7
+ }
+}

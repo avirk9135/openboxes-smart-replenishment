@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{% block title %}Replenishment{% endblock %} - OpenBoxes simulation</title>
+<link rel="stylesheet" href="/static/style.css"></head><body>
+<nav><b>OpenBoxes</b>{% if user %}<a href="/">Replenishment</a><a href="/reorder-report">Reorder Report</a>{% if "ROLE_ADMIN" in user.roles %}<a href="/monitor">Model Monitor</a>{% endif %}
+<form method="post" action="/logout">{{ depot_name }} | {{ user.username }} <button class="second">Sign out</button></form>{% endif %}</nav>
+<main>{% if notice %}<div class="banner info" role="status">{{ notice }}</div>{% endif %}{% block main %}{% endblock %}
+<p class="muted">Simulation of the OpenBoxes replenishment workflow. All data is synthetic.</p></main></body></html>

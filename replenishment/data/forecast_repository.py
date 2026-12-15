@@ -61,7 +61,7 @@ class ForecastRepository:
             connection.execute("UPDATE forecast_model_version SET is_active = (name = ?)", (name,))
 
     # Runs -----------------------------------------------------------------
-    def start_run(self, model_id: str, location_id: str, at: datetime) -> str:
+    def start_run(self, model_id: str | None, location_id: str, at: datetime) -> str:
         run_id = new_id()
         with self._database.connect() as connection:
             connection.execute(

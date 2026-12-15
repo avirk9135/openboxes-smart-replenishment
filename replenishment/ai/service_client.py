@@ -1,11 +1,14 @@
 """HTTP client for the Forecast Service: the only code that talks to the AI over the network."""
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterator, Mapping, Sequence
 from urllib.parse import urlsplit
 
 import requests
 
 from replenishment.domain.models import BatchResult, ForecastResult, ItemFailure
+
+
+CHUNK_SIZE = 50
 
 
 class ForecastServiceError(Exception):
@@ -14,6 +17,13 @@ class ForecastServiceError(Exception):
     def __init__(self, kind: str, message: str) -> None:
         super().__init__(message)
         self.kind = kind
+
+
+def in_chunks(histories: Mapping[str, Sequence[float]]) -> Iterator[dict[str, Sequence[float]]]:
+    """Split a depot into requests small enough for one timeout each."""
+    items = list(histories.items())
+    for start in range(0, len(items), CHUNK_SIZE):
+        yield dict(items[start : start + CHUNK_SIZE])
 
 
 class ForecastServiceClient:

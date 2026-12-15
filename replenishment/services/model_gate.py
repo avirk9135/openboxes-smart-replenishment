@@ -4,12 +4,11 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime
 
-from replenishment.ai.service_client import ForecastServiceClient
+from replenishment.ai.service_client import ForecastServiceClient, in_chunks
 from replenishment.data.demand_repository import DemandRepository
 from replenishment.data.event_log import EventLog
 from replenishment.data.forecast_repository import ForecastRepository, new_id
 from replenishment.domain.models import HORIZON_MONTHS
-from replenishment.services.forecast_refresh_job import CHUNK_SIZE
 
 REQUIRED_IMPROVEMENT = 0.10
 HELD_OUT_QUARTERS = 2
@@ -54,8 +53,7 @@ class ModelGate:
         for quarter in range(1, HELD_OUT_QUARTERS + 1):
             cut = quarter * HORIZON_MONTHS
             past = {p: h[:-cut] for p, h in histories.items() if len(h) > cut}
-            for start in range(0, len(past), CHUNK_SIZE):
-                chunk = dict(list(past.items())[start : start + CHUNK_SIZE])
+            for chunk in in_chunks(past):
                 answer = self._client.forecast_batch(
                     new_id(), model_name, HORIZON_MONTHS, location_id, chunk
                 )

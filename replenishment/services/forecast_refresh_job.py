@@ -3,9 +3,8 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime, timedelta
-from itertools import batched
 
-from replenishment.ai.service_client import ForecastServiceClient, ForecastServiceError
+from replenishment.ai.service_client import ForecastServiceClient, ForecastServiceError, in_chunks
 from replenishment.data.demand_repository import DemandRepository
 from replenishment.data.event_log import EventLog
 from replenishment.data.forecast_repository import ForecastRepository, new_id
@@ -21,7 +20,6 @@ from replenishment.rules.input_validation import InputError, check_history
 
 VALID_FOR = timedelta(hours=36)
 RETENTION = timedelta(days=730)
-CHUNK_SIZE = 50
 SAME_FORECAST_TOLERANCE = 0.01
 NOT_MODELLED = frozenset({"INTERMITTENT", "LUMPY", "INSUFFICIENT_HISTORY"})
 REVIEWED = frozenset({ForecastStatus.ACCEPTED, ForecastStatus.EDITED, ForecastStatus.REJECTED})
@@ -59,8 +57,11 @@ class ForecastRefreshJob:
         now = self._clock()
         model = self._forecasts.active_model()
         if model is None:
-            self._log.write("run_skipped", location_id=location_id, reason="no active model")
-            return RunSummary("FAILED", 0, 0, "no model has passed the backtest gate")
+            reason = "no model has passed the backtest gate"
+            run_id = self._forecasts.start_run(None, location_id, now)
+            self._forecasts.finish_run(run_id, "FAILED", 0, 0, reason, now)
+            self._log.write("run_skipped", run_id=run_id, reason=reason)
+            return RunSummary("FAILED", 0, 0, reason)
         run_id = self._forecasts.start_run(model["id"], location_id, now)
         rows, errors = [], []
         histories = self._histories(location_id, only_product, now)
@@ -76,9 +77,9 @@ class ForecastRefreshJob:
                 errors.append(str(error))
                 self._log.write("input_rejected", run_id=run_id, product_id=product_id,
                                 reason=str(error))
-        for chunk in batched(ready.items(), CHUNK_SIZE):
+        for chunk in in_chunks(ready):
             chunk_rows, chunk_errors = self._forecast_chunk(run_id, model["name"], location_id,
-                                                            dict(chunk))
+                                                            chunk)
             rows += chunk_rows
             errors += chunk_errors
 

@@ -1,0 +1,1 @@
+{% macro badge(source) %}<span class="badge {% if source == Source.AI %}ai{% elif source == Source.EDITED %}edited{% elif source == Source.AI_UNAVAILABLE %}off{% endif %}">{{ source }}</span>{% endmacro %}

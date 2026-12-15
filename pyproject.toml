@@ -20,6 +20,7 @@ max-complexity = 10
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+junit_family = "xunit1"
 
 [tool.coverage.run]
 branch = true

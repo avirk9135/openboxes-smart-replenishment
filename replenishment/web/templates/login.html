@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block main %}<div class="card login"><h1>Sign in (demo)</h1><p class="muted">Synthetic users without passwords. Real OpenBoxes keeps its own login.</p>
+<form method="post" action="/login"><label for="u">User</label><select id="u" name="user_id">{% for id, (name, roles) in users.items() %}<option value="{{ id }}">{{ name }} ({{ roles|sort|join(", ") }})</option>{% endfor %}</select><p><button>Sign in</button></p></form></div>{% endblock %}

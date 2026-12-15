@@ -1,0 +1,319 @@
+......................................F...................F...F...F.     [100%]
+================================== FAILURES ===================================
+________________ test_tc21_answer_that_trickles_in_is_cut_off _________________
+
+make_depot = <function make_depot.<locals>.build at 0x00000232FBC1A520>
+stub = <tests.conftest.StubService object at 0x00000232FBC5DD10>
+actual = <function actual.<locals>.<lambda> at 0x00000232FBC19760>
+
+    def test_tc21_answer_that_trickles_in_is_cut_off(make_depot, stub, actual):
+        """Every byte arrives in time, but the whole answer would take about a minute."""
+        stub.drip = 0.2
+        depot = make_depot(stub.url, timeout=1.0)
+        started = time.perf_counter()
+        depot.refresh_job.run(DEPOT)
+        seconds = time.perf_counter() - started
+>       assert seconds < 2.5
+E       assert 63.15976340000634 < 2.5
+
+tests\test_e_failure_injection.py:43: AssertionError
+_________________ test_tc46b_reorder_report_for_5000_products _________________
+
+make_depot = <function make_depot.<locals>.build at 0x00000232FBB81D00>
+stub = <tests.conftest.StubService object at 0x00000232FBDB3A10>
+actual = <function actual.<locals>.<lambda> at 0x00000232FBB82660>
+
+    def test_tc46b_reorder_report_for_5000_products(make_depot, stub, actual):
+        """REQ-07: the report must answer within 3 seconds at the 95th percentile."""
+        depot = make_depot(stub.url)
+        with depot.database.connect() as db:
+            ids = [f"bulk-{i:04d}" for i in range(4999)]
+            db.executemany("INSERT INTO product VALUES (?, ?, ?, 'Bulk', 1)", [(i, i, i) for i in ids])
+            db.executemany(
+                """INSERT INTO inventory_level (id, location_id, product_id, max_quantity,
+                       forecast_mode) VALUES (?, ?, ?, 2000, 'AI_ASSISTED')""",
+                [(f"level-{i}", DEPOT, i) for i in ids],
+            )
+            db.executemany(
+                "INSERT INTO product_availability VALUES (?, ?, ?, 'L', '2030-01-01', 100)",
+                [(f"lot-{i}", i, DEPOT) for i in ids],
+            )
+            db.executemany(
+                "INSERT INTO product_demand_details VALUES (?, ?, ?, 'ward-a', ?, 10, 10, NULL, 10)",
+                [(f"{i}-{m}", i, DEPOT, f"{2023 + (10 + m) // 12}-{(10 + m) % 12 + 1:02d}-16")
+                 for i in ids for m in range(36)],
+            )
+        depot.refresh_job.run(DEPOT)
+        times = []
+        for _ in range(20):
+            started = time.perf_counter()
+            lines = depot.reorder.reorder_report(DEPOT)
+            times.append(time.perf_counter() - started)
+        p95 = float(np.quantile(times, 0.95))
+        assert len(lines) == 5000
+        actual(f"5,000 products, 20 runs: median {np.median(times):.2f} s, p95 {p95:.2f} s (target 3 s)")
+>       assert p95 <= REPORT_TARGET_SECONDS
+E       assert 6.004054910026025 <= 3.0
+
+tests\test_g_non_functional.py:65: AssertionError
+__________________________ test_tc34_access_control ___________________________
+
+make_depot = <function make_depot.<locals>.build at 0x00000232FBB439C0>
+stub = <tests.conftest.StubService object at 0x0000023282856A50>
+actual = <function actual.<locals>.<lambda> at 0x00000232FBE06FC0>
+
+    def test_tc34_access_control(make_depot, stub, actual):
+        depot = make_depot(stub.url)
+        depot.refresh_job.run(DEPOT)
+        browser = TestClient(create_app(depot), base_url="http://127.0.0.1")
+        assert "Sign in" in browser.get("/").text
+        forecast_id = next(iter(depot.forecasts.latest_valid(DEPOT, depot.clock()).values()))["id"]
+        browser.post("/login", data={"user_id": "manager"})
+        form = {"forecast_id": forecast_id, "action": "REJECT"}
+        assert browser.post("/forecasts/review", data=form).status_code == 403
+        assert browser.get("/monitor").status_code == 403
+        assert browser.post("/monitor/activate", data={"model": "theta-v1"}).status_code == 403
+        browser.post("/login", data={"user_id": "clerk"})
+        assert browser.get("/reorder-report").status_code == 403
+        denied = [e["path"] for e in read_log(depot) if e["event"] == "access_denied"]
+>       assert len(denied) == 4
+E       AssertionError: assert 5 == 4
+E        +  where 5 = len(['/forecasts/review', '/monitor', '/monitor/activate', '/', '/reorder-report'])
+
+tests\test_g_non_functional.py:141: AssertionError
+__________________________ test_other_screens_render __________________________
+
+make_depot = <function make_depot.<locals>.build at 0x000002328034F100>
+stub = <tests.conftest.StubService object at 0x000002328058BFD0>
+open_browser = <function open_browser.<locals>.open_as at 0x0000023281124220>
+
+    def test_other_screens_render(make_depot, stub, open_browser):
+        stub.answer = forecasts(width=0.6)
+        depot = make_depot(stub.url, products={"amox": REGULAR, "new": [5, 6, 7]})
+        depot.refresh_job.run(DEPOT)
+        browser = open_browser(depot)
+        page = browser.get(f"/forecasts/{forecast_id(depot)}").text
+        assert "<svg" in page
+        assert "Low confidence" in page
+>       assert "3 of the 24 months" in browser.get("/products/new").text
+E       assert '3 of the 24 months' in '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Replenishment - OpenBoxes simulation</title>\n<link...\n<p class="muted">Simulation of the OpenBoxes replenishment workflow. All data is synthetic.</p></main></body></html>'
+E        +  where '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Replenishment - OpenBoxes simulation</title>\n<link...\n<p class="muted">Simulation of the OpenBoxes replenishment workflow. All data is synthetic.</p></main></body></html>' = <Response [200 OK]>.text
+E        +    where <Response [200 OK]> = get('/products/new')
+E        +      where get = <starlette.testclient.TestClient object at 0x0000023282F84F10>.get
+
+tests\test_h_user_interface.py:73: AssertionError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\avirk\Desktop\SCD Assignment 3\openboxes-smart-replenishment\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_a_input_validation.py::test_tc01_valid_input_is_accepted
+  tests\test_a_input_validation.py:19: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc01_valid_input_is_accepted(actual):
+
+tests/test_a_input_validation.py::test_tc02_missing_required_field_is_rejected[forecast_id]
+tests/test_a_input_validation.py::test_tc02_missing_required_field_is_rejected[action]
+tests/test_a_input_validation.py::test_tc02_missing_required_field_is_rejected[quantity]
+tests/test_a_input_validation.py::test_tc02_missing_required_field_is_rejected[reason_code]
+  tests\test_a_input_validation.py:25: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("missing", ["forecast_id", "action", "quantity", "reason_code"])
+
+tests/test_a_input_validation.py::test_tc03_wrong_data_type_is_rejected[many]
+tests/test_a_input_validation.py::test_tc03_wrong_data_type_is_rejected[12,5]
+tests/test_a_input_validation.py::test_tc03_wrong_data_type_is_rejected[1e]
+tests/test_a_input_validation.py::test_tc03_wrong_data_type_is_rejected[nan]
+tests/test_a_input_validation.py::test_tc03_wrong_data_type_is_rejected[inf]
+  tests\test_a_input_validation.py:32: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("bad", ["many", "12,5", "1e", "nan", "inf"])
+
+tests/test_a_input_validation.py::test_tc04_out_of_range_value_is_rejected
+  tests\test_a_input_validation.py:39: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc04_out_of_range_value_is_rejected(actual):
+
+tests/test_a_input_validation.py::test_tc05_unsafe_or_oversized_input_is_refused
+  tests\test_a_input_validation.py:47: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc05_unsafe_or_oversized_input_is_refused(actual):
+
+tests/test_b_business_rules.py::test_tc06_rules_give_the_same_output
+  tests\test_b_business_rules.py:10: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc06_rules_give_the_same_output(make_depot, stub, actual):
+
+tests/test_b_business_rules.py::test_tc07_output_that_breaks_a_rule_is_blocked
+  tests\test_b_business_rules.py:18: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc07_output_that_breaks_a_rule_is_blocked(make_depot, stub, actual):
+
+tests/test_b_business_rules.py::test_tc08_workflow_runs_without_the_ai
+  tests\test_b_business_rules.py:31: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc08_workflow_runs_without_the_ai(make_depot, actual):
+
+tests/test_b_business_rules.py::test_tc45_order_quantity_formula
+  tests\test_b_business_rules.py:47: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc45_order_quantity_formula(actual):
+
+tests/test_c_adapter.py::test_tc09_adapter_returns_the_standard_result
+  tests\test_c_adapter.py:21: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc09_adapter_returns_the_standard_result(make_depot, stub, actual):
+
+tests/test_c_adapter.py::test_tc10_provider_is_swapped_by_configuration
+  tests\test_c_adapter.py:33: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc10_provider_is_swapped_by_configuration(make_depot, real_service, actual):
+
+tests/test_c_adapter.py::test_tc11_malformed_response_is_handled[empty body-]
+tests/test_c_adapter.py::test_tc11_malformed_response_is_handled[invalid JSON-{oops]
+tests/test_c_adapter.py::test_tc11_malformed_response_is_handled[missing fields-body2]
+tests/test_c_adapter.py::test_tc11_malformed_response_is_handled[list instead of object-body3]
+tests/test_c_adapter.py::test_tc11_malformed_response_is_handled[text as number-None]
+  tests\test_c_adapter.py:47: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize(
+
+tests/test_c_adapter.py::test_tc12_high_confidence_is_accepted
+  tests\test_c_adapter.py:63: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc12_high_confidence_is_accepted(make_depot, stub, actual):
+
+tests/test_c_adapter.py::test_tc13_low_confidence_waits_for_review
+  tests\test_c_adapter.py:71: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc13_low_confidence_waits_for_review(make_depot, stub, actual):
+
+tests/test_c_adapter.py::test_tc14_timeout_triggers_the_fallback
+  tests\test_c_adapter.py:81: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc14_timeout_triggers_the_fallback(make_depot, stub, actual):
+
+tests/test_c_adapter.py::test_tc40_classifier_on_twenty_known_series
+  tests\test_c_adapter.py:102: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc40_classifier_on_twenty_known_series(actual):
+
+tests/test_c_adapter.py::test_tc41_every_regular_item_gets_a_forecast
+  tests\test_c_adapter.py:110: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc41_every_regular_item_gets_a_forecast(make_depot, real_service, actual):
+
+tests/test_c_adapter.py::test_tc42_gate_blocks_a_weak_model
+  tests\test_c_adapter.py:123: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc42_gate_blocks_a_weak_model(make_depot, stub, real_service, actual):
+
+tests/test_d_integration.py::test_tc15_complete_operation
+  tests\test_d_integration.py:26: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc15_complete_operation(make_depot, real_service, actual):
+
+tests/test_d_integration.py::test_tc16_result_is_stored_with_metadata
+  tests\test_d_integration.py:40: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc16_result_is_stored_with_metadata(make_depot, stub, actual):
+
+tests/test_d_integration.py::test_tc17_log_is_complete_and_safe
+  tests\test_d_integration.py:53: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc17_log_is_complete_and_safe(make_depot, stub, actual):
+
+tests/test_d_integration.py::test_tc18_review_is_saved_as_feedback
+  tests\test_d_integration.py:67: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc18_review_is_saved_as_feedback(make_depot, stub, actual):
+
+tests/test_d_integration.py::test_tc19_existing_records_are_unchanged
+  tests\test_d_integration.py:85: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc19_existing_records_are_unchanged(make_depot, stub, actual):
+
+tests/test_d_integration.py::test_tc43_payload_holds_only_ids_and_numbers
+  tests\test_d_integration.py:97: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc43_payload_holds_only_ids_and_numbers(make_depot, stub, actual):
+
+tests/test_d_integration.py::test_tc44_old_forecasts_are_purged
+  tests\test_d_integration.py:107: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc44_old_forecasts_are_purged(make_depot, stub, actual):
+
+tests/test_d_integration.py::test_tc47_review_decision_survives_the_next_run
+  tests\test_d_integration.py:121: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc47_review_decision_survives_the_next_run(make_depot, stub, actual):
+
+tests/test_e_failure_injection.py::test_tc20_service_is_down
+  tests\test_e_failure_injection.py:23: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc20_service_is_down(make_depot, actual):
+
+tests/test_e_failure_injection.py::test_tc21_answer_that_trickles_in_is_cut_off
+  tests\test_e_failure_injection.py:36: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc21_answer_that_trickles_in_is_cut_off(make_depot, stub, actual):
+
+tests/test_e_failure_injection.py::test_tc22_bad_data_reaches_the_ai_layer
+  tests\test_e_failure_injection.py:49: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc22_bad_data_reaches_the_ai_layer(make_depot, stub, actual):
+
+tests/test_e_failure_injection.py::test_tc23_impossible_output_is_blocked_and_flagged[fault0-UNKNOWN_CLASS]
+tests/test_e_failure_injection.py::test_tc23_impossible_output_is_blocked_and_flagged[fault1-INTERVAL_OUT_OF_ORDER]
+tests/test_e_failure_injection.py::test_tc23_impossible_output_is_blocked_and_flagged[fault2-WRONG_MODEL_VERSION]
+tests/test_e_failure_injection.py::test_tc23_impossible_output_is_blocked_and_flagged[fault3-NOT_A_NUMBER]
+  tests\test_e_failure_injection.py:61: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize(
+
+tests/test_e_failure_injection.py::test_tc24_data_for_an_unknown_host_is_not_sent
+  tests\test_e_failure_injection.py:76: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc24_data_for_an_unknown_host_is_not_sent(make_depot, real_service, actual):
+
+tests/test_e_failure_injection.py::test_tc25_wrong_credentials
+  tests\test_e_failure_injection.py:90: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc25_wrong_credentials(make_depot, real_service, actual):
+
+tests/test_e_failure_injection.py::test_tc46_outage_after_a_good_run
+  tests\test_e_failure_injection.py:103: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc46_outage_after_a_good_run(make_depot, stub, actual):
+
+tests/test_f_ai_behaviour.py::test_tc26_repeated_runs_agree
+  tests\test_f_ai_behaviour.py:16: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc26_repeated_runs_agree(ets, actual):
+
+tests/test_f_ai_behaviour.py::test_tc27_small_input_changes_have_small_effects
+  tests\test_f_ai_behaviour.py:23: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc27_small_input_changes_have_small_effects(ets, actual):
+
+tests/test_f_ai_behaviour.py::test_tc28_boundary_and_rare_inputs[3 months only]
+tests/test_f_ai_behaviour.py::test_tc28_boundary_and_rare_inputs[240 months]
+tests/test_f_ai_behaviour.py::test_tc28_boundary_and_rare_inputs[lumpy item]
+tests/test_f_ai_behaviour.py::test_tc28_boundary_and_rare_inputs[constant demand]
+tests/test_f_ai_behaviour.py::test_tc28_boundary_and_rare_inputs[all zeros]
+tests/test_f_ai_behaviour.py::test_tc28_boundary_and_rare_inputs[one huge spike]
+  tests\test_f_ai_behaviour.py:48: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("name", UNUSUAL)
+
+tests/test_f_ai_behaviour.py::test_tc29_confidence_exactly_at_the_threshold
+  tests\test_f_ai_behaviour.py:62: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc29_confidence_exactly_at_the_threshold(make_depot, stub, actual):
+
+tests/test_f_ai_behaviour.py::test_tc30_not_enough_data
+  tests\test_f_ai_behaviour.py:74: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc30_not_enough_data(make_depot, stub, actual):
+
+tests/test_g_non_functional.py::test_tc31_ai_response_time
+  tests\test_g_non_functional.py:22: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc31_ai_response_time(make_depot, real_service, actual):
+
+tests/test_g_non_functional.py::test_tc46b_reorder_report_for_5000_products
+  tests\test_g_non_functional.py:36: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc46b_reorder_report_for_5000_products(make_depot, stub, actual):
+
+tests/test_g_non_functional.py::test_tc32_simultaneous_requests
+  tests\test_g_non_functional.py:68: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc32_simultaneous_requests(make_depot, real_service, actual):
+
+tests/test_g_non_functional.py::test_tc33_no_secrets_in_the_repository
+  tests\test_g_non_functional.py:95: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc33_no_secrets_in_the_repository(actual, monkeypatch, tmp_path):
+
+tests/test_g_non_functional.py::test_tc34_access_control
+  tests\test_g_non_functional.py:127: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc34_access_control(make_depot, stub, actual):
+
+tests/test_h_user_interface.py::test_tc35_results_are_labelled
+  tests\test_h_user_interface.py:24: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc35_results_are_labelled(make_depot, real_service, open_browser, actual):
+
+tests/test_h_user_interface.py::test_tc36_fallback_is_shown
+  tests\test_h_user_interface.py:37: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc36_fallback_is_shown(make_depot, open_browser, actual):
+
+tests/test_h_user_interface.py::test_tc37_accept_edit_reject_regenerate
+  tests\test_h_user_interface.py:47: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_tc37_accept_edit_reject_regenerate(make_depot, stub, open_browser, actual):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_e_failure_injection.py::test_tc21_answer_that_trickles_in_is_cut_off
+FAILED tests/test_g_non_functional.py::test_tc46b_reorder_report_for_5000_products
+FAILED tests/test_g_non_functional.py::test_tc34_access_control - AssertionEr...
+FAILED tests/test_h_user_interface.py::test_other_screens_render - assert '3 ...
+4 failed, 64 passed, 66 warnings in 239.70s (0:03:59)
