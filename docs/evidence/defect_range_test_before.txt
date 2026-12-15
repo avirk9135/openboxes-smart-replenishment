@@ -1,0 +1,9 @@
+E       AssertionError: the AI range must not stand next to the rule-based figure
+E       assert '1,050' not in ' class="pen...a></td></tr>'
+E         
+E         '1,050' is contained here:
+E         ?           ^^
+E           ="muted">(1,050 - 1,950)</span></td><td>Low confidence - review</td><td><span class="badge ">Rule-based (waiting for review)</span></td><td class="n">500</td><td class="n">1,500</td><td><a
+E         ?           ^^^^^^^
+FAILED tests/test_h_user_interface.py::test_tc49_pending_range_and_other_screens
+1 failed, 4 passed, 1 warning in 4.93s

@@ -62,20 +62,24 @@ def test_tc37_accept_edit_reject_regenerate(make_depot, stub, open_browser, actu
     actual("; ".join(f"{a}: {s}" for a, s in seen.items()))
 
 
-def test_other_screens_render(make_depot, stub, open_browser):
+def test_tc49_pending_range_and_other_screens(make_depot, stub, open_browser, actual):
     stub.answer = forecasts(width=0.6)
-    depot = make_depot(stub.url, products={"amox": REGULAR, "new": [5, 6, 7]})
+    depot = make_depot(stub.url, products={"amox": REGULAR, "new": []})
     depot.refresh_job.run(DEPOT)
     browser = open_browser(depot)
     page = browser.get(f"/forecasts/{forecast_id(depot)}").text
     assert "<svg" in page
     assert "Low confidence" in page
-    assert "3 of the 24 months" in browser.get("/products/new").text
+    dashboard = browser.get("/").text
+    row = next(r for r in dashboard.split("<tr") if ">amox<" in r)
+    assert "1,050" not in row, "the AI range must not stand next to the rule-based figure"
+    assert "0 of the 24 months" in browser.get("/products/new").text
     assert browser.get("/products/none").status_code == 400
     assert browser.get("/forecasts/none").status_code == 400
     bad = {"forecast_id": forecast_id(depot), "action": "EDIT", "quantity": "x"}
     assert "must be a number" in browser.post("/forecasts/review", data=bad).text
     assert "No items match" in browser.get("/reorder-report?category=None").text
+    actual("Pending row shows the rule-based figure without the AI range; 5 other pages correct")
 
 
 def test_monitor_and_blocked_forecast(make_depot, stub, open_browser):

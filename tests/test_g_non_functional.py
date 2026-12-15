@@ -138,6 +138,6 @@ def test_tc34_access_control(make_depot, stub, actual):
     browser.post("/login", data={"user_id": "clerk"})
     assert browser.get("/reorder-report").status_code == 403
     denied = [e["path"] for e in read_log(depot) if e["event"] == "access_denied"]
-    assert len(denied) == 4
+    assert len(denied) == 5  # the clerk is also turned away from the dashboard after login
     assert depot.forecasts.reviews() == []
-    actual("4 of 4 forbidden requests got HTTP 403 and were logged; nothing changed")
+    actual("5 of 5 forbidden requests got HTTP 403 and were logged; nothing changed")
