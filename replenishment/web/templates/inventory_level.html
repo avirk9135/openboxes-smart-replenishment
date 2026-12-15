@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Inventory level{% endblock %}{% block main %}<a href="/products/{{ level.product_id }}/stock-card">&lt; Back to stock card</a>
+<h1>Inventory level: {{ level.name }}</h1><p class="muted">{{ level.product_code }} | {{ depot_name }}</p>
+<form class="card form" method="post" action="/products/{{ level.product_id }}/inventory-level">
+<div class="row"><div><label for="min">Min quantity</label><input id="min" name="min_quantity" type="number" min="0" max="1000000" step="1" value="{{ level.min_quantity if level.min_quantity is not none }}"></div>
+<div><label for="reorder">Reorder quantity</label><input id="reorder" name="reorder_quantity" type="number" min="0" max="1000000" step="1" value="{{ level.reorder_quantity if level.reorder_quantity is not none }}"></div>
+<div><label for="max">Max quantity</label><input id="max" name="max_quantity" type="number" min="0" max="1000000" step="1" value="{{ level.max_quantity if level.max_quantity is not none }}"></div></div>
+<p class="muted">Leave a level blank if it is not used. When set, min must not be above reorder, and reorder must not be above max. Without a max, no order quantity can be suggested.</p>
+<div class="row"><div><label for="lead">Expected lead time (days)</label><input id="lead" name="lead_time_days" type="number" min="1" max="365" step="1" required value="{{ level.expected_lead_time_days }}"></div>
+<div><label for="period">Replenishment period (days)</label><input id="period" name="replenishment_period_days" type="number" min="1" max="365" step="1" required value="{{ level.replenishment_period_days }}"></div>
+<div><label for="mode">Forecast mode</label><select id="mode" name="forecast_mode">{% for m in modes %}<option value="{{ m }}" {{ "selected" if m == level.forecast_mode }}>{{ "AI-assisted (forecast when it passes the checks)" if m == "AI_ASSISTED" else "12-month average only" }}</option>{% endfor %}</select></div></div>
+<p class="muted">Switching to the 12-month average takes effect at once. Switching to AI-assisted takes effect after the next forecast run.</p>
+<p class="actions"><button>Save</button><a href="/products/{{ level.product_id }}/stock-card">Cancel</a></p></form>{% endblock %}

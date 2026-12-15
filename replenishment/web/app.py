@@ -8,6 +8,7 @@ from starlette.middleware.sessions import SessionMiddleware
 from replenishment.container import Container
 from replenishment.rules.input_validation import InputError
 from replenishment.services.review_service import AccessDeniedError
+from replenishment.web import product_screens
 from replenishment.web.access import NotSignedInError, current_user, get_container
 from replenishment.web.rendering import SEE_OTHER, WEB, render
 from replenishment.web.routes import router
@@ -46,6 +47,7 @@ def create_app(container: Container) -> FastAPI:
     )
     app.mount("/static", StaticFiles(directory=WEB / "static"), name="static")
     app.include_router(router)
+    app.include_router(product_screens.router)
     app.add_exception_handler(NotSignedInError, _to_login)
     app.add_exception_handler(AccessDeniedError, _denied)
     app.add_exception_handler(InputError, _refused)

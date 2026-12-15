@@ -17,12 +17,12 @@ from replenishment.web.rendering import SEE_OTHER, back_to, render
 router = APIRouter()
 
 
-def _depot(request: Request) -> str:
+def depot_of(request: Request) -> str:
     return request.app.state.depot
 
 
-def _line_for(request: Request, services: Services, product_id: str) -> ReorderLine:
-    for line in services.reorder.reorder_report(_depot(request)):
+def line_for(request: Request, services: Services, product_id: str) -> ReorderLine:
+    for line in services.reorder.reorder_report(depot_of(request)):
         if line.rule.product_id == product_id:
             return line
     raise InputError("product_id does not exist")
@@ -51,9 +51,9 @@ def logout(request: Request) -> Response:
 @router.get("/")
 def dashboard(request: Request, services: Services, user: Manager) -> HTMLResponse:
     """S01 Replenishment Dashboard, with S03 when the last run failed."""
-    lines = services.reorder.reorder_report(_depot(request))
+    lines = services.reorder.reorder_report(depot_of(request))
     sources = [line.estimate.source for line in lines]
-    runs = services.forecasts.runs(_depot(request))
+    runs = services.forecasts.runs(depot_of(request))
     return render(
         request,
         "dashboard.html",
@@ -69,7 +69,7 @@ def dashboard(request: Request, services: Services, user: Manager) -> HTMLRespon
 
 @router.post("/forecasts/refresh")
 def refresh(request: Request, services: Services, user: Manager) -> Response:
-    result = services.refresh_job.run(_depot(request))
+    result = services.refresh_job.run(depot_of(request))
     text = f"Forecast run {result.status}: {result.processed} items processed"
     return back_to(request, "/", text + (f". {result.error}" if result.error else ""))
 
@@ -81,12 +81,12 @@ def reorder_report(request: Request, services: Services, user: Manager) -> HTMLR
     wanted = ReportFilter(
         query.get("category", ""), query.get("source", ""), query.get("below") == "1"
     )
-    every = services.stock.stock_rules(_depot(request), services.clock().date())
+    every = services.stock.stock_rules(depot_of(request), services.clock().date())
     return render(
         request,
         "reorder.html",
         user,
-        lines=services.reorder.reorder_report(_depot(request), wanted),
+        lines=services.reorder.reorder_report(depot_of(request), wanted),
         chosen=wanted,
         categories=sorted({rule.category for rule in every}),
         sources=list(Source),
@@ -104,7 +104,7 @@ def review_page(
         "review.html",
         user,
         forecast=forecast,
-        line=_line_for(request, services, forecast["product_id"]),
+        line=line_for(request, services, forecast["product_id"]),
         chart=demand_chart(services.reviews.history(forecast), forecast),
         reasons=REASON_CODES,
         edit_limit=services.reviews.edit_limit(forecast),
@@ -130,8 +130,8 @@ def empty_state(
     request: Request, services: Services, user: Manager, product_id: str
 ) -> HTMLResponse:
     """S06 Forecast Detail for items without a model forecast."""
-    line = _line_for(request, services, product_id)
-    history = services.demand.monthly_history(_depot(request), services.clock().date())
+    line = line_for(request, services, product_id)
+    history = services.demand.monthly_history(depot_of(request), services.clock().date())
     return render(request, "empty.html", user, line=line, months=len(history.get(product_id, [])))
 
 
@@ -143,7 +143,7 @@ def monitor(request: Request, services: Services, user: Admin) -> HTMLResponse:
         "monitor.html",
         user,
         models=services.forecasts.models(),
-        runs=services.forecasts.runs(_depot(request)),
+        runs=services.forecasts.runs(depot_of(request)),
         reviews=services.forecasts.reviews(),
         events=services.log.tail(8),
     )
@@ -156,7 +156,7 @@ def activate(
     if model not in {m["name"] for m in services.forecasts.models()}:
         raise InputError("model is not registered")
     try:
-        score = services.gate.activate(model, _depot(request))
+        score = services.gate.activate(model, depot_of(request))
     except (GateNotPassedError, ForecastServiceError) as error:
         return back_to(request, "/monitor", f"Not activated. {error}")
     text = f"{model} is active: WAPE {score.model_wape:.1%}, average {score.baseline_wape:.1%}"

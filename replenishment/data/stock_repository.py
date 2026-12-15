@@ -1,5 +1,6 @@
 """Reads stock rules, usable stock and users. These existing tables are never written here."""
 
+import sqlite3
 from datetime import date
 
 from replenishment.data.database import Database
@@ -47,6 +48,17 @@ class StockRepository:
             )
             for row in rows
         ]
+
+    def lots(self, location_id: str, product_id: str) -> list[sqlite3.Row]:
+        """Stock of one product by lot, soonest expiry first (S08)."""
+        with self._database.connect() as connection:
+            return connection.execute(
+                """SELECT lot_number, expiration_date,
+                          quantity_available_to_promise AS quantity
+                   FROM product_availability WHERE location_id = ? AND product_id = ?
+                   ORDER BY expiration_date IS NULL, expiration_date, lot_number""",
+                (location_id, product_id),
+            ).fetchall()
 
     def users(self) -> dict[str, tuple[str, frozenset[str]]]:
         """user id -> (username, roles)."""

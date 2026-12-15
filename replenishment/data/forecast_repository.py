@@ -123,6 +123,15 @@ class ForecastRepository:
             ).fetchall()
         return {row["product_id"]: row for row in rows}
 
+    def for_product(self, location_id: str, product_id: str, limit: int = 6) -> list[sqlite3.Row]:
+        """Newest forecasts of one product, for the S08 history table."""
+        with self._database.connect() as connection:
+            return connection.execute(
+                _LATEST + " WHERE f.location_id = ? AND f.product_id = ?"
+                " ORDER BY f.date_created DESC LIMIT ?",
+                (location_id, product_id, limit),
+            ).fetchall()
+
     def by_id(self, forecast_id: str) -> sqlite3.Row | None:
         with self._database.connect() as connection:
             return connection.execute(_LATEST + " WHERE f.id = ?", (forecast_id,)).fetchone()
