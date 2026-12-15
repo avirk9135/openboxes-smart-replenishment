@@ -6,8 +6,14 @@ from replenishment.domain.models import ReviewAction
 from replenishment.rules.input_validation import InputError, parse_review
 
 LIMIT = 4500.0
-VALID = {"forecast_id": "f-1", "action": "EDIT", "quantity": "1200", "reason_code": "OTHER",
-         "comment": "Two wards close in May", "useful": "no"}
+VALID = {
+    "forecast_id": "f-1",
+    "action": "EDIT",
+    "quantity": "1200",
+    "reason_code": "OTHER",
+    "comment": "Two wards close in May",
+    "useful": "no",
+}
 
 
 def refuse(**changes) -> str:

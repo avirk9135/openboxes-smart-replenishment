@@ -5,7 +5,7 @@ import uuid
 from datetime import datetime
 
 from replenishment.data.database import Database
-from replenishment.domain.models import ForecastStatus, ReviewAction
+from replenishment.domain.models import ForecastStatus, ReviewAction, RunSummary
 from replenishment.rules.input_validation import ReviewCommand
 
 _LATEST = """
@@ -72,14 +72,19 @@ class ForecastRepository:
             )
         return run_id
 
-    def finish_run(
-        self, run_id: str, status: str, processed: int, failed: int, error: str, at: datetime
-    ) -> None:
+    def finish_run(self, run_id: str, summary: RunSummary, at: datetime) -> None:
         with self._database.connect() as connection:
             connection.execute(
                 """UPDATE forecast_run_log SET finished_at = ?, status = ?, items_processed = ?,
                        items_failed = ?, error_message = ? WHERE id = ?""",
-                (at.isoformat(), status, processed, failed, error or None, run_id),
+                (
+                    at.isoformat(),
+                    summary.status,
+                    summary.processed,
+                    summary.failed,
+                    summary.error or None,
+                    run_id,
+                ),
             )
 
     def runs(self, location_id: str, limit: int = 10) -> list[sqlite3.Row]:
@@ -103,11 +108,11 @@ class ForecastRepository:
                 rows,
             )
 
-    def renew(self, forecast_id: str, expires_at: datetime) -> None:
+    def renew(self, forecast_id: str, expires_at: str) -> None:
         with self._database.connect() as connection:
             connection.execute(
                 "UPDATE demand_forecast SET expires_at = ? WHERE id = ?",
-                (expires_at.isoformat(), forecast_id),
+                (expires_at, forecast_id),
             )
 
     def latest_valid(self, location_id: str, now: datetime) -> dict[str, sqlite3.Row]:

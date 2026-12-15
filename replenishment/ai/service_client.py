@@ -9,7 +9,6 @@ import requests
 
 from replenishment.domain.models import BatchResult, ForecastResult, ItemFailure
 
-
 CHUNK_SIZE = 50
 READ_SIZE = 65_536
 

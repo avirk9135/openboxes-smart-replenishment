@@ -39,8 +39,16 @@ def test_tc08_workflow_runs_without_the_ai(make_depot, actual):
 
 
 ORDER_CASES = [  # target, available, expected
-    (100, 40, 60), (100, 100, 0), (100, 140, 0), (0, 0, 0), (0, 5, 0),
-    (99.2, 40, 60), (2000, 0, 2000), (1, 0, 1), (0.01, 0, 1), (None, 10, None),
+    (100, 40, 60),
+    (100, 100, 0),
+    (100, 140, 0),
+    (0, 0, 0),
+    (0, 5, 0),
+    (99.2, 40, 60),
+    (2000, 0, 2000),
+    (1, 0, 1),
+    (0.01, 0, 1),
+    (None, 10, None),
 ]
 
 
@@ -50,4 +58,6 @@ def test_tc45_order_quantity_formula(actual):
     estimate = DemandEstimate(900, Source.AI, lower=800, upper=1000)
     assert target_stock(estimate, 30, 60) == pytest.approx(1000)
     assert target_stock(estimate, 10, 35) == pytest.approx(450 + 100 * 0.5**0.5)
-    actual(f"{len(ORDER_CASES)} of {len(ORDER_CASES)} fixtures exact; target stock exact in 2 cases")
+    actual(
+        f"{len(ORDER_CASES)} of {len(ORDER_CASES)} fixtures exact; target stock exact in 2 cases"
+    )

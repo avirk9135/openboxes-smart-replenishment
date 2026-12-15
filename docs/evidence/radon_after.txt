@@ -1,0 +1,23 @@
+forecast_service\models.py
+    M 62:4 EtsModel.forecast - B (7)
+replenishment\ai\ml_forecaster.py
+    F 34:0 _choose - B (6)
+replenishment\ai\service_client.py
+    M 66:4 ForecastServiceClient._post - B (6)
+replenishment\rules\guardrail.py
+    F 50:0 _broken_rules - B (7)
+replenishment\rules\input_validation.py
+    F 66:0 check_history - B (6)
+    F 86:0 _parse_comment - B (6)
+replenishment\services\forecast_refresh_job.py
+    M 50:4 ForecastRefreshJob.run - B (8)
+    M 136:4 ForecastRefreshJob._forecast_chunk - B (7)
+replenishment\services\model_gate.py
+    M 48:4 ModelGate.backtest - B (7)
+replenishment\services\reorder_service.py
+    M 34:4 ReorderService.reorder_report - B (9)
+    C 21:0 ReorderService - B (6)
+replenishment\web\chart.py
+    F 12:0 demand_chart - B (6)
+replenishment\web\routes.py
+    F 52:0 dashboard - B (6)

@@ -60,8 +60,12 @@ def test_tc22_bad_data_reaches_the_ai_layer(make_depot, stub, actual):
 
 @pytest.mark.parametrize(
     ("fault", "flag"),
-    [({"demand_class": "MAGIC"}, "UNKNOWN_CLASS"), ({"lower_80": 9999.0}, "INTERVAL_OUT_OF_ORDER"),
-     ({"model_version": ""}, "WRONG_MODEL_VERSION"), ({"upper_80": float("nan")}, "NOT_A_NUMBER")],
+    [
+        ({"demand_class": "MAGIC"}, "UNKNOWN_CLASS"),
+        ({"lower_80": 9999.0}, "INTERVAL_OUT_OF_ORDER"),
+        ({"model_version": ""}, "WRONG_MODEL_VERSION"),
+        ({"upper_80": float("nan")}, "NOT_A_NUMBER"),
+    ],
 )
 def test_tc23_impossible_output_is_blocked_and_flagged(make_depot, stub, fault, flag, actual):
     stub.answer = forecasts(**fault)
@@ -78,11 +82,16 @@ def test_tc24_data_for_an_unknown_host_is_not_sent(make_depot, real_service, act
     depot.refresh_job.run(DEPOT)
     assert kinds(depot) == ["HOST_NOT_ALLOWED"]
     assert source(depot) == Source.AI_UNAVAILABLE
-    series = {"product_id": "amox", "location_id": DEPOT, "monthly_demand": REGULAR,
-              "ward_name": "Ward A"}
+    series = {
+        "product_id": "amox",
+        "location_id": DEPOT,
+        "monthly_demand": REGULAR,
+        "ward_name": "Ward A",
+    }
     body = {"request_id": "r1", "model_version": "ets-v1", "horizon_months": 3, "series": [series]}
-    answer = requests.post(f"{real_service}/forecast/batch", json=body,
-                           headers={"X-Forecast-Key": KEY}, timeout=10)
+    answer = requests.post(
+        f"{real_service}/forecast/batch", json=body, headers={"X-Forecast-Key": KEY}, timeout=10
+    )
     assert answer.status_code == 422
     actual("External host refused before any call and logged; extra field ward_name gives HTTP 422")
 

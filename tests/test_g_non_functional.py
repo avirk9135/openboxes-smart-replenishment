@@ -50,8 +50,11 @@ def test_tc48_reorder_report_for_5000_products(make_depot, stub, actual):
         )
         db.executemany(
             "INSERT INTO product_demand_details VALUES (?, ?, ?, 'ward-a', ?, 10, 10, NULL, 10)",
-            [(f"{i}-{m}", i, DEPOT, f"{2023 + (10 + m) // 12}-{(10 + m) % 12 + 1:02d}-16")
-             for i in ids for m in range(36)],
+            [
+                (f"{i}-{m}", i, DEPOT, f"{2023 + (10 + m) // 12}-{(10 + m) % 12 + 1:02d}-16")
+                for i in ids
+                for m in range(36)
+            ],
         )
     depot.refresh_job.run(DEPOT)
     times = []
@@ -61,7 +64,9 @@ def test_tc48_reorder_report_for_5000_products(make_depot, stub, actual):
         times.append(time.perf_counter() - started)
     p95 = float(np.quantile(times, 0.95))
     assert len(lines) == 5000
-    actual(f"5,000 products, 20 runs: median {np.median(times):.2f} s, p95 {p95:.2f} s (target 3 s)")
+    actual(
+        f"5,000 products, 20 runs: median {np.median(times):.2f} s, p95 {p95:.2f} s (target 3 s)"
+    )
     assert p95 <= REPORT_TARGET_SECONDS
 
 
@@ -94,9 +99,14 @@ SECRET_PATTERNS = re.compile(
 
 def test_tc33_no_secrets_in_the_repository(actual, monkeypatch, tmp_path):
     def git(*arguments: str) -> str:
-        return subprocess.run(
-            ["git", *arguments], cwd=ROOT, capture_output=True, text=True, check=True,  # noqa: S607
-            encoding="utf-8", errors="replace",
+        return subprocess.run(  # noqa: S603 - fixed git commands
+            ["git", *arguments],  # noqa: S607
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+            encoding="utf-8",
+            errors="replace",
         ).stdout
 
     history = git("log", "-p", "--all")
@@ -104,8 +114,11 @@ def test_tc33_no_secrets_in_the_repository(actual, monkeypatch, tmp_path):
     assert ".env" not in git("ls-files").splitlines()
     env_file = ROOT / ".env"
     if env_file.exists():
-        values = [line.split("=", 1)[1] for line in env_file.read_text().splitlines()
-                  if line.startswith(("FORECAST_API_KEY=", "SESSION_SECRET="))]
+        values = [
+            line.split("=", 1)[1]
+            for line in env_file.read_text().splitlines()
+            if line.startswith(("FORECAST_API_KEY=", "SESSION_SECRET="))
+        ]
         assert not any(value and value in history for value in values)
     for name in ("FORECAST_API_KEY", "SESSION_SECRET"):
         monkeypatch.delenv(name, raising=False)

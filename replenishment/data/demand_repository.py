@@ -5,6 +5,7 @@ from datetime import date, timedelta
 from replenishment.data.database import Database
 
 DEMAND_PERIOD_DAYS = 365
+DECEMBER = 12
 
 
 class DemandRepository:
@@ -65,5 +66,5 @@ def _months_between(first: str, end_exclusive: str) -> list[str]:
     months = []
     while (label := f"{year:04d}-{month:02d}") < end_exclusive:
         months.append(label)
-        year, month = (year + 1, 1) if month == 12 else (year, month + 1)
+        year, month = (year + 1, 1) if month == DECEMBER else (year, month + 1)
     return months

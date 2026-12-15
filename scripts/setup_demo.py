@@ -49,6 +49,7 @@ PRODUCTS = [
 ]
 NEW_PRODUCT = "Insulin glargine pen (new)"
 NEW_PRODUCT_MONTHS = 4
+SHARE_PICKED_SHORT = 0.03  # the ward asked for more than the depot could pick
 USERS = {
     "demo.clerk": (Role.ASSISTANT,),
     "demo.manager": (Role.MANAGER,),
@@ -70,15 +71,19 @@ def demand_for(rng: np.random.Generator, spec: tuple, age: int, month: date) -> 
         return 0
     trend = (1 + growth) ** (age / 12)
     wave = 1 + season * math.cos(2 * math.pi * (month.month - 1) / 12)
-    return max(int(round(level * trend * wave * rng.lognormal(0, noise))), 1)
+    return max(round(level * trend * wave * rng.lognormal(0, noise)), 1)
 
 
 def build(container: Container, today: date) -> None:
     """Fill an empty database, then run the (unchanged) nightly demand job."""
     rng = np.random.default_rng(SEED)
     container.database.create_schema()
-    places = [(DEPOT, "Central Depot"), ("ward-a", "Ward A"), ("ward-b", "Ward B"),
-              ("clinic-north", "North Clinic")]
+    places = [
+        (DEPOT, "Central Depot"),
+        ("ward-a", "Ward A"),
+        ("ward-b", "Ward B"),
+        ("clinic-north", "North Clinic"),
+    ]
     months = month_starts(today, MONTHS + 1)
     with container.database.connect() as connection:
         connection.executemany("INSERT INTO location VALUES (?, ?)", places)
@@ -109,7 +114,8 @@ def _add_product(connection, rng, number, spec, months, today) -> None:
     name, category, level = spec[:3]
     product_id = f"prod-{number:03d}"
     connection.execute(
-        "INSERT INTO product VALUES (?, ?, ?, ?, 1)", (product_id, f"OB{number:04d}", name, category)
+        "INSERT INTO product VALUES (?, ?, ?, ?, 1)",
+        (product_id, f"OB{number:04d}", name, category),
     )
     first = len(months) - 1 - NEW_PRODUCT_MONTHS if name == NEW_PRODUCT else 0
     for age, month in enumerate(months):
@@ -122,12 +128,17 @@ def _add_product(connection, rng, number, spec, months, today) -> None:
             issued = month + timedelta(days=(5, 20)[part] - 1)
             if quantity == 0 or issued > today:
                 continue
-            short = rng.random() < 0.03  # the ward asked for more than the depot could pick
+            short = rng.random() < SHARE_PICKED_SHORT
             connection.execute(
                 "INSERT INTO requisition_item VALUES (?, ?, ?, ?, ?, 'ORIGINAL', ?)",
-                (f"{product_id}-{month:%Y%m}-{slot}", f"req-{month:%Y%m}-{ward}-{part}",
-                 product_id, int(quantity), int(quantity * 0.7) if short else int(quantity),
-                 "STOCKOUT" if short else None),
+                (
+                    f"{product_id}-{month:%Y%m}-{slot}",
+                    f"req-{month:%Y%m}-{ward}-{part}",
+                    product_id,
+                    int(quantity),
+                    int(quantity * 0.7) if short else int(quantity),
+                    "STOCKOUT" if short else None,
+                ),
             )
     monthly = level * spec[6]
     levels = [math.ceil(monthly * factor) for factor in (1, 2, 3.5)]
@@ -140,12 +151,16 @@ def _add_product(connection, rng, number, spec, months, today) -> None:
         (f"level-{number:03d}", DEPOT, product_id, *levels),
     )
     good = int(monthly * rng.uniform(0.5, 2.5))
-    lots = [("good", good, today + timedelta(days=400)),
-            ("expired", int(monthly * 0.1), today - timedelta(days=10))]
+    lots = [
+        ("good", good, today + timedelta(days=400)),
+        ("expired", int(monthly * 0.1), today - timedelta(days=10)),
+    ]
     connection.executemany(
         "INSERT INTO product_availability VALUES (?, ?, ?, ?, ?, ?)",
-        [(f"{product_id}-{lot}", product_id, DEPOT, lot, expiry.isoformat(), quantity)
-         for lot, quantity, expiry in lots],
+        [
+            (f"{product_id}-{lot}", product_id, DEPOT, lot, expiry.isoformat(), quantity)
+            for lot, quantity, expiry in lots
+        ],
     )
 
 

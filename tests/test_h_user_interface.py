@@ -48,13 +48,22 @@ def test_tc37_accept_edit_reject_regenerate(make_depot, stub, open_browser, actu
     stub.answer = forecasts(width=0.6)
     depot = make_depot(stub.url)
     browser = open_browser(depot)
-    expected = {"ACCEPT": "AI forecast", "REJECT": "Rule-based", "EDIT": "Edited by reviewer",
-                "REGENERATE": "Rule-based (waiting for review)"}
+    expected = {
+        "ACCEPT": "AI forecast",
+        "REJECT": "Rule-based",
+        "EDIT": "Edited by reviewer",
+        "REGENERATE": "Rule-based (waiting for review)",
+    }
     seen = {}
     for action in expected:
         browser.post("/forecasts/refresh")
-        form = {"forecast_id": forecast_id(depot), "action": action, "quantity": "1234",
-                "reason_code": "OTHER", "comment": "checked with ward"}
+        form = {
+            "forecast_id": forecast_id(depot),
+            "action": action,
+            "quantity": "1234",
+            "reason_code": "OTHER",
+            "comment": "checked with ward",
+        }
         assert browser.post("/forecasts/review", data=form).status_code == 200
         seen[action] = str(depot.reorder.reorder_report(DEPOT)[0].estimate.source)
     assert seen == expected

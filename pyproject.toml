@@ -14,7 +14,13 @@ select = ["E", "W", "F", "I", "N", "B", "UP", "S", "C90", "SIM", "PL", "RUF", "D
 [tool.ruff.lint.mccabe]
 max-complexity = 10
 
+[tool.ruff.lint.pylint]
+# Constructors of services and schema columns may list up to 7 named dependencies.
+max-args = 7
+max-positional-args = 7
+
 [tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["E402"]
 "tests/*" = ["S101", "S105", "S106", "PLR2004", "D100"]
 "*/__init__.py" = ["D100"]
 

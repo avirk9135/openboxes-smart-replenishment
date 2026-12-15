@@ -32,8 +32,8 @@ def demand_chart(history: Sequence[float], forecast: Mapping) -> Markup:
     for i in range(len(recent), slots):
         parts += [bar(i, 0, middle, "#6B3FC9"), bar(i, lower, upper, "#6B3FC955")]
     # Only numbers computed above go into the markup, never user text.
-    return Markup(
+    return Markup(  # noqa: S704
         f'<svg viewBox="0 0 {WIDTH} {HEIGHT + 2}" role="img" '
         f'aria-label="Monthly demand and forecast">{"".join(parts)}'
         f'<line x1="0" y1="{HEIGHT}" x2="{WIDTH}" y2="{HEIGHT}" stroke="#3F4A57"/></svg>'
-    )  # noqa: S704
+    )

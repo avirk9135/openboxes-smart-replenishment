@@ -1,0 +1,740 @@
+replenishment\ai\service_client.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+replenishment\data\demand_repository.py:68:49: PLR2004 Magic value used in comparison, consider replacing `12` with a constant variable
+replenishment\data\forecast_repository.py:75:9: PLR0913 Too many parameters in function definition (6 > 5)
+replenishment\data\forecast_repository.py:75:9: PLR0917 Too many positional parameters (6 > 5)
+replenishment\services\forecast_refresh_job.py:37:9: PLR0913 Too many parameters in function definition (7 > 5)
+replenishment\services\forecast_refresh_job.py:37:9: PLR0917 Too many positional parameters (7 > 5)
+replenishment\services\model_gate.py:18:7: N818 Exception name `GateNotPassed` should be named with an Error suffix
+replenishment\services\review_service.py:18:7: N818 Exception name `AccessDenied` should be named with an Error suffix
+replenishment\web\app.py:27:7: N818 Exception name `NotSignedIn` should be named with an Error suffix
+replenishment\web\app.py:40:5: C901 `create_app` is too complex (25 > 10)
+replenishment\web\app.py:40:5: PLR0915 Too many statements (79 > 50)
+replenishment\web\app.py:68:5: N806 Variable `Manager` in function should be lowercase
+replenishment\web\app.py:69:5: N806 Variable `Admin` in function should be lowercase
+replenishment\web\chart.py:35:12: S704 Unsafe use of `markupsafe.Markup` detected
+replenishment\web\chart.py:39:8: RUF100 [*] Unused `noqa` directive (unused: `S704`)
+scripts\setup_demo.py:73:16: RUF046 Value being cast to `int` is already an integer
+scripts\setup_demo.py:108:5: PLR0913 Too many parameters in function definition (6 > 5)
+scripts\setup_demo.py:108:5: PLR0917 Too many positional parameters (6 > 5)
+scripts\setup_demo.py:112:101: E501 Line too long (101 > 100)
+scripts\setup_demo.py:125:36: PLR2004 Magic value used in comparison, consider replacing `0.03` with a constant variable
+tests\conftest.py:152:5: PLR0913 Too many parameters in function definition (6 > 5)
+tests\conftest.py:152:5: PLR0917 Too many positional parameters (6 > 5)
+tests\test_b_business_rules.py:53:101: E501 Line too long (101 > 100)
+tests\test_d_integration.py:77:101: E501 Line too long (101 > 100)
+tests\test_g_non_functional.py:64:101: E501 Line too long (101 > 100)
+tests\test_g_non_functional.py:97:16: S603 `subprocess` call: check for execution of untrusted input
+Found 26 errors.
+[*] 2 fixable with `--fix` (1 unsafe fix available with `--fix --unsafe-fixes`).
+unformatted: File would be reformatted
+   --> evaluation\evaluate.py:72:28
+    |
+71  |     row = {
+    -         "dataset": dataset, "series": name, "origin": origin, "split": split,
+72  +         "dataset": dataset,
+73  +         "series": name,
+74  +         "origin": origin,
+75  +         "split": split,
+76  |         "demand_class": demand_class,
+--------------------------------------------------------------------------------
+99  |     if demand_class not in FORECASTABLE or result is None:
+    -         return {"Hybrid, reviewer accepts all": baseline, "Hybrid, nobody reviews": baseline,
+    -                 "status": "AVERAGE", "lower": None, "upper": None, "width": None, "form": ""}
+    -     crossing = ForecastResult("p", "l", demand_class, result.total, result.lower, result.upper,
+    -                               "ets-v1", 0.0)
+    -     verdict = guardrail.check(crossing, peak_quarter(list(history)), "ets-v1",
+    -                               guardrail.GuardrailLimits())
+100 +         return {
+101 +             "Hybrid, reviewer accepts all": baseline,
+102 +             "Hybrid, nobody reviews": baseline,
+103 +             "status": "AVERAGE",
+104 +             "lower": None,
+105 +             "upper": None,
+106 +             "width": None,
+107 +             "form": "",
+108 +         }
+109 +     crossing = ForecastResult(
+110 +         "p", "l", demand_class, result.total, result.lower, result.upper, "ets-v1", 0.0
+111 +     )
+112 +     verdict = guardrail.check(
+113 +         crossing, peak_quarter(list(history)), "ets-v1", guardrail.GuardrailLimits()
+114 +     )
+115 |     used = verdict.status == ForecastStatus.AUTO_ACCEPTED
+116 |     return {
+117 |         "Hybrid, reviewer accepts all": result.total,
+118 |         "Hybrid, nobody reviews": result.total if used else baseline,
+    -         "status": str(verdict.status), "lower": result.lower, "upper": result.upper,
+    -         "width": guardrail.relative_width(crossing), "form": result.detail,
+119 +         "status": str(verdict.status),
+120 +         "lower": result.lower,
+121 +         "upper": result.upper,
+122 +         "width": guardrail.relative_width(crossing),
+123 +         "form": result.detail,
+124 |     }
+--------------------------------------------------------------------------------
+130 |
+    - METHODS = ["Average (baseline)", "Seasonal naive", "SBA", "ets-v1 everywhere",
+    -            "theta-v1 everywhere", "Hybrid, reviewer accepts all", "Hybrid, nobody reviews"]
+131 + METHODS = [
+132 +     "Average (baseline)",
+133 +     "Seasonal naive",
+134 +     "SBA",
+135 +     "ets-v1 everywhere",
+136 +     "theta-v1 everywhere",
+137 +     "Hybrid, reviewer accepts all",
+138 +     "Hybrid, nobody reviews",
+139 + ]
+140 |
+--------------------------------------------------------------------------------
+158 |     """95% interval of (baseline WAPE - method WAPE), resampling whole series."""
+    -     errors = pd.DataFrame({
+    -         "series": frame["series"],
+    -         "base": (frame["Average (baseline)"] - frame["actual"]).abs(),
+    -         "new": (frame[method] - frame["actual"]).abs(),
+    -         "actual": frame["actual"],
+    -     }).groupby("series").sum().to_numpy()
+159 +     errors = (
+160 +         pd.DataFrame(
+161 +             {
+162 +                 "series": frame["series"],
+163 +                 "base": (frame["Average (baseline)"] - frame["actual"]).abs(),
+164 +                 "new": (frame[method] - frame["actual"]).abs(),
+165 +                 "actual": frame["actual"],
+166 +             }
+167 +         )
+168 +         .groupby("series")
+169 +         .sum()
+170 +         .to_numpy()
+171 +     )
+172 |     rng = np.random.default_rng(SEED)
+--------------------------------------------------------------------------------
+185 |             "overall": {m: score(part, m) for m in METHODS},
+    -             "by_class": {c: {m: score(g, m) for m in METHODS}
+    -                          for c, g in part.groupby("demand_class")},
+186 +             "by_class": {
+187 +                 c: {m: score(g, m) for m in METHODS} for c, g in part.groupby("demand_class")
+188 +             },
+189 |             "gain_95": {m: bootstrap_gain(part, m) for m in METHODS[1:]},
+    -             "by_origin": {int(o): {m: score(g, m)["wape"] for m in METHODS}
+    -                           for o, g in part.groupby("origin")},
+190 +             "by_origin": {
+191 +                 int(o): {m: score(g, m)["wape"] for m in METHODS} for o, g in part.groupby("origin")
+192 +             },
+193 |             "status": part["status"].value_counts().to_dict(),
+194 |             "interval_coverage": float(inside.mean()) if len(modelled) else None,
+195 |             "median_width": float(modelled["width"].median()) if len(modelled) else None,
+196 |             "failed_fits": int(part["failed"].sum()),
+    -             "latency_ms": {m: part[f"ms {m}"].quantile([0.5, 0.95]).tolist()
+    -                            for m in ("ets-v1", "theta-v1")},
+197 +             "latency_ms": {
+198 +                 m: part[f"ms {m}"].quantile([0.5, 0.95]).tolist() for m in ("ets-v1", "theta-v1")
+199 +             },
+200 |         }
+--------------------------------------------------------------------------------
+214 |
+    - def evaluate(dataset: str, series: dict[str, np.ndarray], limit: int | None = None,
+    -              workers: int | None = None) -> pd.DataFrame:
+215 + def evaluate(
+216 +     dataset: str,
+217 +     series: dict[str, np.ndarray],
+218 +     limit: int | None = None,
+219 +     workers: int | None = None,
+220 + ) -> pd.DataFrame:
+221 |     cases = cases_for(dataset, series, limit)
+--------------------------------------------------------------------------------
+236 |     jobs = [(d, d, datasets.LOADERS[d]()) for d in ("pbs", "carparts", "depot")]
+    -     jobs += [(f"depot-seed-{s}", "depot", datasets.depot_scale(s))
+    -              for s in range(SEED + 1, SEED + arguments.depot_seeds)]
+237 +     jobs += [
+238 +         (f"depot-seed-{s}", "depot", datasets.depot_scale(s))
+239 +         for s in range(SEED + 1, SEED + arguments.depot_seeds)
+240 +     ]
+241 |     for label, dataset, series in jobs:
+242 |         started = time.perf_counter()
+243 |         frame = evaluate(dataset, series, arguments.limit)
+    -         summary[label] = {**summarise(frame), "series": frame["series"].nunique(),
+    -                           "seconds": round(time.perf_counter() - started, 1)}
+244 +         summary[label] = {
+245 +             **summarise(frame),
+246 +             "series": frame["series"].nunique(),
+247 +             "seconds": round(time.perf_counter() - started, 1),
+248 +         }
+249 |         if label == dataset:
+250 |             timings = [c for c in frame if c.startswith("ms ")]
+251 |             frame.drop(columns=timings).round(4).to_csv(OUTPUT / f"cases_{label}.csv", index=False)
+252 |         test = summary[label]["test"]["overall"]
+    -         print(label, frame["series"].nunique(), "series,",
+    -               ", ".join(f"{m}: {v['wape']:.1%}" for m, v in test.items()), flush=True)
+253 +         print(
+254 +             label,
+255 +             frame["series"].nunique(),
+256 +             "series,",
+257 +             ", ".join(f"{m}: {v['wape']:.1%}" for m, v in test.items()),
+258 +             flush=True,
+259 +         )
+260 |     (OUTPUT / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
+    |
+
+unformatted: File would be reformatted
+  --> replenishment\container.py:44:38
+   |
+43 |         self.reorder = ReorderService(self.stock, self.demand, self._forecaster(), clock)
+   -         self.reviews = ReviewService(
+   -             self.demand, self.forecasts, self.refresh_job, self.log, clock
+   -         )
+44 +         self.reviews = ReviewService(self.demand, self.forecasts, self.refresh_job, self.log, clock)
+45 |         self.gate = ModelGate(self.demand, self.forecasts, self.client, self.log, clock)
+   |
+
+unformatted: File would be reformatted
+   --> replenishment\services\forecast_refresh_job.py:78:33
+    |
+77  |                 errors.append(str(error))
+    -                 self._log.write("input_rejected", run_id=run_id, product_id=product_id,
+    -                                 reason=str(error))
+78  +                 self._log.write(
+79  +                     "input_rejected", run_id=run_id, product_id=product_id, reason=str(error)
+80  +                 )
+81  |         for chunk in in_chunks(ready):
+    -             chunk_rows, chunk_errors = self._forecast_chunk(run_id, model["name"], location_id,
+    -                                                             chunk)
+82  +             chunk_rows, chunk_errors = self._forecast_chunk(
+83  +                 run_id, model["name"], location_id, chunk
+84  +             )
+85  |             rows += chunk_rows
+--------------------------------------------------------------------------------
+108 |         summary = RunSummary(status, len(rows), failed, "; ".join(sorted(set(errors))))
+    -         self._forecasts.finish_run(run_id, status, summary.processed, failed, summary.error,
+    -                                    self._clock())
+    -         self._log.write("run_finished", run_id=run_id, status=status, processed=len(rows),
+    -                         failed=failed, error=summary.error)
+109 +         self._forecasts.finish_run(
+110 +             run_id, status, summary.processed, failed, summary.error, self._clock()
+111 +         )
+112 +         self._log.write(
+113 +             "run_finished",
+114 +             run_id=run_id,
+115 +             status=status,
+116 +             processed=len(rows),
+117 +             failed=failed,
+118 +             error=summary.error,
+119 +         )
+120 |         return summary
+--------------------------------------------------------------------------------
+142 |         except ForecastServiceError as error:
+    -             self._log.write("ai_call_failed", request_id=request_id, run_id=run_id,
+    -                             kind=error.kind, reason=str(error), items=len(chunk))
+143 +             self._log.write(
+144 +                 "ai_call_failed",
+145 +                 request_id=request_id,
+146 +                 run_id=run_id,
+147 +                 kind=error.kind,
+148 +                 reason=str(error),
+149 +                 items=len(chunk),
+150 +             )
+151 |             return [], [str(error)]
+152 |         rows, errors = [], []
+153 |         for forecast in result.forecasts:
+154 |             if forecast.product_id in chunk:
+    -                 rows.append(self._model_row(request_id, forecast, chunk[forecast.product_id],
+    -                                             model_name))
+155 +                 rows.append(
+156 +                     self._model_row(request_id, forecast, chunk[forecast.product_id], model_name)
+157 +                 )
+158 |         for failure in result.failures:
+--------------------------------------------------------------------------------
+162 |                 errors.append(failure.reason)
+    -                 self._log.write("item_failed", request_id=request_id, run_id=run_id,
+    -                                 product_id=failure.product_id, reason=failure.reason)
+163 +                 self._log.write(
+164 +                     "item_failed",
+165 +                     request_id=request_id,
+166 +                     run_id=run_id,
+167 +                     product_id=failure.product_id,
+168 +                     reason=failure.reason,
+169 +                 )
+170 |         return rows, errors
+--------------------------------------------------------------------------------
+178 |             input=history,
+    -             output={"quantity": forecast.quantity, "lower": forecast.lower,
+    -                     "upper": forecast.upper, "demand_class": forecast.demand_class},
+179 +             output={
+180 +                 "quantity": forecast.quantity,
+181 +                 "lower": forecast.lower,
+182 +                 "upper": forecast.upper,
+183 +                 "demand_class": forecast.demand_class,
+184 +             },
+185 |             confidence=round(verdict.confidence, 3),
+    |
+
+unformatted: File would be reformatted
+  --> replenishment\services\model_gate.py:79:25
+   |
+78 |         )
+   -         self._log.write("model_gate", model_version=model_name, passed=score.passed,
+   -                         model_wape=round(score.model_wape, 4),
+   -                         baseline_wape=round(score.baseline_wape, 4))
+79 +         self._log.write(
+80 +             "model_gate",
+81 +             model_version=model_name,
+82 +             passed=score.passed,
+83 +             model_wape=round(score.model_wape, 4),
+84 +             baseline_wape=round(score.baseline_wape, 4),
+85 +         )
+86 |         if not score.passed:
+   |
+
+unformatted: File would be reformatted
+  --> replenishment\services\review_service.py:73:25
+   |
+72 |         self._forecasts.save_review(command, user.user_id, self._clock())
+   -         self._log.write("review", forecast_id=command.forecast_id, reviewer_id=user.user_id,
+   -                         action=command.action, quantity_final=command.quantity,
+   -                         reason_code=command.reason_code)
+73 +         self._log.write(
+74 +             "review",
+75 +             forecast_id=command.forecast_id,
+76 +             reviewer_id=user.user_id,
+77 +             action=command.action,
+78 +             quantity_final=command.quantity,
+79 +             reason_code=command.reason_code,
+80 +         )
+81 |         if command.action is ReviewAction.REGENERATE:
+   |
+
+unformatted: File would be reformatted
+   --> replenishment\web\app.py:95:23
+    |
+94  |         container.log.write("input_rejected", path=request.url.path, reason=str(error))
+    -         page = render(request, "message.html", current_user(request),
+    -                       title="Input not accepted", text=str(error))
+95  +         page = render(
+96  +             request,
+97  +             "message.html",
+98  +             current_user(request),
+99  +             title="Input not accepted",
+100 +             text=str(error),
+101 +         )
+102 |         page.status_code = 400
+--------------------------------------------------------------------------------
+129 |         return render(
+    -             request, "dashboard.html", user, lines=lines,
+130 +             request,
+131 +             "dashboard.html",
+132 +             user,
+133 +             lines=lines,
+134 |             ai_count=sum(line.estimate.is_model_based for line in lines),
+135 |             review_count=sources.count(Source.AWAITING_REVIEW),
+136 |             unavailable_count=sources.count(Source.AI_UNAVAILABLE),
+    -             last_run=runs[0] if runs else None, last_good=last_good,
+137 +             last_run=runs[0] if runs else None,
+138 +             last_good=last_good,
+139 |         )
+--------------------------------------------------------------------------------
+154 |         return render(
+    -             request, "reorder.html", user, lines=container.reorder.reorder_report(depot, chosen),
+    -             chosen=chosen, categories=sorted({r.category for r in every}), sources=list(Source),
+155 +             request,
+156 +             "reorder.html",
+157 +             user,
+158 +             lines=container.reorder.reorder_report(depot, chosen),
+159 +             chosen=chosen,
+160 +             categories=sorted({r.category for r in every}),
+161 +             sources=list(Source),
+162 |         )
+--------------------------------------------------------------------------------
+169 |         line = next(
+    -             x for x in container.reorder.reorder_report(depot)
+170 +             x
+171 +             for x in container.reorder.reorder_report(depot)
+172 |             if x.rule.product_id == forecast["product_id"]
+173 |         )
+174 |         return render(
+    -             request, "review.html", user, forecast=forecast, line=line,
+    -             chart=demand_chart(history, forecast), reasons=REASON_CODES,
+175 +             request,
+176 +             "review.html",
+177 +             user,
+178 +             forecast=forecast,
+179 +             line=line,
+180 +             chart=demand_chart(history, forecast),
+181 +             reasons=REASON_CODES,
+182 |             edit_limit=container.reviews.edit_limit(forecast),
+--------------------------------------------------------------------------------
+198 |         line = next(
+    -             (x for x in container.reorder.reorder_report(depot)
+    -              if x.rule.product_id == product_id), None,
+199 +             (x for x in container.reorder.reorder_report(depot) if x.rule.product_id == product_id),
+200 +             None,
+201 |         )
+202 |         if line is None:
+203 |             raise InputError("product_id does not exist")
+    -         return render(request, "empty.html", user, line=line,
+    -                       months=len(history.get(product_id, [])))
+204 +         return render(
+205 +             request, "empty.html", user, line=line, months=len(history.get(product_id, []))
+206 +         )
+207 |
+--------------------------------------------------------------------------------
+211 |         return render(
+    -             request, "monitor.html", user, models=container.forecasts.models(),
+    -             runs=container.forecasts.runs(depot), reviews=container.forecasts.reviews(),
+212 +             request,
+213 +             "monitor.html",
+214 +             user,
+215 +             models=container.forecasts.models(),
+216 +             runs=container.forecasts.runs(depot),
+217 +             reviews=container.forecasts.reviews(),
+218 |             events=container.log.tail(8),
+    |
+
+unformatted: File would be reformatted
+  --> scripts\nightly.py:24:23
+   |
+23 |                 score = container.gate.activate(wanted, location_id)
+   -                 print(f"Gate passed: {wanted} WAPE {score.model_wape:.1%}, "
+   -                       f"average {score.baseline_wape:.1%}, {score.items} tests")
+24 +                 print(
+25 +                     f"Gate passed: {wanted} WAPE {score.model_wape:.1%}, "
+26 +                     f"average {score.baseline_wape:.1%}, {score.items} tests"
+27 +                 )
+28 |             except (GateNotPassed, ForecastServiceError) as error:
+   |
+
+unformatted: File would be reformatted
+   --> scripts\setup_demo.py:80:15
+    |
+79  |     container.database.create_schema()
+    -     places = [(DEPOT, "Central Depot"), ("ward-a", "Ward A"), ("ward-b", "Ward B"),
+    -               ("clinic-north", "North Clinic")]
+80  +     places = [
+81  +         (DEPOT, "Central Depot"),
+82  +         ("ward-a", "Ward A"),
+83  +         ("ward-b", "Ward B"),
+84  +         ("clinic-north", "North Clinic"),
+85  +     ]
+86  |     months = month_starts(today, MONTHS + 1)
+--------------------------------------------------------------------------------
+115 |     connection.execute(
+    -         "INSERT INTO product VALUES (?, ?, ?, ?, 1)", (product_id, f"OB{number:04d}", name, category)
+116 +         "INSERT INTO product VALUES (?, ?, ?, ?, 1)",
+117 +         (product_id, f"OB{number:04d}", name, category),
+118 |     )
+--------------------------------------------------------------------------------
+132 |                 "INSERT INTO requisition_item VALUES (?, ?, ?, ?, ?, 'ORIGINAL', ?)",
+    -                 (f"{product_id}-{month:%Y%m}-{slot}", f"req-{month:%Y%m}-{ward}-{part}",
+    -                  product_id, int(quantity), int(quantity * 0.7) if short else int(quantity),
+    -                  "STOCKOUT" if short else None),
+133 +                 (
+134 +                     f"{product_id}-{month:%Y%m}-{slot}",
+135 +                     f"req-{month:%Y%m}-{ward}-{part}",
+136 +                     product_id,
+137 +                     int(quantity),
+138 +                     int(quantity * 0.7) if short else int(quantity),
+139 +                     "STOCKOUT" if short else None,
+140 +                 ),
+141 |             )
+--------------------------------------------------------------------------------
+152 |     good = int(monthly * rng.uniform(0.5, 2.5))
+    -     lots = [("good", good, today + timedelta(days=400)),
+    -             ("expired", int(monthly * 0.1), today - timedelta(days=10))]
+153 +     lots = [
+154 +         ("good", good, today + timedelta(days=400)),
+155 +         ("expired", int(monthly * 0.1), today - timedelta(days=10)),
+156 +     ]
+157 |     connection.executemany(
+158 |         "INSERT INTO product_availability VALUES (?, ?, ?, ?, ?, ?)",
+    -         [(f"{product_id}-{lot}", product_id, DEPOT, lot, expiry.isoformat(), quantity)
+    -          for lot, quantity, expiry in lots],
+159 +         [
+160 +             (f"{product_id}-{lot}", product_id, DEPOT, lot, expiry.isoformat(), quantity)
+161 +             for lot, quantity, expiry in lots
+162 +         ],
+163 |     )
+    |
+
+unformatted: File would be reformatted
+  --> tests\test_a_input_validation.py:9:10
+   |
+8  | LIMIT = 4500.0
+   - VALID = {"forecast_id": "f-1", "action": "EDIT", "quantity": "1200", "reason_code": "OTHER",
+   -          "comment": "Two wards close in May", "useful": "no"}
+9  + VALID = {
+10 +     "forecast_id": "f-1",
+11 +     "action": "EDIT",
+12 +     "quantity": "1200",
+13 +     "reason_code": "OTHER",
+14 +     "comment": "Two wards close in May",
+15 +     "useful": "no",
+16 + }
+17 |
+   |
+
+unformatted: File would be reformatted
+  --> tests\test_b_business_rules.py:42:19
+   |
+41 | ORDER_CASES = [  # target, available, expected
+   -     (100, 40, 60), (100, 100, 0), (100, 140, 0), (0, 0, 0), (0, 5, 0),
+   -     (99.2, 40, 60), (2000, 0, 2000), (1, 0, 1), (0.01, 0, 1), (None, 10, None),
+42 +     (100, 40, 60),
+43 +     (100, 100, 0),
+44 +     (100, 140, 0),
+45 +     (0, 0, 0),
+46 +     (0, 5, 0),
+47 +     (99.2, 40, 60),
+48 +     (2000, 0, 2000),
+49 +     (1, 0, 1),
+50 +     (0.01, 0, 1),
+51 +     (None, 10, None),
+52 | ]
+--------------------------------------------------------------------------------
+60 |     assert target_stock(estimate, 10, 35) == pytest.approx(450 + 100 * 0.5**0.5)
+   -     actual(f"{len(ORDER_CASES)} of {len(ORDER_CASES)} fixtures exact; target stock exact in 2 cases")
+61 +     actual(
+62 +         f"{len(ORDER_CASES)} of {len(ORDER_CASES)} fixtures exact; target stock exact in 2 cases"
+63 +     )
+   |
+
+unformatted: File would be reformatted
+   --> tests\test_c_adapter.py:43:12
+    |
+42  |     assert (first.model_version, second.model_version) == ("ets-v1", "theta-v1")
+    -     actual(f"ets-v1 gave {first.quantity:.0f}, theta-v1 gave {second.quantity:.0f}; "
+    -            "log shows both versions")
+43  +     actual(
+44  +         f"ets-v1 gave {first.quantity:.0f}, theta-v1 gave {second.quantity:.0f}; "
+45  +         "log shows both versions"
+46  +     )
+47  |
+48  |
+49  | @pytest.mark.parametrize(
+50  |     ("name", "body"),
+    -     [("empty body", b""), ("invalid JSON", b"{oops"), ("missing fields", {"forecasts": [{}]}),
+    -      ("list instead of object", []), ("text as number", None)],
+51  +     [
+52  +         ("empty body", b""),
+53  +         ("invalid JSON", b"{oops"),
+54  +         ("missing fields", {"forecasts": [{}]}),
+55  +         ("list instead of object", []),
+56  +         ("text as number", None),
+57  +     ],
+58  | )
+--------------------------------------------------------------------------------
+139 |     assert good.forecasts.active_model()["name"] == "ets-v1"
+    -     actual(f"Weak model refused; ets-v1 active with WAPE {score.model_wape:.1%} "
+    -            f"against {score.baseline_wape:.1%}")
+140 +     actual(
+141 +         f"Weak model refused; ets-v1 active with WAPE {score.model_wape:.1%} "
+142 +         f"against {score.baseline_wape:.1%}"
+143 +     )
+    |
+
+unformatted: File would be reformatted
+  --> tests\test_d_integration.py:13:20
+   |
+12 |
+   - EXISTING_TABLES = ("location", "product", "user", "user_role", "requisition", "requisition_item",
+   -                    "product_availability", "product_demand_details", "inventory_level")
+13 + EXISTING_TABLES = (
+14 +     "location",
+15 +     "product",
+16 +     "user",
+17 +     "user_role",
+18 +     "requisition",
+19 +     "requisition_item",
+20 +     "product_availability",
+21 +     "product_demand_details",
+22 +     "inventory_level",
+23 + )
+24 |
+--------------------------------------------------------------------------------
+44 |     assert len(rows(depot, "demand_forecast")) == 1
+   -     actual(f"Refresh through the screen: 1 forecast stored; order {line.suggested_quantity} "
+   -            "shown with the label 'AI forecast'")
+45 +     actual(
+46 +         f"Refresh through the screen: 1 forecast stored; order {line.suggested_quantity} "
+47 +         "shown with the label 'AI forecast'"
+48 +     )
+49 |
+--------------------------------------------------------------------------------
+55 |     assert (row["product_id"], row["location_id"], row["model_version"]) == (
+   -         "amox", DEPOT, "ets-v1")
+56 +         "amox",
+57 +         DEPOT,
+58 +         "ets-v1",
+59 +     )
+60 |     assert (row["quantity_forecast"], row["status"]) == (1500.0, "AUTO_ACCEPTED")
+--------------------------------------------------------------------------------
+71 |     assert {"request_id", "input", "output", "confidence", "latency_ms", "model_version"} <= set(
+   -         event)
+72 +         event
+73 +     )
+74 |     depot.log.write("test", text=f"key is {KEY}")
+--------------------------------------------------------------------------------
+91 |     )
+   -     saved = {(r["action"], r["reviewer_id"], r["quantity_final"]) for r in depot.forecasts.reviews()}
+92 +     saved = {
+93 +         (r["action"], r["reviewer_id"], r["quantity_final"]) for r in depot.forecasts.reviews()
+94 +     }
+95 |     assert saved == {("ACCEPT", "reviewer", None), ("EDIT", "reviewer", 1000.0)}
+   |
+
+unformatted: File would be reformatted
+  --> tests\test_e_failure_injection.py:63:6
+   |
+62 |     ("fault", "flag"),
+   -     [({"demand_class": "MAGIC"}, "UNKNOWN_CLASS"), ({"lower_80": 9999.0}, "INTERVAL_OUT_OF_ORDER"),
+   -      ({"model_version": ""}, "WRONG_MODEL_VERSION"), ({"upper_80": float("nan")}, "NOT_A_NUMBER")],
+63 +     [
+64 +         ({"demand_class": "MAGIC"}, "UNKNOWN_CLASS"),
+65 +         ({"lower_80": 9999.0}, "INTERVAL_OUT_OF_ORDER"),
+66 +         ({"model_version": ""}, "WRONG_MODEL_VERSION"),
+67 +         ({"upper_80": float("nan")}, "NOT_A_NUMBER"),
+68 +     ],
+69 | )
+--------------------------------------------------------------------------------
+84 |     assert source(depot) == Source.AI_UNAVAILABLE
+   -     series = {"product_id": "amox", "location_id": DEPOT, "monthly_demand": REGULAR,
+   -               "ward_name": "Ward A"}
+85 +     series = {
+86 +         "product_id": "amox",
+87 +         "location_id": DEPOT,
+88 +         "monthly_demand": REGULAR,
+89 +         "ward_name": "Ward A",
+90 +     }
+91 |     body = {"request_id": "r1", "model_version": "ets-v1", "horizon_months": 3, "series": [series]}
+   -     answer = requests.post(f"{real_service}/forecast/batch", json=body,
+   -                            headers={"X-Forecast-Key": KEY}, timeout=10)
+92 +     answer = requests.post(
+93 +         f"{real_service}/forecast/batch", json=body, headers={"X-Forecast-Key": KEY}, timeout=10
+94 +     )
+95 |     assert answer.status_code == 422
+   |
+
+unformatted: File would be reformatted
+   --> tests\test_f_ai_behaviour.py:35:12
+    |
+34  |     assert scaled == pytest.approx(10, rel=0.02)
+    -     actual(f"2% change in one month moves the forecast by at most {max(shifts):.2%}; "
+    -            f"10x units gives {scaled:.2f}x")
+35  +     actual(
+36  +         f"2% change in one month moves the forecast by at most {max(shifts):.2%}; "
+37  +         f"10x units gives {scaled:.2f}x"
+38  +     )
+39  |
+--------------------------------------------------------------------------------
+60  |         assert line.estimate.source == Source.AWAITING_REVIEW
+    -     actual(f"{name}: {line.estimate.source}, class {line.estimate.demand_class}, "
+    -            f"figure {line.estimate.quantity:.0f}")
+61  +     actual(
+62  +         f"{name}: {line.estimate.source}, class {line.estimate.demand_class}, "
+63  +         f"figure {line.estimate.quantity:.0f}"
+64  +     )
+65  |
+--------------------------------------------------------------------------------
+73  |     def status(quantity: float, upper_share: float) -> str:
+    -         result = ForecastResult("p", "l", "SMOOTH", quantity, round(quantity * 0.8, 2),
+    -                                 round(quantity * upper_share, 2), "m", 1.0)
+74  +         result = ForecastResult(
+75  +             "p",
+76  +             "l",
+77  +             "SMOOTH",
+78  +             quantity,
+79  +             round(quantity * 0.8, 2),
+80  +             round(quantity * upper_share, 2),
+81  +             "m",
+82  +             1.0,
+83  +         )
+84  |         return check(result, 1e9, "m", GuardrailLimits()).status
+--------------------------------------------------------------------------------
+99  |     assert (line.estimate.source, line.estimate.demand_class) == (
+    -         Source.RULE, "INSUFFICIENT_HISTORY")
+100 +         Source.RULE,
+101 +         "INSUFFICIENT_HISTORY",
+102 +     )
+103 |     assert line.estimate.forecast_id is None
+    |
+
+unformatted: File would be reformatted
+   --> tests\test_g_non_functional.py:53:14
+    |
+52  |             "INSERT INTO product_demand_details VALUES (?, ?, ?, 'ward-a', ?, 10, 10, NULL, 10)",
+    -             [(f"{i}-{m}", i, DEPOT, f"{2023 + (10 + m) // 12}-{(10 + m) % 12 + 1:02d}-16")
+    -              for i in ids for m in range(36)],
+53  +             [
+54  +                 (f"{i}-{m}", i, DEPOT, f"{2023 + (10 + m) // 12}-{(10 + m) % 12 + 1:02d}-16")
+55  +                 for i in ids
+56  +                 for m in range(36)
+57  +             ],
+58  |         )
+--------------------------------------------------------------------------------
+66  |     assert len(lines) == 5000
+    -     actual(f"5,000 products, 20 runs: median {np.median(times):.2f} s, p95 {p95:.2f} s (target 3 s)")
+67  +     actual(
+68  +         f"5,000 products, 20 runs: median {np.median(times):.2f} s, p95 {p95:.2f} s (target 3 s)"
+69  +     )
+70  |     assert p95 <= REPORT_TARGET_SECONDS
+--------------------------------------------------------------------------------
+102 |         return subprocess.run(
+    -             ["git", *arguments], cwd=ROOT, capture_output=True, text=True, check=True,  # noqa: S607
+    -             encoding="utf-8", errors="replace",
+103 +             ["git", *arguments],
+104 +             cwd=ROOT,
+105 +             capture_output=True,
+106 +             text=True,
+107 +             check=True,  # noqa: S607
+108 +             encoding="utf-8",
+109 +             errors="replace",
+110 |         ).stdout
+--------------------------------------------------------------------------------
+116 |     if env_file.exists():
+    -         values = [line.split("=", 1)[1] for line in env_file.read_text().splitlines()
+    -                   if line.startswith(("FORECAST_API_KEY=", "SESSION_SECRET="))]
+117 +         values = [
+118 +             line.split("=", 1)[1]
+119 +             for line in env_file.read_text().splitlines()
+120 +             if line.startswith(("FORECAST_API_KEY=", "SESSION_SECRET="))
+121 +         ]
+122 |         assert not any(value and value in history for value in values)
+    |
+
+unformatted: File would be reformatted
+  --> tests\test_h_user_interface.py:51:17
+   |
+50 |     browser = open_browser(depot)
+   -     expected = {"ACCEPT": "AI forecast", "REJECT": "Rule-based", "EDIT": "Edited by reviewer",
+   -                 "REGENERATE": "Rule-based (waiting for review)"}
+51 +     expected = {
+52 +         "ACCEPT": "AI forecast",
+53 +         "REJECT": "Rule-based",
+54 +         "EDIT": "Edited by reviewer",
+55 +         "REGENERATE": "Rule-based (waiting for review)",
+56 +     }
+57 |     seen = {}
+58 |     for action in expected:
+59 |         browser.post("/forecasts/refresh")
+   -         form = {"forecast_id": forecast_id(depot), "action": action, "quantity": "1234",
+   -                 "reason_code": "OTHER", "comment": "checked with ward"}
+60 +         form = {
+61 +             "forecast_id": forecast_id(depot),
+62 +             "action": action,
+63 +             "quantity": "1234",
+64 +             "reason_code": "OTHER",
+65 +             "comment": "checked with ward",
+66 +         }
+67 |         assert browser.post("/forecasts/review", data=form).status_code == 200
+   |
+
+unformatted: File would be reformatted
+  --> tests\test_i_evaluation.py:56:13
+   |
+55 |     columns = ["Hybrid, reviewer accepts all", "Average (baseline)"]
+   -     assert (normal.loc[normal.origin == last, columns].to_numpy()
+   -             == tampered.loc[tampered.origin == last, columns].to_numpy()).all()
+56 +     assert (
+57 +         normal.loc[normal.origin == last, columns].to_numpy()
+58 +         == tampered.loc[tampered.origin == last, columns].to_numpy()
+59 +     ).all()
+   |
+
+17 files would be reformatted, 35 files already formatted

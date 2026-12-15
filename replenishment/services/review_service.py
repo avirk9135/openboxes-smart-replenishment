@@ -15,7 +15,7 @@ from replenishment.services.forecast_refresh_job import ForecastRefreshJob, peak
 EDIT_LIMIT_MULTIPLE = 3
 
 
-class AccessDenied(Exception):
+class AccessDeniedError(Exception):
     """The user lacks the role this action needs."""
 
 
@@ -27,7 +27,7 @@ class CurrentUser:
 
     def require(self, *allowed: Role) -> None:
         if self.roles.isdisjoint(allowed):
-            raise AccessDenied(f"this needs one of: {', '.join(allowed)}")
+            raise AccessDeniedError(f"this needs one of: {', '.join(allowed)}")
 
 
 class ReviewService:
@@ -70,9 +70,14 @@ class ReviewService:
         if blocked and command.action is ReviewAction.ACCEPT:
             raise InputError("action ACCEPT is not possible: the forecast broke a business rule")
         self._forecasts.save_review(command, user.user_id, self._clock())
-        self._log.write("review", forecast_id=command.forecast_id, reviewer_id=user.user_id,
-                        action=command.action, quantity_final=command.quantity,
-                        reason_code=command.reason_code)
+        self._log.write(
+            "review",
+            forecast_id=command.forecast_id,
+            reviewer_id=user.user_id,
+            action=command.action,
+            quantity_final=command.quantity,
+            reason_code=command.reason_code,
+        )
         if command.action is ReviewAction.REGENERATE:
             self._job.run(forecast["location_id"], only_product=forecast["product_id"])
         return command.action

@@ -53,5 +53,7 @@ def test_future_months_never_reach_the_model(series):
     tampered = evaluate("depot", {"r0": changed}, workers=1)
     last = normal["origin"].max()
     columns = ["Hybrid, reviewer accepts all", "Average (baseline)"]
-    assert (normal.loc[normal.origin == last, columns].to_numpy()
-            == tampered.loc[tampered.origin == last, columns].to_numpy()).all()
+    assert (
+        normal.loc[normal.origin == last, columns].to_numpy()
+        == tampered.loc[tampered.origin == last, columns].to_numpy()
+    ).all()

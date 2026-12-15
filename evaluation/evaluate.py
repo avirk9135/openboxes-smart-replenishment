@@ -69,7 +69,10 @@ def run_case(case: tuple[str, str, np.ndarray, int, str]) -> dict:
     baseline = average(history)
     demand_class = classify(history)
     row = {
-        "dataset": dataset, "series": name, "origin": origin, "split": split,
+        "dataset": dataset,
+        "series": name,
+        "origin": origin,
+        "split": split,
         "demand_class": demand_class,
         "actual": float(series[origin : origin + HORIZON_MONTHS].sum()),
         "scale": float(np.abs(np.diff(_quarter_totals(history))).mean()),
@@ -94,18 +97,30 @@ def run_case(case: tuple[str, str, np.ndarray, int, str]) -> dict:
 def _hybrid(result, history, demand_class, baseline) -> dict:
     """The deployed design: classifier, model, guardrail, and the average as fallback."""
     if demand_class not in FORECASTABLE or result is None:
-        return {"Hybrid, reviewer accepts all": baseline, "Hybrid, nobody reviews": baseline,
-                "status": "AVERAGE", "lower": None, "upper": None, "width": None, "form": ""}
-    crossing = ForecastResult("p", "l", demand_class, result.total, result.lower, result.upper,
-                              "ets-v1", 0.0)
-    verdict = guardrail.check(crossing, peak_quarter(list(history)), "ets-v1",
-                              guardrail.GuardrailLimits())
+        return {
+            "Hybrid, reviewer accepts all": baseline,
+            "Hybrid, nobody reviews": baseline,
+            "status": "AVERAGE",
+            "lower": None,
+            "upper": None,
+            "width": None,
+            "form": "",
+        }
+    crossing = ForecastResult(
+        "p", "l", demand_class, result.total, result.lower, result.upper, "ets-v1", 0.0
+    )
+    verdict = guardrail.check(
+        crossing, peak_quarter(list(history)), "ets-v1", guardrail.GuardrailLimits()
+    )
     used = verdict.status == ForecastStatus.AUTO_ACCEPTED
     return {
         "Hybrid, reviewer accepts all": result.total,
         "Hybrid, nobody reviews": result.total if used else baseline,
-        "status": str(verdict.status), "lower": result.lower, "upper": result.upper,
-        "width": guardrail.relative_width(crossing), "form": result.detail,
+        "status": str(verdict.status),
+        "lower": result.lower,
+        "upper": result.upper,
+        "width": guardrail.relative_width(crossing),
+        "form": result.detail,
     }
 
 
@@ -113,8 +128,15 @@ def _quarter_totals(history: np.ndarray) -> np.ndarray:
     return np.convolve(history, np.ones(HORIZON_MONTHS), "valid")
 
 
-METHODS = ["Average (baseline)", "Seasonal naive", "SBA", "ets-v1 everywhere",
-           "theta-v1 everywhere", "Hybrid, reviewer accepts all", "Hybrid, nobody reviews"]
+METHODS = [
+    "Average (baseline)",
+    "Seasonal naive",
+    "SBA",
+    "ets-v1 everywhere",
+    "theta-v1 everywhere",
+    "Hybrid, reviewer accepts all",
+    "Hybrid, nobody reviews",
+]
 
 
 def score(frame: pd.DataFrame, method: str) -> dict:
@@ -134,12 +156,19 @@ def score(frame: pd.DataFrame, method: str) -> dict:
 
 def bootstrap_gain(frame: pd.DataFrame, method: str) -> list[float]:
     """95% interval of (baseline WAPE - method WAPE), resampling whole series."""
-    errors = pd.DataFrame({
-        "series": frame["series"],
-        "base": (frame["Average (baseline)"] - frame["actual"]).abs(),
-        "new": (frame[method] - frame["actual"]).abs(),
-        "actual": frame["actual"],
-    }).groupby("series").sum().to_numpy()
+    errors = (
+        pd.DataFrame(
+            {
+                "series": frame["series"],
+                "base": (frame["Average (baseline)"] - frame["actual"]).abs(),
+                "new": (frame[method] - frame["actual"]).abs(),
+                "actual": frame["actual"],
+            }
+        )
+        .groupby("series")
+        .sum()
+        .to_numpy()
+    )
     rng = np.random.default_rng(SEED)
     picks = rng.integers(0, len(errors), (BOOTSTRAP_SAMPLES, len(errors)))
     base, new, actual = errors[picks].sum(axis=1).T
@@ -154,17 +183,20 @@ def summarise(frame: pd.DataFrame) -> dict:
         inside = modelled["actual"].between(modelled["lower"], modelled["upper"])
         result[split] = {
             "overall": {m: score(part, m) for m in METHODS},
-            "by_class": {c: {m: score(g, m) for m in METHODS}
-                         for c, g in part.groupby("demand_class")},
+            "by_class": {
+                c: {m: score(g, m) for m in METHODS} for c, g in part.groupby("demand_class")
+            },
             "gain_95": {m: bootstrap_gain(part, m) for m in METHODS[1:]},
-            "by_origin": {int(o): {m: score(g, m)["wape"] for m in METHODS}
-                          for o, g in part.groupby("origin")},
+            "by_origin": {
+                int(o): {m: score(g, m)["wape"] for m in METHODS} for o, g in part.groupby("origin")
+            },
             "status": part["status"].value_counts().to_dict(),
             "interval_coverage": float(inside.mean()) if len(modelled) else None,
             "median_width": float(modelled["width"].median()) if len(modelled) else None,
             "failed_fits": int(part["failed"].sum()),
-            "latency_ms": {m: part[f"ms {m}"].quantile([0.5, 0.95]).tolist()
-                           for m in ("ets-v1", "theta-v1")},
+            "latency_ms": {
+                m: part[f"ms {m}"].quantile([0.5, 0.95]).tolist() for m in ("ets-v1", "theta-v1")
+            },
         }
     return result
 
@@ -180,8 +212,12 @@ def cases_for(dataset: str, series: dict[str, np.ndarray], limit: int | None) ->
     return cases
 
 
-def evaluate(dataset: str, series: dict[str, np.ndarray], limit: int | None = None,
-             workers: int | None = None) -> pd.DataFrame:
+def evaluate(
+    dataset: str,
+    series: dict[str, np.ndarray],
+    limit: int | None = None,
+    workers: int | None = None,
+) -> pd.DataFrame:
     cases = cases_for(dataset, series, limit)
     if workers == 1:
         return pd.DataFrame(map(run_case, cases))
@@ -198,19 +234,29 @@ def main() -> None:
     OUTPUT.mkdir(exist_ok=True)
     summary: dict = {"python": platform.python_version(), "seed": SEED, "limit": arguments.limit}
     jobs = [(d, d, datasets.LOADERS[d]()) for d in ("pbs", "carparts", "depot")]
-    jobs += [(f"depot-seed-{s}", "depot", datasets.depot_scale(s))
-             for s in range(SEED + 1, SEED + arguments.depot_seeds)]
+    jobs += [
+        (f"depot-seed-{s}", "depot", datasets.depot_scale(s))
+        for s in range(SEED + 1, SEED + arguments.depot_seeds)
+    ]
     for label, dataset, series in jobs:
         started = time.perf_counter()
         frame = evaluate(dataset, series, arguments.limit)
-        summary[label] = {**summarise(frame), "series": frame["series"].nunique(),
-                          "seconds": round(time.perf_counter() - started, 1)}
+        summary[label] = {
+            **summarise(frame),
+            "series": frame["series"].nunique(),
+            "seconds": round(time.perf_counter() - started, 1),
+        }
         if label == dataset:
             timings = [c for c in frame if c.startswith("ms ")]
             frame.drop(columns=timings).round(4).to_csv(OUTPUT / f"cases_{label}.csv", index=False)
         test = summary[label]["test"]["overall"]
-        print(label, frame["series"].nunique(), "series,",
-              ", ".join(f"{m}: {v['wape']:.1%}" for m, v in test.items()), flush=True)
+        print(
+            label,
+            frame["series"].nunique(),
+            "series,",
+            ", ".join(f"{m}: {v['wape']:.1%}" for m, v in test.items()),
+            flush=True,
+        )
     (OUTPUT / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
 
 

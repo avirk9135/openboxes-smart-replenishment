@@ -32,8 +32,10 @@ def test_tc27_small_input_changes_have_small_effects(ets, actual):
     scaled = ets.forecast(history * 10, 3).total / base
     assert max(shifts) <= 0.03
     assert scaled == pytest.approx(10, rel=0.02)
-    actual(f"2% change in one month moves the forecast by at most {max(shifts):.2%}; "
-           f"10x units gives {scaled:.2f}x")
+    actual(
+        f"2% change in one month moves the forecast by at most {max(shifts):.2%}; "
+        f"10x units gives {scaled:.2f}x"
+    )
 
 
 UNUSUAL = {
@@ -56,8 +58,10 @@ def test_tc28_boundary_and_rare_inputs(make_depot, real_service, name, actual):
         assert line.estimate.source == Source.RULE
     if name == "one huge spike":
         assert line.estimate.source == Source.AWAITING_REVIEW
-    actual(f"{name}: {line.estimate.source}, class {line.estimate.demand_class}, "
-           f"figure {line.estimate.quantity:.0f}")
+    actual(
+        f"{name}: {line.estimate.source}, class {line.estimate.demand_class}, "
+        f"figure {line.estimate.quantity:.0f}"
+    )
 
 
 def test_tc29_confidence_exactly_at_the_threshold(make_depot, stub, actual):
@@ -67,8 +71,16 @@ def test_tc29_confidence_exactly_at_the_threshold(make_depot, stub, actual):
     assert depot.reorder.reorder_report(DEPOT)[0].estimate.source == Source.AI
 
     def status(quantity: float, upper_share: float) -> str:
-        result = ForecastResult("p", "l", "SMOOTH", quantity, round(quantity * 0.8, 2),
-                                round(quantity * upper_share, 2), "m", 1.0)
+        result = ForecastResult(
+            "p",
+            "l",
+            "SMOOTH",
+            quantity,
+            round(quantity * 0.8, 2),
+            round(quantity * upper_share, 2),
+            "m",
+            1.0,
+        )
         return check(result, 1e9, "m", GuardrailLimits()).status
 
     exact = [status(i / 20, 1.20) for i in range(1, 40_001)]
@@ -85,6 +97,8 @@ def test_tc30_not_enough_data(make_depot, stub, actual):
     assert summary.status == "SUCCESS"
     assert stub.received == []
     assert (line.estimate.source, line.estimate.demand_class) == (
-        Source.RULE, "INSUFFICIENT_HISTORY")
+        Source.RULE,
+        "INSUFFICIENT_HISTORY",
+    )
     assert line.estimate.forecast_id is None
     actual("No model call; class INSUFFICIENT_HISTORY; label Rule-based; no prediction shown")

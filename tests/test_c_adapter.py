@@ -8,7 +8,7 @@ import pytest
 from forecast_service.classifier import classify
 from replenishment.ai.service_client import ForecastServiceError
 from replenishment.domain.models import Source
-from replenishment.services.model_gate import GateNotPassed
+from replenishment.services.model_gate import GateNotPassedError
 from tests.conftest import DEPOT, IRREGULAR, REGULAR, forecasts, read_log
 
 THRESHOLD = 0.60
@@ -40,14 +40,21 @@ def test_tc10_provider_is_swapped_by_configuration(make_depot, real_service, act
     logged = [e["model_version"] for e in read_log(depot) if e["event"] == "ai_forecast"]
     assert logged == ["ets-v1", "theta-v1"]
     assert (first.model_version, second.model_version) == ("ets-v1", "theta-v1")
-    actual(f"ets-v1 gave {first.quantity:.0f}, theta-v1 gave {second.quantity:.0f}; "
-           "log shows both versions")
+    actual(
+        f"ets-v1 gave {first.quantity:.0f}, theta-v1 gave {second.quantity:.0f}; "
+        "log shows both versions"
+    )
 
 
 @pytest.mark.parametrize(
     ("name", "body"),
-    [("empty body", b""), ("invalid JSON", b"{oops"), ("missing fields", {"forecasts": [{}]}),
-     ("list instead of object", []), ("text as number", None)],
+    [
+        ("empty body", b""),
+        ("invalid JSON", b"{oops"),
+        ("missing fields", {"forecasts": [{}]}),
+        ("list instead of object", []),
+        ("text as number", None),
+    ],
 )
 def test_tc11_malformed_response_is_handled(make_depot, stub, name, body, actual):
     stub.answer = (lambda _: body) if body is not None else forecasts(quantity_forecast="lots")
@@ -123,12 +130,14 @@ def test_tc41_every_regular_item_gets_a_forecast(make_depot, real_service, actua
 def test_tc42_gate_blocks_a_weak_model(make_depot, stub, real_service, actual):
     stub.answer = forecasts(quantity=10.0)
     weak = make_depot(stub.url, active=None)
-    with pytest.raises(GateNotPassed):
+    with pytest.raises(GateNotPassedError):
         weak.gate.activate("ets-v1", DEPOT)
     assert weak.forecasts.active_model() is None
     assert weak.forecasts.models()[0]["backtest_wape"] > 0.9
     good = make_depot(real_service, active=None)
     score = good.gate.activate("ets-v1", DEPOT)
     assert good.forecasts.active_model()["name"] == "ets-v1"
-    actual(f"Weak model refused; ets-v1 active with WAPE {score.model_wape:.1%} "
-           f"against {score.baseline_wape:.1%}")
+    actual(
+        f"Weak model refused; ets-v1 active with WAPE {score.model_wape:.1%} "
+        f"against {score.baseline_wape:.1%}"
+    )

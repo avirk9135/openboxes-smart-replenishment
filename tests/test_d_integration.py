@@ -10,8 +10,17 @@ from replenishment.services.review_service import CurrentUser
 from replenishment.web.app import create_app
 from tests.conftest import DEPOT, KEY, NOW, forecasts, read_log
 
-EXISTING_TABLES = ("location", "product", "user", "user_role", "requisition", "requisition_item",
-                   "product_availability", "product_demand_details", "inventory_level")
+EXISTING_TABLES = (
+    "location",
+    "product",
+    "user",
+    "user_role",
+    "requisition",
+    "requisition_item",
+    "product_availability",
+    "product_demand_details",
+    "inventory_level",
+)
 
 
 def reviewer(depot) -> CurrentUser:
@@ -33,8 +42,10 @@ def test_tc15_complete_operation(make_depot, real_service, actual):
     line = depot.reorder.reorder_report(DEPOT)[0]
     assert f"{line.suggested_quantity:,}" in page
     assert len(rows(depot, "demand_forecast")) == 1
-    actual(f"Refresh through the screen: 1 forecast stored; order {line.suggested_quantity} "
-           "shown with the label 'AI forecast'")
+    actual(
+        f"Refresh through the screen: 1 forecast stored; order {line.suggested_quantity} "
+        "shown with the label 'AI forecast'"
+    )
 
 
 def test_tc16_result_is_stored_with_metadata(make_depot, stub, actual):
@@ -42,7 +53,10 @@ def test_tc16_result_is_stored_with_metadata(make_depot, stub, actual):
     depot.refresh_job.run(DEPOT)
     row = depot.forecasts.latest_valid(DEPOT, NOW)["amox"]
     assert (row["product_id"], row["location_id"], row["model_version"]) == (
-        "amox", DEPOT, "ets-v1")
+        "amox",
+        DEPOT,
+        "ets-v1",
+    )
     assert (row["quantity_forecast"], row["status"]) == (1500.0, "AUTO_ACCEPTED")
     assert row["confidence_score"] == pytest.approx(0.8)
     assert row["date_created"] == NOW.isoformat()
@@ -55,7 +69,8 @@ def test_tc17_log_is_complete_and_safe(make_depot, stub, actual):
     depot.refresh_job.run(DEPOT)
     event = next(e for e in read_log(depot) if e["event"] == "ai_forecast")
     assert {"request_id", "input", "output", "confidence", "latency_ms", "model_version"} <= set(
-        event)
+        event
+    )
     depot.log.write("test", text=f"key is {KEY}")
     text = json.dumps(read_log(depot))
     assert KEY not in text
@@ -74,7 +89,9 @@ def test_tc18_review_is_saved_as_feedback(make_depot, stub, actual):
         {"forecast_id": ids["b"], "action": "EDIT", "quantity": "1000", "reason_code": "OTHER"},
         reviewer(depot),
     )
-    saved = {(r["action"], r["reviewer_id"], r["quantity_final"]) for r in depot.forecasts.reviews()}
+    saved = {
+        (r["action"], r["reviewer_id"], r["quantity_final"]) for r in depot.forecasts.reviews()
+    }
     assert saved == {("ACCEPT", "reviewer", None), ("EDIT", "reviewer", 1000.0)}
     lines = {x.rule.product_id: x.estimate for x in depot.reorder.reorder_report(DEPOT)}
     assert (lines["a"].source, lines["b"].source) == ("AI forecast", "Edited by reviewer")

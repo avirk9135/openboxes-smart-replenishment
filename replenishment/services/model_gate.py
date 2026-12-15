@@ -15,7 +15,7 @@ HELD_OUT_QUARTERS = 2
 MONTHS_IN_AVERAGE = 12
 
 
-class GateNotPassed(Exception):
+class GateNotPassedError(Exception):
     """The model was not better enough than the 12-month average."""
 
 
@@ -67,7 +67,7 @@ class ModelGate:
                     actual_total += actual
                     items += 1
         if not actual_total:
-            raise GateNotPassed("not enough history to test the model")
+            raise GateNotPassedError("not enough history to test the model")
         return BacktestScore(model_error / actual_total, baseline_error / actual_total, items)
 
     def activate(self, model_name: str, location_id: str) -> BacktestScore:
@@ -76,11 +76,15 @@ class ModelGate:
         self._forecasts.save_backtest(
             model_name, score.model_wape, score.baseline_wape, self._clock()
         )
-        self._log.write("model_gate", model_version=model_name, passed=score.passed,
-                        model_wape=round(score.model_wape, 4),
-                        baseline_wape=round(score.baseline_wape, 4))
+        self._log.write(
+            "model_gate",
+            model_version=model_name,
+            passed=score.passed,
+            model_wape=round(score.model_wape, 4),
+            baseline_wape=round(score.baseline_wape, 4),
+        )
         if not score.passed:
-            raise GateNotPassed(
+            raise GateNotPassedError(
                 f"{model_name}: WAPE {score.model_wape:.1%} against {score.baseline_wape:.1%} "
                 f"for the average; at least {REQUIRED_IMPROVEMENT:.0%} better is required"
             )

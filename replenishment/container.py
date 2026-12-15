@@ -41,9 +41,7 @@ class Container:
             self.stock, self.demand, self.forecasts, self.client, self.log, clock
         )
         self.reorder = ReorderService(self.stock, self.demand, self._forecaster(), clock)
-        self.reviews = ReviewService(
-            self.demand, self.forecasts, self.refresh_job, self.log, clock
-        )
+        self.reviews = ReviewService(self.demand, self.forecasts, self.refresh_job, self.log, clock)
         self.gate = ModelGate(self.demand, self.forecasts, self.client, self.log, clock)
 
     def _forecaster(self) -> DemandForecaster:

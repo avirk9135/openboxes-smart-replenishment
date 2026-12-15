@@ -86,6 +86,16 @@ class BatchResult:
 
 
 @dataclass(frozen=True)
+class RunSummary:
+    """Outcome of one forecast run."""
+
+    status: str
+    processed: int
+    failed: int
+    error: str
+
+
+@dataclass(frozen=True)
 class StockRule:
     """One inventory_level row joined to its product and current usable stock."""
 
