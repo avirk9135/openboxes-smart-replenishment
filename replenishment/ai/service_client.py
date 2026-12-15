@@ -1,5 +1,7 @@
 """HTTP client for the Forecast Service: the only code that talks to the AI over the network."""
 
+import json
+import time
 from collections.abc import Iterator, Mapping, Sequence
 from urllib.parse import urlsplit
 
@@ -9,6 +11,7 @@ from replenishment.domain.models import BatchResult, ForecastResult, ItemFailure
 
 
 CHUNK_SIZE = 50
+READ_SIZE = 65_536
 
 
 class ForecastServiceError(Exception):
@@ -62,6 +65,7 @@ class ForecastServiceClient:
             raise ForecastServiceError("HOST_NOT_ALLOWED", "forecast host is not on the allow list")
 
     def _post(self, payload: dict) -> object:
+        deadline = time.monotonic() + self._timeout
         try:
             with requests.Session() as session:
                 session.trust_env = False  # no system proxy may see the data
@@ -71,7 +75,9 @@ class ForecastServiceClient:
                     headers={"X-Forecast-Key": self._api_key},
                     timeout=self._timeout,
                     allow_redirects=False,
+                    stream=True,
                 )
+                body = self._read_before(deadline, response)
         except requests.Timeout as error:
             raise ForecastServiceError("TIMEOUT", "forecast service took too long") from error
         except requests.RequestException as error:
@@ -81,9 +87,19 @@ class ForecastServiceClient:
         if response.status_code != requests.codes.ok:
             raise ForecastServiceError("HTTP", f"forecast service answered {response.status_code}")
         try:
-            return response.json()
+            return json.loads(body)
         except ValueError as error:
             raise ForecastServiceError("MALFORMED", "forecast service sent invalid JSON") from error
+
+    @staticmethod
+    def _read_before(deadline: float, response: requests.Response) -> bytes:
+        """Read the answer piece by piece: `timeout` alone only limits the gap between bytes."""
+        body = bytearray()
+        while piece := response.raw.read1(READ_SIZE, decode_content=True):
+            body += piece
+            if time.monotonic() > deadline:
+                raise requests.Timeout("total time limit reached")
+        return bytes(body)
 
 
 def _parse(body: object) -> BatchResult:
