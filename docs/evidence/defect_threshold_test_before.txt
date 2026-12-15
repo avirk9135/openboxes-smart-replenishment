@@ -1,0 +1,7 @@
+E       AssertionError: assert {<ForecastSta...DING_REVIEW'>} == {'AUTO_ACCEPTED'}
+E         
+E         Extra items in the left set:
+E         <ForecastStatus.PENDING_REVIEW: 'PENDING_REVIEW'>
+E         Use -v to get more diff
+FAILED tests/test_f_ai_behaviour.py::test_tc29_confidence_exactly_at_the_threshold
+1 failed, 9 deselected in 1.19s

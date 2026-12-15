@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from replenishment.domain.models import ForecastResult, ForecastStatus
 
 KNOWN_CLASSES = frozenset({"SMOOTH", "ERRATIC"})
+WIDTH_DECIMALS = 6  # without rounding, 0.36 to 0.54 around 0.45 is "wider" than 40%
 
 
 @dataclass(frozen=True)
@@ -25,7 +26,7 @@ def relative_width(result: ForecastResult) -> float:
     """Width of the 80% interval as a share of the forecast."""
     if result.quantity <= 0:
         return math.inf
-    return (result.upper - result.lower) / result.quantity
+    return round((result.upper - result.lower) / result.quantity, WIDTH_DECIMALS)
 
 
 def check(

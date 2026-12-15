@@ -4,7 +4,8 @@ import numpy as np
 import pytest
 
 from forecast_service.models import build_registry
-from replenishment.domain.models import Source
+from replenishment.domain.models import ForecastResult, Source
+from replenishment.rules.guardrail import GuardrailLimits, check
 from tests.conftest import DEPOT, IRREGULAR, REGULAR, forecasts
 
 
@@ -60,15 +61,21 @@ def test_tc28_boundary_and_rare_inputs(make_depot, real_service, name, actual):
 
 
 def test_tc29_confidence_exactly_at_the_threshold(make_depot, stub, actual):
-    results = set()
-    for quantity in (1500.0, 1234.5, 999.99, 70.0, 0.3):
-        stub.answer = forecasts(quantity=quantity, width=0.40)
-        depot = make_depot(stub.url)
-        for _ in range(3):
-            depot.refresh_job.run(DEPOT)
-            results.add(depot.reorder.reorder_report(DEPOT)[0].estimate.source)
-    assert results == {Source.AI}
-    actual("Width exactly 40%: accepted in 15 of 15 runs (rule: review only above 40%)")
+    stub.answer = forecasts(quantity=0.45, width=0.40)
+    depot = make_depot(stub.url)
+    depot.refresh_job.run(DEPOT)
+    assert depot.reorder.reorder_report(DEPOT)[0].estimate.source == Source.AI
+
+    def status(quantity: float, upper_share: float) -> str:
+        result = ForecastResult("p", "l", "SMOOTH", quantity, round(quantity * 0.8, 2),
+                                round(quantity * upper_share, 2), "m", 1.0)
+        return check(result, 1e9, "m", GuardrailLimits()).status
+
+    exact = [status(i / 20, 1.20) for i in range(1, 40_001)]
+    above = [status(i * 10.0, 1.21) for i in range(1, 1001)]
+    assert set(exact) == {"AUTO_ACCEPTED"}
+    assert set(above) == {"PENDING_REVIEW"}
+    actual("Width exactly 40%: accepted in 40,000 of 40,000 cases; 41%: review in 1,000 of 1,000")
 
 
 def test_tc30_not_enough_data(make_depot, stub, actual):
