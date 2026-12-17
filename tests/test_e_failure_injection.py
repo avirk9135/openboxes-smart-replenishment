@@ -16,6 +16,10 @@ def source(depot) -> str:
     return depot.reorder.reorder_report(DEPOT)[0].estimate.source
 
 
+def line_quantity(depot) -> float:
+    return depot.reorder.reorder_report(DEPOT)[0].estimate.quantity
+
+
 def kinds(depot) -> list[str]:
     return [e["kind"] for e in read_log(depot) if e["event"] == "ai_call_failed"]
 
@@ -74,7 +78,8 @@ def test_tc23_impossible_output_is_blocked_and_flagged(make_depot, stub, fault, 
     assert source(depot) == Source.AWAITING_REVIEW
     row = depot.forecasts.latest_valid(DEPOT, NOW)["amox"]
     assert (row["status"], row["validation_flags"]) == ("REJECTED_BY_RULE", flag)
-    actual(f"{flag}: blocked, average used, shown in the review list")
+    assert line_quantity(depot) != 1500.0, "the blocked AI figure must not be used"
+    actual(f"{flag}: blocked, rule-based figure used, shown in the review list")
 
 
 def test_tc24_data_for_an_unknown_host_is_not_sent(make_depot, real_service, actual):

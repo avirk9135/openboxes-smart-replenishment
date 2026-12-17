@@ -1,0 +1,193 @@
+diff --git a/replenishment/ai/forecaster.py b/replenishment/ai/forecaster.py
+index 32ad238..516b0c1 100644
+--- a/replenishment/ai/forecaster.py
++++ b/replenishment/ai/forecaster.py
+@@ -6,6 +6,10 @@ from typing import Protocol
+ 
+ from replenishment.data.demand_repository import DemandRepository
+ from replenishment.domain.models import HORIZON_MONTHS, DemandEstimate, Source, StockRule
++from replenishment.rules.input_validation import InputError, check_history
++
++MONTHS_PER_YEAR = 12
++SEASONAL_BASIS = "same 3 months last year"
+ 
+ 
+ class DemandForecaster(Protocol):
+@@ -32,3 +36,39 @@ class AverageDemandForecaster:
+             )
+             for rule in rules
+         }
++
++
++class SeasonalNaiveForecaster:
++    """Second traditional method: the same three months of last year (A3 Table 28, milestone 1).
++
++    Items with less than a year of history, or with a history that fails the input check,
++    get the figure of `fallback` instead.
++    """
++
++    def __init__(self, demand: DemandRepository, fallback: DemandForecaster) -> None:
++        self._demand = demand
++        self._fallback = fallback
++
++    def forecast(
++        self, location_id: str, rules: Sequence[StockRule], now: datetime
++    ) -> dict[str, DemandEstimate]:
++        estimates = self._fallback.forecast(location_id, rules, now)
++        history = self._demand.monthly_history(location_id, now.date())
++        for rule in rules:
++            seasonal = seasonal_naive(history.get(rule.product_id, []))
++            if seasonal is not None:
++                estimates[rule.product_id] = DemandEstimate(
++                    seasonal, Source.RULE, basis=SEASONAL_BASIS
++                )
++        return estimates
++
++
++def seasonal_naive(history: Sequence[float]) -> float | None:
++    """Demand of the months 12 to 10 before the next one; None if that is not possible."""
++    if len(history) < MONTHS_PER_YEAR:
++        return None
++    try:
++        check_history(history)
++    except InputError:
++        return None
++    return float(sum(history[-MONTHS_PER_YEAR : -MONTHS_PER_YEAR + HORIZON_MONTHS]))
+diff --git a/replenishment/ai/ml_forecaster.py b/replenishment/ai/ml_forecaster.py
+index 9e99364..3306273 100644
+--- a/replenishment/ai/ml_forecaster.py
++++ b/replenishment/ai/ml_forecaster.py
+@@ -1,4 +1,4 @@
+-"""Adapter that serves stored, checked forecasts and falls back to the average."""
++"""Adapter that serves stored, checked forecasts and falls back to a traditional method."""
+ 
+ import sqlite3
+ from collections.abc import Sequence
+@@ -10,24 +10,41 @@ from replenishment.data.forecast_repository import ForecastRepository
+ from replenishment.domain.models import DemandEstimate, ForecastStatus, Source, StockRule
+ 
+ USABLE = (ForecastStatus.AUTO_ACCEPTED, ForecastStatus.ACCEPTED)
++FLAGGED = (ForecastStatus.PENDING_REVIEW, ForecastStatus.REJECTED_BY_RULE)
+ 
+ 
+ class MlDemandForecaster:
+     """Never calls the model: it reads demand_forecast, so a dead service cannot block a page."""
+ 
+-    def __init__(self, forecasts: ForecastRepository, fallback: DemandForecaster) -> None:
++    def __init__(
++        self,
++        forecasts: ForecastRepository,
++        fallback: DemandForecaster,
++        flagged: DemandForecaster | None = None,
++    ) -> None:
++        """`flagged` serves items whose forecast waits for review; default: `fallback`."""
+         self._forecasts = forecasts
+         self._fallback = fallback
++        self._flagged = flagged or fallback
+ 
+     def forecast(
+         self, location_id: str, rules: Sequence[StockRule], now: datetime
+     ) -> dict[str, DemandEstimate]:
+         estimates = self._fallback.forecast(location_id, rules, now)
+         stored = self._forecasts.latest_valid(location_id, now)
++        waiting = [
++            rule
++            for rule in rules
++            if rule.forecast_mode == "AI_ASSISTED"
++            and (row := stored.get(rule.product_id)) is not None
++            and row["method"] == "MODEL"
++            and row["status"] in FLAGGED
++        ]
++        flagged = self._flagged.forecast(location_id, waiting, now) if waiting else {}
+         for rule in rules:
+             if rule.forecast_mode == "AI_ASSISTED":
+-                average = estimates[rule.product_id]
+-                estimates[rule.product_id] = _choose(stored.get(rule.product_id), average)
++                fallback = flagged.get(rule.product_id, estimates[rule.product_id])
++                estimates[rule.product_id] = _choose(stored.get(rule.product_id), fallback)
+         return estimates
+ 
+ 
+diff --git a/replenishment/config/settings.py b/replenishment/config/settings.py
+index 5ab176c..d22fd6b 100644
+--- a/replenishment/config/settings.py
++++ b/replenishment/config/settings.py
+@@ -16,6 +16,7 @@ class Settings:
+     forecast_timeout_seconds: float = 30.0
+     forecast_model: str = "ets-v1"
+     demand_forecaster: str = "ml"
++    flagged_fallback: str = "seasonal_naive"
+     database_path: str = "openboxes_demo.db"
+     log_path: str = "logs/forecast.log"
+ 
+@@ -47,6 +48,7 @@ def load_settings(env_file: str = ".env") -> Settings:
+         forecast_timeout_seconds=float(env.get("FORECAST_TIMEOUT_SECONDS", "30")),
+         forecast_model=env.get("FORECAST_MODEL", Settings.forecast_model),
+         demand_forecaster=env.get("DEMAND_FORECASTER", Settings.demand_forecaster),
++        flagged_fallback=env.get("FLAGGED_FALLBACK", Settings.flagged_fallback),
+         database_path=env.get("DATABASE_PATH", Settings.database_path),
+         log_path=env.get("LOG_PATH", Settings.log_path),
+     )
+diff --git a/replenishment/container.py b/replenishment/container.py
+index 36d2d4e..5935cad 100644
+--- a/replenishment/container.py
++++ b/replenishment/container.py
+@@ -3,7 +3,11 @@
+ from collections.abc import Callable
+ from datetime import datetime
+ 
+-from replenishment.ai.forecaster import AverageDemandForecaster, DemandForecaster
++from replenishment.ai.forecaster import (
++    AverageDemandForecaster,
++    DemandForecaster,
++    SeasonalNaiveForecaster,
++)
+ from replenishment.ai.ml_forecaster import MlDemandForecaster
+ from replenishment.ai.service_client import ForecastServiceClient
+ from replenishment.config.settings import Settings
+@@ -51,4 +55,7 @@ class Container:
+         average = AverageDemandForecaster(self.demand)
+         if self.settings.demand_forecaster == "average":
+             return average
+-        return MlDemandForecaster(self.forecasts, fallback=average)
++        flagged: DemandForecaster = average
++        if self.settings.flagged_fallback == "seasonal_naive":
++            flagged = SeasonalNaiveForecaster(self.demand, fallback=average)
++        return MlDemandForecaster(self.forecasts, fallback=average, flagged=flagged)
+diff --git a/replenishment/domain/models.py b/replenishment/domain/models.py
+index 78bc558..b75b309 100644
+--- a/replenishment/domain/models.py
++++ b/replenishment/domain/models.py
+@@ -59,6 +59,7 @@ class DemandEstimate:
+     demand_class: str | None = None
+     model_version: str | None = None
+     forecast_id: str | None = None
++    basis: str = "12-month average"
+ 
+     @property
+     def is_model_based(self) -> bool:
+diff --git a/replenishment/web/templates/review.html b/replenishment/web/templates/review.html
+index a8d2ad8..809861a 100644
+--- a/replenishment/web/templates/review.html
++++ b/replenishment/web/templates/review.html
+@@ -1,6 +1,6 @@
+ {% extends "base.html" %}{% from "_badge.html" import badge with context %}{% block main %}<a href="/">&lt; Back to dashboard</a><h1>Review forecast: {{ line.rule.product_name }}</h1><p class="muted">{{ depot_name }} | {{ forecast.demand_class|capitalize }} | model {{ forecast.model_version }} | created {{ forecast.date_created[:16]|replace("T", " ") }}</p>
+ {% if blocked %}<div class="banner review"><b>This forecast broke a business rule ({{ forecast.validation_flags }}) and cannot be accepted.</b> The rule-based figure is in use.</div>{% elif forecast.status == "PENDING_REVIEW" %}<div class="banner review"><b>Low confidence: this forecast is not being used yet.</b> Reason: {{ forecast.validation_flags }}. The limit for the 80% range is 40% of the forecast.</div>{% endif %}
+ <div class="two"><div class="card"><b>Monthly demand, last 24 months, and next 3 months</b><p class="muted">Grey = recorded demand. Purple = AI forecast per month. Light purple = 80% range.</p>{{ chart }}</div>
+-<div class="card"><p>{{ badge(line.estimate.source) }} <span class="badge">{{ forecast.confidence_score|confidence }}</span></p><dl><dt>AI forecast (next 3 months)</dt><dd>{{ forecast.quantity_forecast|number }}</dd><dt>80% range</dt><dd>{{ forecast.lower_80|number }} - {{ forecast.upper_80|number }}</dd><dt>Rule-based figure (12-mo avg)</dt><dd>{{ (line.monthly_average * 3)|number }}</dd><dt>Status</dt><dd>{{ forecast.status }}</dd><dt>Available now</dt><dd>{{ line.rule.available|number }}</dd></dl>
++<div class="card"><p>{{ badge(line.estimate.source) }} <span class="badge">{{ forecast.confidence_score|confidence }}</span></p><dl><dt>AI forecast (next 3 months)</dt><dd>{{ forecast.quantity_forecast|number }}</dd><dt>80% range</dt><dd>{{ forecast.lower_80|number }} - {{ forecast.upper_80|number }}</dd><dt>Rule-based figure (12-mo avg)</dt><dd>{{ (line.monthly_average * 3)|number }}</dd>{% if not line.estimate.is_model_based %}<dt>Figure in use now</dt><dd>{{ line.estimate.quantity|number }} ({{ line.estimate.basis }})</dd>{% endif %}<dt>Status</dt><dd>{{ forecast.status }}</dd><dt>Available now</dt><dd>{{ line.rule.available|number }}</dd></dl>
+ {% if can_review %}<form method="post" action="/forecasts/review"><input type="hidden" name="forecast_id" value="{{ forecast.id }}"><b>Choose what the Reorder Report should use:</b><p class="actions">{% if not blocked %}<button name="action" value="ACCEPT">Accept</button>{% endif %}<button class="danger" name="action" value="REJECT">Reject</button><button class="second" name="action" value="REGENERATE">Regenerate</button></p>
+ <label>Final quantity (0 to {{ edit_limit|number }})</label><input name="quantity" inputmode="decimal"><label>Reason (required for an edit)</label><select name="reason_code"><option value="">Choose</option>{% for code, text in reasons.items() %}<option value="{{ code }}">{{ text }}</option>{% endfor %}</select><label>Comment (optional)</label><textarea name="comment" maxlength="500"></textarea><label>Was this forecast useful?</label><select name="useful"><option value="">No answer</option><option value="yes">Yes</option><option value="no">No</option></select><p><button class="second" name="action" value="EDIT">Save edit</button></p></form>{% else %}<p class="muted">Only a replenishment reviewer can decide.</p>{% endif %}</div></div>{% endblock %}
+diff --git a/replenishment/web/templates/stock_card.html b/replenishment/web/templates/stock_card.html
+index d673c65..5cdbd00 100644
+--- a/replenishment/web/templates/stock_card.html
++++ b/replenishment/web/templates/stock_card.html
+@@ -7,7 +7,7 @@
+ <div class="card"><h2>Inventory level</h2><dl><dt>Min</dt><dd>{{ line.rule.min_quantity|number }}</dd><dt>Reorder</dt><dd>{{ line.rule.reorder_quantity|number }}</dd><dt>Max</dt><dd>{{ line.rule.max_quantity|number }}</dd><dt>Lead time</dt><dd>{{ line.rule.lead_time_days }} days</dd><dt>Review period</dt><dd>{{ line.rule.review_period_days }} days</dd><dt>Forecast mode</dt><dd>{{ "AI-assisted" if line.rule.forecast_mode == "AI_ASSISTED" else "12-month average only" }}</dd></dl>
+ <p><a class="button second" href="/products/{{ line.rule.product_id }}/inventory-level">Edit inventory level</a></p></div></div>
+ <div id="forecast"><h2>Demand forecast</h2><div class="two"><div class="card">{% if chart %}<b>Monthly demand, last 24 months{% if line.estimate.is_model_based %}, and next 3 months{% endif %}</b><p class="muted">Grey = recorded demand.{% if line.estimate.is_model_based %} Purple = forecast per month. Light purple = 80% range.{% endif %}</p>{{ chart }}{% else %}<p>No demand has been recorded for this item.</p>{% endif %}<p class="muted">{{ months }} complete months of history.</p></div>
+-<div class="card"><p>{{ badge(line.estimate.source) }}{% if line.estimate.is_model_based %} <span class="badge">{{ line.estimate.confidence|confidence }}</span>{% endif %}</p><dl><dt>Figure in use (next 3 months)</dt><dd>{{ line.estimate.quantity|number }}</dd>{% if line.estimate.is_model_based %}<dt>80% range</dt><dd>{{ line.estimate.lower|number }} - {{ line.estimate.upper|number }}</dd>{% endif %}<dt>Rule-based figure (12-mo avg)</dt><dd>{{ (line.monthly_average * 3)|number }}</dd><dt>Demand class</dt><dd>{{ (line.estimate.demand_class or "Not known")|replace("_", " ")|capitalize }}</dd><dt>Suggested order</dt><dd>{% if line.suggested_quantity is none %}Set max level{% else %}{{ line.suggested_quantity|number }}{% endif %}</dd></dl>
++<div class="card"><p>{{ badge(line.estimate.source) }}{% if line.estimate.is_model_based %} <span class="badge">{{ line.estimate.confidence|confidence }}</span>{% endif %}</p><dl><dt>Figure in use (next 3 months)</dt><dd>{{ line.estimate.quantity|number }}{% if not line.estimate.is_model_based %} <span class="muted">({{ line.estimate.basis }})</span>{% endif %}</dd>{% if line.estimate.is_model_based %}<dt>80% range</dt><dd>{{ line.estimate.lower|number }} - {{ line.estimate.upper|number }}</dd>{% endif %}<dt>Rule-based figure (12-mo avg)</dt><dd>{{ (line.monthly_average * 3)|number }}</dd><dt>Demand class</dt><dd>{{ (line.estimate.demand_class or "Not known")|replace("_", " ")|capitalize }}</dd><dt>Suggested order</dt><dd>{% if line.suggested_quantity is none %}Set max level{% else %}{{ line.suggested_quantity|number }}{% endif %}</dd></dl>
+ {% if line.estimate.forecast_id %}<p><a href="/forecasts/{{ line.estimate.forecast_id }}">{{ "Review this forecast" if line.estimate.source == Source.AWAITING_REVIEW else "Open forecast" }}</a></p>{% endif %}</div></div>
+ <h2>Recent forecasts</h2><table><thead><tr><th>Created</th><th>Model</th><th>Method</th><th>Demand class</th><th class="n">3-month forecast</th><th class="n">80% range</th><th>Status</th></tr></thead><tbody>
+ {% for f in forecasts %}<tr><td>{{ f.date_created[:16]|replace("T", " ") }}</td><td>{{ f.model_version }}</td><td>{{ f.method }}</td><td>{{ f.demand_class|replace("_", " ")|capitalize }}</td><td class="n">{{ f.quantity_forecast|number }}</td><td class="n">{% if f.lower_80 is not none %}{{ f.lower_80|number }} - {{ f.upper_80|number }}{% else %}-{% endif %}</td><td><a href="/forecasts/{{ f.id }}">{{ f.status|replace("_", " ")|capitalize }}</a></td></tr>{% else %}<tr><td colspan="7">No forecast has been made for this item yet.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

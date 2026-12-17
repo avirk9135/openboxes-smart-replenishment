@@ -1,0 +1,25 @@
+V1 checks: 83 passed 83
+V2 checks: 90 passed 90
+Status changes on A3 tests: []
+test_e_failure_injection::test_tc23_impossible_output_is_blocked_and_flagged[fault0-UNKNOWN_CLASS] 
+  V1: UNKNOWN_CLASS: blocked, average used, shown in the review list 
+  V2: UNKNOWN_CLASS: blocked, rule-based figure used, shown in the review list
+test_e_failure_injection::test_tc23_impossible_output_is_blocked_and_flagged[fault1-INTERVAL_OUT_OF_ORDER] 
+  V1: INTERVAL_OUT_OF_ORDER: blocked, average used, shown in the review list 
+  V2: INTERVAL_OUT_OF_ORDER: blocked, rule-based figure used, shown in the review list
+test_e_failure_injection::test_tc23_impossible_output_is_blocked_and_flagged[fault2-WRONG_MODEL_VERSION] 
+  V1: WRONG_MODEL_VERSION: blocked, average used, shown in the review list 
+  V2: WRONG_MODEL_VERSION: blocked, rule-based figure used, shown in the review list
+test_e_failure_injection::test_tc23_impossible_output_is_blocked_and_flagged[fault3-NOT_A_NUMBER] 
+  V1: NOT_A_NUMBER: blocked, average used, shown in the review list 
+  V2: NOT_A_NUMBER: blocked, rule-based figure used, shown in the review list
+test_f_ai_behaviour::test_tc28_boundary_and_rare_inputs[one huge spike] 
+  V1: one huge spike: Rule-based (waiting for review), class ERRATIC, figure 12778 
+  V2: one huge spike: Rule-based (waiting for review), class ERRATIC, figure 303
+test_g_non_functional::test_tc31_ai_response_time 
+  V1: 50 requests: median 84 ms, p95 97 ms (target 2000 ms) 
+  V2: 50 requests: median 85 ms, p95 98 ms (target 2000 ms)
+test_g_non_functional::test_tc48_reorder_report_for_5000_products 
+  V1: 5,000 products, 20 runs: median 0.11 s, p95 0.12 s (target 3 s) 
+  V2: 5,000 products, 20 runs: median 0.20 s, p95 0.29 s (target 3 s)
+New in V2: ['test_k_flagged_fallback::test_tc54_one_year_of_history_is_the_boundary', 'test_k_flagged_fallback::test_tc55_negative_month_falls_back_to_the_average', 'test_k_flagged_fallback::test_tc56_broken_ai_output_uses_seasonal_naive', 'test_k_flagged_fallback::test_tc57_timeout_still_uses_the_average', 'test_k_flagged_fallback::test_tc58_low_confidence_and_the_switch_back', 'test_k_flagged_fallback::test_tc59_irregular_items_keep_the_average', 'test_k_flagged_fallback::test_tc60_screens_name_the_rule_in_use']
