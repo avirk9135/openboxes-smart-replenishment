@@ -59,6 +59,7 @@ class DemandEstimate:
     demand_class: str | None = None
     model_version: str | None = None
     forecast_id: str | None = None
+    basis: str = "12-month average"
 
     @property
     def is_model_based(self) -> bool:

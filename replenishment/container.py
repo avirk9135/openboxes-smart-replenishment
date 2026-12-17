@@ -3,7 +3,11 @@
 from collections.abc import Callable
 from datetime import datetime
 
-from replenishment.ai.forecaster import AverageDemandForecaster, DemandForecaster
+from replenishment.ai.forecaster import (
+    AverageDemandForecaster,
+    DemandForecaster,
+    SeasonalNaiveForecaster,
+)
 from replenishment.ai.ml_forecaster import MlDemandForecaster
 from replenishment.ai.service_client import ForecastServiceClient
 from replenishment.config.settings import Settings
@@ -51,4 +55,7 @@ class Container:
         average = AverageDemandForecaster(self.demand)
         if self.settings.demand_forecaster == "average":
             return average
-        return MlDemandForecaster(self.forecasts, fallback=average)
+        flagged: DemandForecaster = average
+        if self.settings.flagged_fallback == "seasonal_naive":
+            flagged = SeasonalNaiveForecaster(self.demand, fallback=average)
+        return MlDemandForecaster(self.forecasts, fallback=average, flagged=flagged)

@@ -40,6 +40,32 @@ class DemandRepository:
             ).fetchall()
         return {row["product_id"]: row["total"] / (DEMAND_PERIOD_DAYS // 30) for row in rows}
 
+    def same_months_last_year(
+        self, location_id: str, today: date, months: int = 3
+    ) -> dict[str, tuple[float, str, float]]:
+        """Per product, in one grouped query (see D-02): demand of the `months` months that
+        start a year before this month, the first recorded month, and the lowest quantity.
+        """
+        this_month = today.strftime("%Y-%m")
+        start = _shift(this_month, -12)
+        end = _shift(this_month, -12 + months - 1)
+        with self._database.connect() as connection:
+            rows = connection.execute(
+                """SELECT product_id,
+                          SUM(CASE WHEN substr(date_issued, 1, 7) BETWEEN :start AND :end
+                                   THEN quantity_demand ELSE 0 END) AS total,
+                          MIN(substr(date_issued, 1, 7)) AS first_month,
+                          MIN(quantity_demand) AS lowest
+                   FROM product_demand_details
+                   WHERE origin_id = :location AND substr(date_issued, 1, 7) < :this_month
+                   GROUP BY product_id""",
+                {"location": location_id, "start": start, "end": end, "this_month": this_month},
+            ).fetchall()
+        return {
+            row["product_id"]: (float(row["total"]), row["first_month"], float(row["lowest"]))
+            for row in rows
+        }
+
     def monthly_history(self, location_id: str, today: date) -> dict[str, list[float]]:
         """Complete months per product, oldest first, with zeros where nothing was requested."""
         this_month = today.strftime("%Y-%m")
@@ -68,3 +94,10 @@ def _months_between(first: str, end_exclusive: str) -> list[str]:
         months.append(label)
         year, month = (year + 1, 1) if month == DECEMBER else (year, month + 1)
     return months
+
+
+def _shift(month: str, offset: int) -> str:
+    """'YYYY-MM' moved by `offset` months."""
+    year, number = map(int, month.split("-"))
+    year, number = divmod(year * 12 + number - 1 + offset, 12)
+    return f"{year:04d}-{number + 1:02d}"

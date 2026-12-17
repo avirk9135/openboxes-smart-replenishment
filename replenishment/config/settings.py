@@ -16,6 +16,7 @@ class Settings:
     forecast_timeout_seconds: float = 30.0
     forecast_model: str = "ets-v1"
     demand_forecaster: str = "ml"
+    flagged_fallback: str = "seasonal_naive"
     database_path: str = "openboxes_demo.db"
     log_path: str = "logs/forecast.log"
 
@@ -47,6 +48,7 @@ def load_settings(env_file: str = ".env") -> Settings:
         forecast_timeout_seconds=float(env.get("FORECAST_TIMEOUT_SECONDS", "30")),
         forecast_model=env.get("FORECAST_MODEL", Settings.forecast_model),
         demand_forecaster=env.get("DEMAND_FORECASTER", Settings.demand_forecaster),
+        flagged_fallback=env.get("FLAGGED_FALLBACK", Settings.flagged_fallback),
         database_path=env.get("DATABASE_PATH", Settings.database_path),
         log_path=env.get("LOG_PATH", Settings.log_path),
     )
