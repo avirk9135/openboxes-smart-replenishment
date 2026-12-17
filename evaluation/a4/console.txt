@@ -1,0 +1,103 @@
+/usr/local/lib/python3.13/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.8.0) or chardet (7.7.0)/charset_normalizer (3.5.1) doesn't match a supported version!
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.8.0) or chardet (7.7.0)/charset_normalizer (3.5.1) doesn't match a supported version!
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.8.0) or chardet (7.7.0)/charset_normalizer (3.5.1) doesn't match a supported version!
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.8.0) or chardet (7.7.0)/charset_normalizer (3.5.1) doesn't match a supported version!
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.8.0) or chardet (7.7.0)/charset_normalizer (3.5.1) doesn't match a supported version!
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.8.0) or chardet (7.7.0)/charset_normalizer (3.5.1) doesn't match a supported version!
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.8.0) or chardet (7.7.0)/charset_normalizer (3.5.1) doesn't match a supported version!
+  warnings.warn(
+{
+  "python": "3.13.18",
+  "cases": 32,
+  "V0": {
+    "passed_by_run": {
+      "1": 32
+    },
+    "pass_rate_run1": 1.0,
+    "passed_by_group": {
+      "common": 15,
+      "difficult": 7,
+      "rare": 10
+    },
+    "mae_run1": 425.08,
+    "mae_by_group": {
+      "common": 404.18,
+      "difficult": 949.71,
+      "rare": 89.18
+    },
+    "same_result_all_runs": 32,
+    "same_output_all_runs": 32,
+    "fallbacks_run1": 0,
+    "median_seconds_run1": 0.001,
+    "max_seconds_run1": 0.001,
+    "max_seconds_all_runs": 0.001
+  },
+  "V1": {
+    "passed_by_run": {
+      "1": 31,
+      "2": 31,
+      "3": 31
+    },
+    "pass_rate_run1": 0.9688,
+    "passed_by_group": {
+      "common": 15,
+      "difficult": 6,
+      "rare": 10
+    },
+    "mae_run1": 329.5,
+    "mae_by_group": {
+      "common": 128.68,
+      "difficult": 1092.8,
+      "rare": 96.43
+    },
+    "same_result_all_runs": 32,
+    "same_output_all_runs": 32,
+    "fallbacks_run1": 10,
+    "median_seconds_run1": 0.113,
+    "max_seconds_run1": 0.204,
+    "max_seconds_all_runs": 0.223
+  },
+  "V2": {
+    "passed_by_run": {
+      "1": 30,
+      "2": 30,
+      "3": 30
+    },
+    "pass_rate_run1": 0.9375,
+    "passed_by_group": {
+      "common": 15,
+      "difficult": 5,
+      "rare": 10
+    },
+    "mae_run1": 289.5,
+    "mae_by_group": {
+      "common": 128.68,
+      "difficult": 909.94,
+      "rare": 96.43
+    },
+    "same_result_all_runs": 32,
+    "same_output_all_runs": 32,
+    "fallbacks_run1": 10,
+    "median_seconds_run1": 0.109,
+    "max_seconds_run1": 0.198,
+    "max_seconds_all_runs": 0.277
+  },
+  "V2_vs_V0": {
+    "V2 passed, V0 passed": 30,
+    "V2 passed, V0 failed": 0,
+    "V2 failed, V0 passed": 2,
+    "V2 failed, V0 failed": 0
+  },
+  "V2_vs_V1": {
+    "V2 passed, V1 passed": 30,
+    "V2 passed, V1 failed": 0,
+    "V2 failed, V1 passed": 1,
+    "V2 failed, V1 failed": 1
+  }
+}

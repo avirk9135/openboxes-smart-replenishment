@@ -1,0 +1,225 @@
+case_id,group,version,run,output,actual,abs_error,passed,source,demand_class,fallback,seconds
+C01,common,V0,1,596.0,525.0,71.0,True,Rule-based,,False,0.0009
+C02,common,V0,1,11253.0,11873.0,620.0,True,Rule-based,,False,0.0007
+C03,common,V0,1,290.0,257.0,33.0,True,Rule-based,,False,0.0007
+C04,common,V0,1,8181.0,8155.0,26.0,True,Rule-based,,False,0.0008
+C05,common,V0,1,3679.25,3648.0,31.25,True,Rule-based,,False,0.0008
+C06,common,V0,1,852.0,835.0,17.0,True,Rule-based,,False,0.0007
+C07,common,V0,1,14377.75,15366.0,988.25,True,Rule-based,,False,0.0007
+C08,common,V0,1,4393.75,4572.0,178.25,True,Rule-based,,False,0.0008
+C09,common,V0,1,535.25,659.0,123.75,True,Rule-based,,False,0.0007
+C10,common,V0,1,11256.75,11972.0,715.25,True,Rule-based,,False,0.0008
+C11,common,V0,1,299.5,292.0,7.5,True,Rule-based,,False,0.0008
+C12,common,V0,1,8111.0,8846.0,735.0,True,Rule-based,,False,0.0007
+C13,common,V0,1,3830.5,3993.0,162.5,True,Rule-based,,False,0.0008
+C14,common,V0,1,955.5,897.0,58.5,True,Rule-based,,False,0.0008
+C15,common,V0,1,13241.5,15537.0,2295.5,True,Rule-based,,False,0.0007
+D01,difficult,V0,1,9600.25,7751.0,1849.25,True,Rule-based,,False,0.0007
+D02,difficult,V0,1,11825.0,14489.0,2664.0,True,Rule-based,,False,0.0007
+D03,difficult,V0,1,4429.75,5403.0,973.25,True,Rule-based,,False,0.0007
+D04,difficult,V0,1,11287.5,10316.0,971.5,True,Rule-based,,False,0.0007
+D05,difficult,V0,1,4423.0,4558.0,135.0,True,Rule-based,,False,0.0008
+D06,difficult,V0,1,761.0,810.0,49.0,True,Rule-based,,False,0.0008
+D07,difficult,V0,1,301.0,295.0,6.0,True,Rule-based,,False,0.0007
+R01,rare,V0,1,0.25,2.0,1.75,True,Rule-based,,False,0.0007
+R02,rare,V0,1,0.25,1.0,0.75,True,Rule-based,,False,0.0008
+R03,rare,V0,1,0.75,0.0,0.75,True,Rule-based,,False,0.0007
+R04,rare,V0,1,0.5,0.0,0.5,True,Rule-based,,False,0.0008
+R05,rare,V0,1,0.25,0.0,0.25,True,Rule-based,,False,0.0007
+R06,rare,V0,1,987.75,1005.0,17.25,True,Rule-based,,False,0.0013
+R07,rare,V0,1,447.0,472.0,25.0,True,Rule-based,,False,0.0007
+R08,rare,V0,1,322.75,306.0,16.75,True,Rule-based,,False,0.0007
+R09,rare,V0,1,4478.0,4062.0,416.0,True,Rule-based,,False,0.0006
+R10,rare,V0,1,3445.25,3858.0,412.75,True,Rule-based,,False,0.0007
+C01,common,V1,1,610.16,525.0,85.16,True,AI forecast,SMOOTH,False,0.2043
+C02,common,V1,1,11852.91,11873.0,20.09,True,AI forecast,SMOOTH,False,0.114
+C03,common,V1,1,283.55,257.0,26.55,True,AI forecast,SMOOTH,False,0.1139
+C04,common,V1,1,8237.94,8155.0,82.94,True,AI forecast,SMOOTH,False,0.1172
+C05,common,V1,1,3729.21,3648.0,81.21,True,AI forecast,SMOOTH,False,0.1409
+C06,common,V1,1,817.14,835.0,17.86,True,AI forecast,SMOOTH,False,0.1655
+C07,common,V1,1,15132.81,15366.0,233.19,True,AI forecast,SMOOTH,False,0.1196
+C08,common,V1,1,4518.58,4572.0,53.42,True,AI forecast,SMOOTH,False,0.1116
+C09,common,V1,1,659.56,659.0,0.56,True,AI forecast,SMOOTH,False,0.0941
+C10,common,V1,1,12322.61,11972.0,350.61,True,AI forecast,SMOOTH,False,0.1033
+C11,common,V1,1,327.06,292.0,35.06,True,AI forecast,SMOOTH,False,0.1199
+C12,common,V1,1,8922.34,8846.0,76.34,True,AI forecast,SMOOTH,False,0.1317
+C13,common,V1,1,3900.54,3993.0,92.46,True,AI forecast,SMOOTH,False,0.1273
+C14,common,V1,1,1038.9,897.0,141.9,True,AI forecast,SMOOTH,False,0.16
+C15,common,V1,1,14904.19,15537.0,632.81,True,AI forecast,SMOOTH,False,0.114
+D01,difficult,V1,1,11483.64,7751.0,3732.64,False,AI forecast,SMOOTH,False,0.0828
+D02,difficult,V1,1,11825.0,14489.0,2664.0,True,Rule-based (waiting for review),SMOOTH,True,0.0477
+D03,difficult,V1,1,5613.83,5403.0,210.83,True,AI forecast,SMOOTH,False,0.1731
+D04,difficult,V1,1,10375.57,10316.0,59.57,True,AI forecast,SMOOTH,False,0.148
+D05,difficult,V1,1,5429.02,4558.0,871.02,True,AI forecast,SMOOTH,False,0.11
+D06,difficult,V1,1,761.0,810.0,49.0,True,Rule-based (waiting for review),SMOOTH,True,0.1287
+D07,difficult,V1,1,357.55,295.0,62.55,True,AI forecast,SMOOTH,False,0.126
+R01,rare,V1,1,0.25,2.0,1.75,True,Rule-based,INTERMITTENT,True,0.0074
+R02,rare,V1,1,0.25,1.0,0.75,True,Rule-based,INTERMITTENT,True,0.0072
+R03,rare,V1,1,0.75,0.0,0.75,True,Rule-based,INTERMITTENT,True,0.0075
+R04,rare,V1,1,0.5,0.0,0.5,True,Rule-based,INTERMITTENT,True,0.0077
+R05,rare,V1,1,0.25,0.0,0.25,True,Rule-based,INTERMITTENT,True,0.0076
+R06,rare,V1,1,987.75,1005.0,17.25,True,Rule-based,INSUFFICIENT_HISTORY,True,0.0079
+R07,rare,V1,1,447.0,472.0,25.0,True,Rule-based,INSUFFICIENT_HISTORY,True,0.0069
+R08,rare,V1,1,322.75,306.0,16.75,True,Rule-based,INSUFFICIENT_HISTORY,True,0.0073
+R09,rare,V1,1,4655.57,4062.0,593.57,True,AI forecast,SMOOTH,False,0.0164
+R10,rare,V1,1,3550.26,3858.0,307.74,True,AI forecast,SMOOTH,False,0.024
+C01,common,V1,2,610.16,525.0,85.16,True,AI forecast,SMOOTH,False,0.2228
+C02,common,V1,2,11852.91,11873.0,20.09,True,AI forecast,SMOOTH,False,0.1161
+C03,common,V1,2,283.55,257.0,26.55,True,AI forecast,SMOOTH,False,0.1101
+C04,common,V1,2,8237.94,8155.0,82.94,True,AI forecast,SMOOTH,False,0.1177
+C05,common,V1,2,3729.21,3648.0,81.21,True,AI forecast,SMOOTH,False,0.1421
+C06,common,V1,2,817.14,835.0,17.86,True,AI forecast,SMOOTH,False,0.1699
+C07,common,V1,2,15132.81,15366.0,233.19,True,AI forecast,SMOOTH,False,0.1196
+C08,common,V1,2,4518.58,4572.0,53.42,True,AI forecast,SMOOTH,False,0.11
+C09,common,V1,2,659.56,659.0,0.56,True,AI forecast,SMOOTH,False,0.0979
+C10,common,V1,2,12322.61,11972.0,350.61,True,AI forecast,SMOOTH,False,0.1035
+C11,common,V1,2,327.06,292.0,35.06,True,AI forecast,SMOOTH,False,0.115
+C12,common,V1,2,8922.34,8846.0,76.34,True,AI forecast,SMOOTH,False,0.1331
+C13,common,V1,2,3900.54,3993.0,92.46,True,AI forecast,SMOOTH,False,0.1397
+C14,common,V1,2,1038.9,897.0,141.9,True,AI forecast,SMOOTH,False,0.1611
+C15,common,V1,2,14904.19,15537.0,632.81,True,AI forecast,SMOOTH,False,0.1152
+D01,difficult,V1,2,11483.64,7751.0,3732.64,False,AI forecast,SMOOTH,False,0.083
+D02,difficult,V1,2,11825.0,14489.0,2664.0,True,Rule-based (waiting for review),SMOOTH,True,0.0462
+D03,difficult,V1,2,5613.83,5403.0,210.83,True,AI forecast,SMOOTH,False,0.1724
+D04,difficult,V1,2,10375.57,10316.0,59.57,True,AI forecast,SMOOTH,False,0.1363
+D05,difficult,V1,2,5429.02,4558.0,871.02,True,AI forecast,SMOOTH,False,0.1093
+D06,difficult,V1,2,761.0,810.0,49.0,True,Rule-based (waiting for review),SMOOTH,True,0.13
+D07,difficult,V1,2,357.55,295.0,62.55,True,AI forecast,SMOOTH,False,0.1259
+R01,rare,V1,2,0.25,2.0,1.75,True,Rule-based,INTERMITTENT,True,0.0136
+R02,rare,V1,2,0.25,1.0,0.75,True,Rule-based,INTERMITTENT,True,0.008
+R03,rare,V1,2,0.75,0.0,0.75,True,Rule-based,INTERMITTENT,True,0.0106
+R04,rare,V1,2,0.5,0.0,0.5,True,Rule-based,INTERMITTENT,True,0.0083
+R05,rare,V1,2,0.25,0.0,0.25,True,Rule-based,INTERMITTENT,True,0.0087
+R06,rare,V1,2,987.75,1005.0,17.25,True,Rule-based,INSUFFICIENT_HISTORY,True,0.0094
+R07,rare,V1,2,447.0,472.0,25.0,True,Rule-based,INSUFFICIENT_HISTORY,True,0.0087
+R08,rare,V1,2,322.75,306.0,16.75,True,Rule-based,INSUFFICIENT_HISTORY,True,0.0084
+R09,rare,V1,2,4655.57,4062.0,593.57,True,AI forecast,SMOOTH,False,0.0204
+R10,rare,V1,2,3550.26,3858.0,307.74,True,AI forecast,SMOOTH,False,0.0205
+C01,common,V1,3,610.16,525.0,85.16,True,AI forecast,SMOOTH,False,0.199
+C02,common,V1,3,11852.91,11873.0,20.09,True,AI forecast,SMOOTH,False,0.1221
+C03,common,V1,3,283.55,257.0,26.55,True,AI forecast,SMOOTH,False,0.1159
+C04,common,V1,3,8237.94,8155.0,82.94,True,AI forecast,SMOOTH,False,0.1157
+C05,common,V1,3,3729.21,3648.0,81.21,True,AI forecast,SMOOTH,False,0.143
+C06,common,V1,3,817.14,835.0,17.86,True,AI forecast,SMOOTH,False,0.1605
+C07,common,V1,3,15132.81,15366.0,233.19,True,AI forecast,SMOOTH,False,0.1247
+C08,common,V1,3,4518.58,4572.0,53.42,True,AI forecast,SMOOTH,False,0.1363
+C09,common,V1,3,659.56,659.0,0.56,True,AI forecast,SMOOTH,False,0.1571
+C10,common,V1,3,12322.61,11972.0,350.61,True,AI forecast,SMOOTH,False,0.1418
+C11,common,V1,3,327.06,292.0,35.06,True,AI forecast,SMOOTH,False,0.1188
+C12,common,V1,3,8922.34,8846.0,76.34,True,AI forecast,SMOOTH,False,0.1334
+C13,common,V1,3,3900.54,3993.0,92.46,True,AI forecast,SMOOTH,False,0.1638
+C14,common,V1,3,1038.9,897.0,141.9,True,AI forecast,SMOOTH,False,0.1753
+C15,common,V1,3,14904.19,15537.0,632.81,True,AI forecast,SMOOTH,False,0.1191
+D01,difficult,V1,3,11483.64,7751.0,3732.64,False,AI forecast,SMOOTH,False,0.0882
+D02,difficult,V1,3,11825.0,14489.0,2664.0,True,Rule-based (waiting for review),SMOOTH,True,0.0666
+D03,difficult,V1,3,5613.83,5403.0,210.83,True,AI forecast,SMOOTH,False,0.1705
+D04,difficult,V1,3,10375.57,10316.0,59.57,True,AI forecast,SMOOTH,False,0.1422
+D05,difficult,V1,3,5429.02,4558.0,871.02,True,AI forecast,SMOOTH,False,0.1135
+D06,difficult,V1,3,761.0,810.0,49.0,True,Rule-based (waiting for review),SMOOTH,True,0.1343
+D07,difficult,V1,3,357.55,295.0,62.55,True,AI forecast,SMOOTH,False,0.1265
+R01,rare,V1,3,0.25,2.0,1.75,True,Rule-based,INTERMITTENT,True,0.0081
+R02,rare,V1,3,0.25,1.0,0.75,True,Rule-based,INTERMITTENT,True,0.0081
+R03,rare,V1,3,0.75,0.0,0.75,True,Rule-based,INTERMITTENT,True,0.0077
+R04,rare,V1,3,0.5,0.0,0.5,True,Rule-based,INTERMITTENT,True,0.0082
+R05,rare,V1,3,0.25,0.0,0.25,True,Rule-based,INTERMITTENT,True,0.0075
+R06,rare,V1,3,987.75,1005.0,17.25,True,Rule-based,INSUFFICIENT_HISTORY,True,0.0075
+R07,rare,V1,3,447.0,472.0,25.0,True,Rule-based,INSUFFICIENT_HISTORY,True,0.0076
+R08,rare,V1,3,322.75,306.0,16.75,True,Rule-based,INSUFFICIENT_HISTORY,True,0.0073
+R09,rare,V1,3,4655.57,4062.0,593.57,True,AI forecast,SMOOTH,False,0.0205
+R10,rare,V1,3,3550.26,3858.0,307.74,True,AI forecast,SMOOTH,False,0.0221
+C01,common,V2,1,610.16,525.0,85.16,True,AI forecast,SMOOTH,False,0.1976
+C02,common,V2,1,11852.91,11873.0,20.09,True,AI forecast,SMOOTH,False,0.1159
+C03,common,V2,1,283.55,257.0,26.55,True,AI forecast,SMOOTH,False,0.108
+C04,common,V2,1,8237.94,8155.0,82.94,True,AI forecast,SMOOTH,False,0.1166
+C05,common,V2,1,3729.21,3648.0,81.21,True,AI forecast,SMOOTH,False,0.1399
+C06,common,V2,1,817.14,835.0,17.86,True,AI forecast,SMOOTH,False,0.163
+C07,common,V2,1,15132.81,15366.0,233.19,True,AI forecast,SMOOTH,False,0.1163
+C08,common,V2,1,4518.58,4572.0,53.42,True,AI forecast,SMOOTH,False,0.1077
+C09,common,V2,1,659.56,659.0,0.56,True,AI forecast,SMOOTH,False,0.0943
+C10,common,V2,1,12322.61,11972.0,350.61,True,AI forecast,SMOOTH,False,0.1001
+C11,common,V2,1,327.06,292.0,35.06,True,AI forecast,SMOOTH,False,0.1144
+C12,common,V2,1,8922.34,8846.0,76.34,True,AI forecast,SMOOTH,False,0.1279
+C13,common,V2,1,3900.54,3993.0,92.46,True,AI forecast,SMOOTH,False,0.1278
+C14,common,V2,1,1038.9,897.0,141.9,True,AI forecast,SMOOTH,False,0.157
+C15,common,V2,1,14904.19,15537.0,632.81,True,AI forecast,SMOOTH,False,0.112
+D01,difficult,V2,1,11483.64,7751.0,3732.64,False,AI forecast,SMOOTH,False,0.0789
+D02,difficult,V2,1,13394.0,14489.0,1095.0,True,Rule-based (waiting for review),SMOOTH,True,0.0473
+D03,difficult,V2,1,5613.83,5403.0,210.83,True,AI forecast,SMOOTH,False,0.1676
+D04,difficult,V2,1,10375.57,10316.0,59.57,True,AI forecast,SMOOTH,False,0.1334
+D05,difficult,V2,1,5429.02,4558.0,871.02,True,AI forecast,SMOOTH,False,0.1106
+D06,difficult,V2,1,472.0,810.0,338.0,False,Rule-based (waiting for review),SMOOTH,True,0.1314
+D07,difficult,V2,1,357.55,295.0,62.55,True,AI forecast,SMOOTH,False,0.1257
+R01,rare,V2,1,0.25,2.0,1.75,True,Rule-based,INTERMITTENT,True,0.0076
+R02,rare,V2,1,0.25,1.0,0.75,True,Rule-based,INTERMITTENT,True,0.0072
+R03,rare,V2,1,0.75,0.0,0.75,True,Rule-based,INTERMITTENT,True,0.0078
+R04,rare,V2,1,0.5,0.0,0.5,True,Rule-based,INTERMITTENT,True,0.0072
+R05,rare,V2,1,0.25,0.0,0.25,True,Rule-based,INTERMITTENT,True,0.0075
+R06,rare,V2,1,987.75,1005.0,17.25,True,Rule-based,INSUFFICIENT_HISTORY,True,0.0075
+R07,rare,V2,1,447.0,472.0,25.0,True,Rule-based,INSUFFICIENT_HISTORY,True,0.0073
+R08,rare,V2,1,322.75,306.0,16.75,True,Rule-based,INSUFFICIENT_HISTORY,True,0.007
+R09,rare,V2,1,4655.57,4062.0,593.57,True,AI forecast,SMOOTH,False,0.0165
+R10,rare,V2,1,3550.26,3858.0,307.74,True,AI forecast,SMOOTH,False,0.0204
+C01,common,V2,2,610.16,525.0,85.16,True,AI forecast,SMOOTH,False,0.2023
+C02,common,V2,2,11852.91,11873.0,20.09,True,AI forecast,SMOOTH,False,0.1212
+C03,common,V2,2,283.55,257.0,26.55,True,AI forecast,SMOOTH,False,0.1143
+C04,common,V2,2,8237.94,8155.0,82.94,True,AI forecast,SMOOTH,False,0.1161
+C05,common,V2,2,3729.21,3648.0,81.21,True,AI forecast,SMOOTH,False,0.144
+C06,common,V2,2,817.14,835.0,17.86,True,AI forecast,SMOOTH,False,0.1641
+C07,common,V2,2,15132.81,15366.0,233.19,True,AI forecast,SMOOTH,False,0.1195
+C08,common,V2,2,4518.58,4572.0,53.42,True,AI forecast,SMOOTH,False,0.1105
+C09,common,V2,2,659.56,659.0,0.56,True,AI forecast,SMOOTH,False,0.1129
+C10,common,V2,2,12322.61,11972.0,350.61,True,AI forecast,SMOOTH,False,0.1059
+C11,common,V2,2,327.06,292.0,35.06,True,AI forecast,SMOOTH,False,0.1242
+C12,common,V2,2,8922.34,8846.0,76.34,True,AI forecast,SMOOTH,False,0.1319
+C13,common,V2,2,3900.54,3993.0,92.46,True,AI forecast,SMOOTH,False,0.1274
+C14,common,V2,2,1038.9,897.0,141.9,True,AI forecast,SMOOTH,False,0.1619
+C15,common,V2,2,14904.19,15537.0,632.81,True,AI forecast,SMOOTH,False,0.1228
+D01,difficult,V2,2,11483.64,7751.0,3732.64,False,AI forecast,SMOOTH,False,0.0829
+D02,difficult,V2,2,13394.0,14489.0,1095.0,True,Rule-based (waiting for review),SMOOTH,True,0.0469
+D03,difficult,V2,2,5613.83,5403.0,210.83,True,AI forecast,SMOOTH,False,0.1763
+D04,difficult,V2,2,10375.57,10316.0,59.57,True,AI forecast,SMOOTH,False,0.1368
+D05,difficult,V2,2,5429.02,4558.0,871.02,True,AI forecast,SMOOTH,False,0.1076
+D06,difficult,V2,2,472.0,810.0,338.0,False,Rule-based (waiting for review),SMOOTH,True,0.1348
+D07,difficult,V2,2,357.55,295.0,62.55,True,AI forecast,SMOOTH,False,0.1265
+R01,rare,V2,2,0.25,2.0,1.75,True,Rule-based,INTERMITTENT,True,0.0077
+R02,rare,V2,2,0.25,1.0,0.75,True,Rule-based,INTERMITTENT,True,0.0079
+R03,rare,V2,2,0.75,0.0,0.75,True,Rule-based,INTERMITTENT,True,0.0077
+R04,rare,V2,2,0.5,0.0,0.5,True,Rule-based,INTERMITTENT,True,0.0081
+R05,rare,V2,2,0.25,0.0,0.25,True,Rule-based,INTERMITTENT,True,0.0079
+R06,rare,V2,2,987.75,1005.0,17.25,True,Rule-based,INSUFFICIENT_HISTORY,True,0.0076
+R07,rare,V2,2,447.0,472.0,25.0,True,Rule-based,INSUFFICIENT_HISTORY,True,0.007
+R08,rare,V2,2,322.75,306.0,16.75,True,Rule-based,INSUFFICIENT_HISTORY,True,0.008
+R09,rare,V2,2,4655.57,4062.0,593.57,True,AI forecast,SMOOTH,False,0.0181
+R10,rare,V2,2,3550.26,3858.0,307.74,True,AI forecast,SMOOTH,False,0.0202
+C01,common,V2,3,610.16,525.0,85.16,True,AI forecast,SMOOTH,False,0.2486
+C02,common,V2,3,11852.91,11873.0,20.09,True,AI forecast,SMOOTH,False,0.1281
+C03,common,V2,3,283.55,257.0,26.55,True,AI forecast,SMOOTH,False,0.1426
+C04,common,V2,3,8237.94,8155.0,82.94,True,AI forecast,SMOOTH,False,0.1637
+C05,common,V2,3,3729.21,3648.0,81.21,True,AI forecast,SMOOTH,False,0.1922
+C06,common,V2,3,817.14,835.0,17.86,True,AI forecast,SMOOTH,False,0.2329
+C07,common,V2,3,15132.81,15366.0,233.19,True,AI forecast,SMOOTH,False,0.1201
+C08,common,V2,3,4518.58,4572.0,53.42,True,AI forecast,SMOOTH,False,0.1143
+C09,common,V2,3,659.56,659.0,0.56,True,AI forecast,SMOOTH,False,0.1179
+C10,common,V2,3,12322.61,11972.0,350.61,True,AI forecast,SMOOTH,False,0.1566
+C11,common,V2,3,327.06,292.0,35.06,True,AI forecast,SMOOTH,False,0.1773
+C12,common,V2,3,8922.34,8846.0,76.34,True,AI forecast,SMOOTH,False,0.2766
+C13,common,V2,3,3900.54,3993.0,92.46,True,AI forecast,SMOOTH,False,0.2278
+C14,common,V2,3,1038.9,897.0,141.9,True,AI forecast,SMOOTH,False,0.1684
+C15,common,V2,3,14904.19,15537.0,632.81,True,AI forecast,SMOOTH,False,0.1225
+D01,difficult,V2,3,11483.64,7751.0,3732.64,False,AI forecast,SMOOTH,False,0.0858
+D02,difficult,V2,3,13394.0,14489.0,1095.0,True,Rule-based (waiting for review),SMOOTH,True,0.0538
+D03,difficult,V2,3,5613.83,5403.0,210.83,True,AI forecast,SMOOTH,False,0.2445
+D04,difficult,V2,3,10375.57,10316.0,59.57,True,AI forecast,SMOOTH,False,0.205
+D05,difficult,V2,3,5429.02,4558.0,871.02,True,AI forecast,SMOOTH,False,0.1099
+D06,difficult,V2,3,472.0,810.0,338.0,False,Rule-based (waiting for review),SMOOTH,True,0.1351
+D07,difficult,V2,3,357.55,295.0,62.55,True,AI forecast,SMOOTH,False,0.1268
+R01,rare,V2,3,0.25,2.0,1.75,True,Rule-based,INTERMITTENT,True,0.0081
+R02,rare,V2,3,0.25,1.0,0.75,True,Rule-based,INTERMITTENT,True,0.0086
+R03,rare,V2,3,0.75,0.0,0.75,True,Rule-based,INTERMITTENT,True,0.0089
+R04,rare,V2,3,0.5,0.0,0.5,True,Rule-based,INTERMITTENT,True,0.0078
+R05,rare,V2,3,0.25,0.0,0.25,True,Rule-based,INTERMITTENT,True,0.0129
+R06,rare,V2,3,987.75,1005.0,17.25,True,Rule-based,INSUFFICIENT_HISTORY,True,0.0116
+R07,rare,V2,3,447.0,472.0,25.0,True,Rule-based,INSUFFICIENT_HISTORY,True,0.018
+R08,rare,V2,3,322.75,306.0,16.75,True,Rule-based,INSUFFICIENT_HISTORY,True,0.0129
+R09,rare,V2,3,4655.57,4062.0,593.57,True,AI forecast,SMOOTH,False,0.0179
+R10,rare,V2,3,3550.26,3858.0,307.74,True,AI forecast,SMOOTH,False,0.0409

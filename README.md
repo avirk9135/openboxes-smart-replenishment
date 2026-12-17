@@ -43,6 +43,18 @@ Sign in as `demo.reviewer` (review), `demo.admin` (model monitor), `demo.manager
 
 The full evaluation takes about 10 minutes on an 8-core laptop.
 
+## Assignment 4: V0, V1 and V2 on the new test set
+
+```powershell
+.venv\Scripts\python -m evaluation.a4_testset   # rebuilds evaluation/a4/testset.csv (32 cases)
+.venv\Scripts\python -m evaluation.a4_compare   # V0 once, V1 (tag a3-final) and V2 three times
+```
+
+The pass rule is in `evaluation/a4/PASS_RULE.md`, every result in `evaluation/a4/results.csv`,
+the totals in `evaluation/a4/summary.json`. V1 is checked out from the tag `a3-final` into a
+temporary git worktree, so the tag must exist locally (`git fetch --tags`).
+Set `FLAGGED_FALLBACK=average` in `.env` to switch V2 back to the A3 behaviour.
+
 ## Layout
 
 | Folder | Content |
@@ -63,9 +75,10 @@ Set `FORECAST_MODEL=theta-v1` in `.env` and run `nightly.py`, or use **Model Mon
 `demo.admin`. A new model is one class in `forecast_service/models.py`. It is only switched on
 if it beats the 12-month average by at least 10% on held-out months.
 
-## Not included
+## Screens
 
-S08 (stock card tab) and S09 (inventory level form) from the Figma design are not built yet.
+All ten screens of the design are built. Click a product name on the dashboard or the
+Reorder Report to open S08 (stock card); its **Edit inventory level** button opens S09.
 
 ## Licences
 
