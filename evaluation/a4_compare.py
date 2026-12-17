@@ -23,16 +23,30 @@ RUNS = 3
 
 
 def _worktree(tag: str, target: Path) -> Path:
-    subprocess.run(["git", "-C", str(ROOT), "worktree", "add", "--detach", str(target), tag],
-                   check=True, capture_output=True)
+    subprocess.run(
+        ["git", "-C", str(ROOT), "worktree", "add", "--detach", str(target), tag],
+        check=True,
+        capture_output=True,
+    )
     return target
 
 
 def _run(code: Path, version: str, run: int, out: Path) -> pd.DataFrame:
     subprocess.run(
-        [sys.executable, str(ROOT / "evaluation" / "a4_runner.py"), "--code", str(code),
-         "--version", version, "--run", str(run), "--testset", str(FOLDER / "testset.csv"),
-         "--out", str(out)],
+        [
+            sys.executable,
+            str(ROOT / "evaluation" / "a4_runner.py"),
+            "--code",
+            str(code),
+            "--version",
+            version,
+            "--run",
+            str(run),
+            "--testset",
+            str(FOLDER / "testset.csv"),
+            "--out",
+            str(out),
+        ],
         check=True,
     )
     return pd.read_csv(out)
@@ -47,8 +61,11 @@ def collect() -> pd.DataFrame:
                 frames.append(_run(v1_code, "V1", run, Path(temp) / f"v1_{run}.csv"))
                 frames.append(_run(ROOT, "V2", run, Path(temp) / f"v2_{run}.csv"))
         finally:
-            subprocess.run(["git", "-C", str(ROOT), "worktree", "remove", "--force",
-                            str(v1_code)], check=False, capture_output=True)
+            subprocess.run(
+                ["git", "-C", str(ROOT), "worktree", "remove", "--force", str(v1_code)],
+                check=False,
+                capture_output=True,
+            )
     return pd.concat(frames, ignore_index=True)
 
 

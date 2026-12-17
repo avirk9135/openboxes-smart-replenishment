@@ -22,19 +22,35 @@ from pathlib import Path
 DEPOT = "depot-a4"
 NOW = datetime(2026, 11, 15, 10, 0)
 ITEM = "item"
-FIELDS = ["case_id", "group", "version", "run", "output", "actual", "abs_error", "passed",
-          "source", "demand_class", "fallback", "seconds"]
+SMALL = 12  # below this actual demand the absolute limit applies
+RELATIVE_LIMIT = 0.25
+ABSOLUTE_LIMIT = 3
+FIELDS = [
+    "case_id",
+    "group",
+    "version",
+    "run",
+    "output",
+    "actual",
+    "abs_error",
+    "passed",
+    "source",
+    "demand_class",
+    "fallback",
+    "seconds",
+]
 
 
 def passes(forecast: float, actual: float) -> bool:
     """The pass rule of evaluation/a4/PASS_RULE.md."""
-    if actual >= 12:
-        return abs(forecast - actual) <= 0.25 * actual
-    return abs(forecast - actual) <= 3
+    if actual >= SMALL:
+        return abs(forecast - actual) <= RELATIVE_LIMIT * actual
+    return abs(forecast - actual) <= ABSOLUTE_LIMIT
 
 
 def start_service(key: str) -> str:
     import uvicorn
+
     from forecast_service.app import create_app
 
     config = uvicorn.Config(create_app(key), host="127.0.0.1", port=0, log_level="error")

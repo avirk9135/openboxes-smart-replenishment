@@ -23,6 +23,10 @@ max-positional-args = 7
 "scripts/*" = ["E402"]
 "tests/*" = ["S101", "S105", "S106", "PLR2004", "D100"]
 "*/__init__.py" = ["D100"]
+# Imports wait until --code is on sys.path, so V1 and V2 each load their own modules.
+"evaluation/a4_runner.py" = ["PLC0415"]
+# Fixed git and Python command lines; nothing comes from user input.
+"evaluation/a4_compare.py" = ["S603", "S607"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
